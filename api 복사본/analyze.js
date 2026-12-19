@@ -1,0 +1,66 @@
+// 캠린더 AI 요약 서버 함수 (Vercel)
+// 1) 앱이 공지 텍스트를 보내면
+// 2) 이 함수가 Gemini API에 물어보고
+// 3) 정리된 일정 정보(JSON)를 앱에 돌려준다.
+// API 키는 코드에 쓰지 않고, Vercel 설정의 환경 변수 GEMINI_API_KEY에서 읽는다.
+
+const MODELS = [
+  process.env.GEMINI_MODEL,   // 필요하면 Vercel 설정에서 모델 이름을 직접 지정
+  'gemini-flash-latest',      // 최신 Flash 모델을 가리키는 별칭
+  'gemini-3.7-flash',
+].filter(Boolean);
+
+function buildPrompt(text, today) {
+  return `너는 대학 공지를 일정으로 정리하는 도우미야. 아래 카카오톡 공지에서 일정 정보를 뽑아 JSON 객체 하나만 출력해.
+오늘 날짜: ${today}. 연도가 없으면 오늘 이후 가장 가까운 날짜로 해석해. 날짜는 YYYY-MM-DD, 시간은 24시간 HH:MM. 없는 값은 null.
+필드: ok(신청 기간이나 행사 날짜가 하나라도 있으면 true, 날짜가 전혀 없으면 false), reason(ok가 false일 때 이유 한 줄), title(대괄호 태그·이모지 뺀 30자 이내 제목), type("강연"|"공모전"|"행사"|"기타" 중 하나), applyStart, applyEnd, eventDate, eventTime, place, target(참여 대상), link(공지에 적힌 https 주소), summary(핵심을 담은 45자 이내 한 줄 요약, 명사형으로 끝냄).
+공지:
+---
+${text}
+---`;
+}
+
+async function callGemini(model, key, prompt) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const msg = (data.error && data.error.message) || res.statusText;
+    throw new Error(`${model}: ${res.status} ${msg}`);
+  }
+  const out = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+  return JSON.parse(out.replace(/^```json\s*|```$/g, '').trim());
+}
+
+module.exports = async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST만 가능해요' });
+
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return res.status(500).json({ error: 'GEMINI_API_KEY가 설정되지 않았어요' });
+
+  let body = req.body;
+  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
+  const text = String((body && body.text) || '').slice(0, 4000);
+  const today = /^\d{4}-\d{2}-\d{2}$/.test(body && body.today) ? body.today : new Date().toISOString().slice(0, 10);
+  if (text.trim().length < 15) return res.status(400).json({ error: '공지 내용이 너무 짧아요' });
+
+  const prompt = buildPrompt(text, today);
+  const errors = [];
+  for (const model of MODELS) {          // 모델 하나가 실패하면 다음 모델로 다시 시도
+    try {
+      const result = await callGemini(model, key, prompt);
+      return res.status(200).json(result);
+    } catch (e) {
+      errors.push(String(e.message || e));
+    }
+  }
+  console.error('Gemini 실패:', errors);
+  return res.status(502).json({ error: 'AI 요약에 실패했어요', detail: errors });
+};

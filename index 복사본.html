@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<title>캠린더</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="캠린더">
+<meta name="theme-color" content="#ffffff">
+<html lang="ko">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--m:#0E4A84;--m2:#1B63AD;--tint:#E8EFF7;--dark:#0A3560;--ink:#1B1B1F;--gray:#6B7280;--lg:#F3F4F6;--bd:#E5E7EB;--red:#D92D3A;--redt:#FDECEE;--org:#F26B21;--bg:#fff;--page:#E4E8EF;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--page);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:transform .12s,background .18s,opacity .18s}
+button:active{transform:scale(.96)}
+input,textarea,select{font:inherit;color:inherit}
+#root{height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.stage{height:100%;display:flex;align-items:center;justify-content:center;padding:12px}
+.phone{position:relative;width:390px;height:min(844px,calc(100vh - 24px));background:var(--bg);border-radius:44px;overflow:hidden;box-shadow:0 0 0 4px #1B1B1F,0 24px 60px rgba(14,30,60,.25);display:flex;flex-direction:column;isolation:isolate}
+.phone.full{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
+.sbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:14px;font-weight:700}
+.sbar i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ink);margin-left:4px}
+.phone.full .sbar{display:none}
+.phone.full .scr{padding-top:env(safe-area-inset-top,0)}
+.scr{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.phone:not(.full) .scr{top:0;padding-top:44px}
+.main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.fade{animation:fade .35s both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ovl{position:absolute;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;animation:slin .32s cubic-bezier(.3,.85,.3,1) both;padding-top:44px}
+.phone.full .ovl{padding-top:env(safe-area-inset-top,0)}
+.ovl.leave{animation:slout .26s ease-in both}
+.ovl.up{animation:upin .34s cubic-bezier(.3,.85,.3,1) both}
+.ovl.up.leave{animation:upout .26s ease-in both}
+@keyframes slin{from{transform:translateX(100%)}to{transform:none}}
+@keyframes slout{to{transform:translateX(100%)}}
+@keyframes upin{from{transform:translateY(100%)}to{transform:none}}
+@keyframes upout{to{transform:translateY(100%)}}
+/* header */
+.hd{flex:none;display:flex;align-items:center;gap:8px;padding:8px 20px 6px;min-height:52px}
+.hd h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.5px;flex:1}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
+.ib:active{background:var(--lg)}
+.ib.pl{background:var(--m);color:#fff;width:34px;height:34px}
+.ib.pl:active{background:var(--dark)}
+.badge{position:absolute;top:3px;right:3px;min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px;animation:pop .35s both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pill{height:28px;padding:0 12px;border-radius:14px;border:1.5px solid var(--m);color:var(--m);font-size:12.5px;font-weight:700;animation:fade .25s both}
+.banner{margin:0 20px 8px;height:34px;border-radius:17px;background:var(--tint);display:flex;align-items:center;padding:0 14px;gap:8px;color:var(--dark);font-size:13px;font-weight:700;animation:fade .4s both;overflow:hidden}
+.banner i{width:8px;height:8px;border-radius:50%;background:var(--m);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(14,74,132,.15)}}
+.seg{margin:0 20px 8px;height:38px;border-radius:12px;background:var(--lg);position:relative;display:flex;flex:none}
+.seg .th{position:absolute;top:4px;left:4px;bottom:4px;width:calc(50% - 4px);background:#fff;border:1px solid var(--bd);border-radius:9px;transition:transform .3s cubic-bezier(.3,.85,.3,1)}
+.seg button{flex:1;position:relative;font-size:14px;font-weight:600;color:var(--gray)}
+.seg button.on{color:var(--m);font-weight:700}
+.seg button:active{transform:none}
+/* calendar */
+.mh{display:flex;align-items:center;justify-content:center;gap:4px;flex:none;height:34px}
+.mh b{font-size:17px;min-width:120px;text-align:center}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);padding:0 14px;flex:none;height:22px}
+.wk span{text-align:center;font-size:12px;color:var(--gray);font-weight:600}
+.wk span:first-child{color:#D9534F}
+.area{flex:1;min-height:0;position:relative;overflow:hidden}
+.calbox{position:absolute;left:0;right:0;top:0;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);padding:0 14px;will-change:transform}
+.grid.l{animation:gl .3s cubic-bezier(.3,.85,.3,1) both}.grid.r{animation:gr .3s cubic-bezier(.3,.85,.3,1) both}
+@keyframes gl{from{opacity:0;transform:translateX(40px)}}@keyframes gr{from{opacity:0;transform:translateX(-40px)}}
+.cell{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.cell .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14.5px;font-variant-numeric:tabular-nums;transition:background .2s,color .2s,transform .2s}
+.cell.out .n{color:#C4C7CC}
+.cell.sun .n{color:#D9534F}.cell.out.sun .n{color:#E7B3B1}
+.cell.today .n{box-shadow:inset 0 0 0 1.8px var(--m);color:var(--m);font-weight:700}
+.cell.sel .n{background:var(--m);color:#fff;font-weight:700;box-shadow:none;animation:pop .28s both}
+.cell:active .n{background:var(--tint)}
+.cell.sel:active .n{background:var(--m)}
+.bar{position:absolute;height:4px;border-radius:2px;left:0;right:0;pointer-events:none}
+.bar.s{left:6px;border-top-left-radius:2px;border-bottom-left-radius:2px}.bar.e{right:6px}
+.bar.s.e{left:10px;right:10px}
+.more{position:absolute;font-size:9px;font-weight:700;color:var(--gray);bottom:2px;pointer-events:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(14,30,60,.12);display:flex;flex-direction:column;border-top:1px solid var(--bd)}
+.sheet.anim{transition:top .32s cubic-bezier(.3,.85,.3,1)}
+.grab{flex:none;touch-action:none;cursor:grab;padding:8px 20px 6px}
+.grab i{display:block;width:38px;height:4px;border-radius:2px;background:#D1D5DB;margin:0 auto 8px}
+.grab .r{display:flex;align-items:baseline;gap:8px}
+.grab b{font-size:16px}.grab span{font-size:12.5px;color:var(--gray)}
+.slist{flex:1;min-height:0;overflow-y:auto;padding:2px 16px 16px;-webkit-overflow-scrolling:touch}
+.slist.lock{overflow:hidden}
+/* cards */
+.card{position:relative;display:flex;gap:12px;padding:13px 14px;border-radius:16px;background:#fff;border:1px solid var(--bd);margin-bottom:10px;text-align:left;width:100%;animation:fade .4s both;animation-delay:calc(var(--i,0)*50ms);overflow:hidden}
+.card:active{background:#FAFBFC}
+.card .cb{width:4px;border-radius:2px;flex:none;align-self:stretch}
+.card .cm{flex:1;min-width:0}
+.card .t{font-size:15.5px;font-weight:700;margin:3px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .s{font-size:12.5px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px}
+.dd{align-self:center;flex:none;min-width:58px;text-align:center;font-size:12px;font-weight:700;padding:6px 8px;border-radius:10px;background:var(--tint);color:var(--m)}
+.dd.hot{background:var(--redt);color:var(--red)}.dd.done{background:var(--lg);color:var(--gray)}
+.swp{position:relative;margin-bottom:10px;border-radius:16px;overflow:hidden}
+.swp .card{margin:0;transition:transform .25s cubic-bezier(.3,.85,.3,1)}
+.swp .del{position:absolute;right:0;top:0;bottom:0;width:78px;background:var(--red);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;border-radius:0 16px 16px 0}
+.empty{text-align:center;padding:36px 24px;color:var(--gray);animation:fade .4s both}
+.empty svg{margin-bottom:10px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.empty p{margin:0 0 14px;font-size:13.5px;line-height:1.5}
+.btn{height:46px;padding:0 20px;border-radius:14px;background:var(--m);color:#fff;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{background:var(--dark)}
+.btn.sec{background:var(--tint);color:var(--m)}.btn.ghost{background:#fff;border:1.5px solid var(--bd);color:var(--ink)}
+.btn.red{background:var(--red)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.block{width:100%}
+/* tab bar */
+.tabs{flex:none;display:flex;height:64px;border-top:1px solid var(--bd);background:#fff;padding-bottom:env(safe-area-inset-bottom,0);box-sizing:content-box}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:#9CA3AF}
+.tabs button.on{color:var(--m);font-weight:700}
+.tabs button svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.tabs button.on svg{transform:translateY(-1px) scale(1.12)}
+/* v2 */
+.seg.s3{padding:0 4px}.seg.s3 .th{width:calc((100% - 8px)/3)}
+.mh{position:relative}.lg2{position:absolute;right:18px;font-size:11px;color:var(--gray);display:flex;gap:8px;align-items:center}
+.lg2 i{display:inline-block;width:7px;height:7px;border-radius:50%;border:1.6px solid var(--gray);margin-right:3px;vertical-align:-1px}.lg2 i.f{background:var(--gray)}
+.dots2{position:absolute;bottom:4px;display:flex;gap:3px;align-items:center;height:8px}
+.mk{width:7px;height:7px;border-radius:50%;border:1.7px solid var(--c);box-sizing:border-box;animation:pop .3s both}.mk.dl{background:var(--c)}
+.cell.out .dots2{opacity:.45}.dots2 b{font-size:9px;color:var(--gray);line-height:1}
+.cell.c3{justify-content:flex-start;padding-top:3px}.cell.c3 .n{width:26px;height:26px;font-size:13.5px}
+.evs{position:absolute;left:2px;right:2px;top:31px;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.ev{height:14px;border-radius:4px;font-size:9.5px;font-weight:700;line-height:14px;padding:0 3px 0 5px;white-space:nowrap;overflow:hidden;text-align:left;animation:fade .3s both}
+.cell.out .evs{opacity:.4}.evm{font-size:9.5px;color:var(--gray);font-weight:700;text-align:left;padding-left:4px;line-height:12px}
+.gh{font-size:12.5px;font-weight:800;color:var(--gray);margin:10px 4px 8px}.gh.hot{color:var(--red)}.gh:first-child{margin-top:2px}
+.tb{position:absolute;top:6px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px;animation:pop .35s both}
+/* list */
+.srch{margin:0 20px 8px;height:42px;border-radius:13px;background:var(--lg);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--gray);flex:none}
+.srch input{flex:1;border:0;background:none;outline:none;font-size:14.5px;min-width:0}
+.chips{display:flex;gap:6px;padding:0 20px 10px;overflow-x:auto;flex:none;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:32px;padding:0 13px;border-radius:16px;background:var(--lg);font-size:13px;font-weight:600;color:var(--gray)}
+.chip.on{background:var(--m);color:#fff}
+.body{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 18px}
+/* detail */
+.dhead{display:flex;align-items:center;padding:6px 10px;flex:none}
+.dhead .sp{flex:1}
+.hero{padding:6px 22px 14px;animation:fade .4s both}
+.hero h2{margin:8px 0 6px;font-size:23px;line-height:1.3;letter-spacing:-.5px}
+.hero .dd{display:inline-block;margin-top:6px}
+.info{margin:0 18px 12px;border:1px solid var(--bd);border-radius:18px;padding:4px 16px;animation:fade .45s .08s both}
+.info .r{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--lg);align-items:flex-start}
+.info .r:last-child{border:0}
+.info .l{width:62px;flex:none;font-size:13px;color:var(--gray);padding-top:1px}
+.info .v{flex:1;font-size:14.5px;font-weight:600;line-height:1.45}
+.ai{margin:0 18px 12px;border-radius:18px;background:linear-gradient(135deg,#EAF1FA,#F4F0FC);padding:14px 16px;animation:fade .45s .16s both}
+.ai .h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--m);margin-bottom:6px}
+.ai p{margin:0;font-size:14.5px;line-height:1.55;font-weight:500}
+.orig{margin:0 18px 14px;animation:fade .45s .24s both}
+.orig summary{font-size:13.5px;font-weight:700;color:var(--gray);cursor:pointer;padding:8px 2px}
+.orig pre{white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.6;background:var(--lg);border-radius:14px;padding:14px;margin:6px 0 0;color:#374151}
+.act{flex:none;padding:10px 18px 14px;display:flex;gap:8px;border-top:1px solid var(--bd);background:#fff}
+.act .btn{flex:1}
+/* scrim/sheets/dialog */
+.scrim{position:absolute;inset:0;z-index:40;background:rgba(15,23,42,.42);animation:fadeo .25s both}
+@keyframes fadeo{from{opacity:0}}
+.bsheet{position:absolute;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0));animation:upin .32s cubic-bezier(.3,.85,.3,1) both;max-height:86%;overflow-y:auto}
+.bsheet .g{width:38px;height:4px;border-radius:2px;background:#D1D5DB;margin:0 auto 12px}
+.bsheet h3{margin:0 0 10px;font-size:17px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:13px 6px;text-align:left;border-radius:14px;font-size:15.5px;font-weight:600}
+.opt:active{background:var(--lg)}
+.opt .ic{width:42px;height:42px;border-radius:13px;background:var(--tint);color:var(--m);display:grid;place-items:center;flex:none}
+.opt small{display:block;font-weight:400;font-size:12.5px;color:var(--gray);margin-top:2px}
+.opt.red{color:var(--red)}.opt.red .ic{background:var(--redt);color:var(--red)}
+.dlg{position:absolute;left:28px;right:28px;top:50%;transform:translateY(-50%);z-index:41;background:#fff;border-radius:22px;padding:22px 20px 16px;animation:dpop .28s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes dpop{from{opacity:0;transform:translateY(-46%) scale(.92)}}
+.dlg h3{margin:0 0 6px;font-size:17px}.dlg p{margin:0 0 16px;font-size:14px;color:var(--gray);line-height:1.5}
+.dlg .row{display:flex;gap:8px}.dlg .btn{flex:1;height:44px}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;z-index:60;background:#1F2937;color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;animation:tin .35s cubic-bezier(.3,1.3,.5,1) both;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.toast.out{animation:tout .25s both}
+.toast span{flex:1}.toast button{color:#9CC4F2;font-weight:700}
+@keyframes tin{from{opacity:0;transform:translateY(20px) scale(.96)}}@keyframes tout{to{opacity:0;transform:translateY(12px)}}
+.push{position:absolute;left:10px;right:10px;top:8px;z-index:70;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-radius:20px;padding:12px 14px;display:flex;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:pin .5s cubic-bezier(.3,1.3,.5,1) both;text-align:left}
+.push.out{animation:pout .3s both}
+@keyframes pin{from{transform:translateY(-120%)}}@keyframes pout{to{transform:translateY(-130%)}}
+.push .ap{width:38px;height:38px;flex:none}
+.push b{font-size:13.5px}.push small{display:block;font-size:12.5px;color:#4B5563;margin-top:2px;line-height:1.4}
+/* form */
+.form{flex:1;min-height:0;overflow-y:auto;padding:4px 20px 20px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:12.5px;font-weight:700;color:var(--gray);margin-bottom:6px}
+.fld input,.fld textarea{width:100%;height:46px;border:1.5px solid var(--bd);border-radius:13px;padding:0 13px;font-size:15px;outline:none;background:#fff;transition:border-color .2s,box-shadow .2s}
+.fld textarea{height:auto;min-height:92px;padding:11px 13px;resize:none;line-height:1.5}
+.fld input:focus,.fld textarea:focus{border-color:var(--m);box-shadow:0 0 0 4px rgba(14,74,132,.1)}
+.fld.err input,.fld.err textarea{border-color:var(--red);animation:shake .35s}
+.fld .em{color:var(--red);font-size:12px;margin-top:5px;font-weight:600}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.warn{border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin-bottom:14px;font-weight:600;animation:fade .4s both}
+.warn.y{background:#FFF6E5;color:#8A5A00}.warn.b{background:var(--tint);color:var(--dark)}
+/* settings */
+.grp{margin:0 18px 16px}.grp h4{margin:0 4px 8px;font-size:12.5px;color:var(--gray);font-weight:700}
+.lst{border:1px solid var(--bd);border-radius:18px;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--lg);width:100%;text-align:left;font-size:15px;font-weight:600}
+.li:last-child{border:0}.li small{display:block;font-weight:400;font-size:12.5px;color:var(--gray);margin-top:2px}.li .g{flex:1}
+.tg{width:50px;height:30px;border-radius:15px;background:#D1D5DB;position:relative;transition:background .25s;flex:none}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .28s cubic-bezier(.3,1.4,.5,1)}
+.tg.on{background:var(--m)}.tg.on::after{transform:translateX(20px)}
+.sw{display:flex;gap:10px;flex-wrap:wrap;padding:4px 0}
+.sw button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .2s}
+.sw button.on{transform:scale(1.15);box-shadow:0 0 0 3px #fff,0 0 0 5px currentColor}
+/* kakao */
+.kk{background:#B2C7D9;flex:1;min-height:0;overflow-y:auto;padding:12px 12px 20px;position:relative}
+.kkh{flex:none;background:#B2C7D9;display:flex;align-items:center;padding:6px 10px;gap:6px}
+.kkh b{font-size:16px;flex:1}
+.msg{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
+.av{width:38px;height:38px;border-radius:14px;background:#fff;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#6B7280}
+.msg .nm{font-size:12px;margin-bottom:4px;color:#1F2937}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:14px;line-height:1.5;max-width:262px;white-space:pre-wrap;position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .25s,box-shadow .25s}
+.bub.hold{transform:scale(1.03);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.bub .ring{position:absolute;inset:-3px;border-radius:17px;border:3px solid var(--m);opacity:0;clip-path:inset(0 100% 0 0)}
+.bub.hold .ring{opacity:1;animation:ringp .45s linear both}
+@keyframes ringp{to{clip-path:inset(0 0 0 0)}}
+.kk .me{justify-content:flex-end}.kk .me .bub{background:#FEE500;border-radius:14px 4px 14px 14px}
+.tip{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;background:rgba(31,41,55,.92);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:20px;animation:fade .5s .3s both;z-index:5;white-space:nowrap}
+.cm2{position:absolute;z-index:30;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;width:150px;animation:dpop .22s both}
+.cm2 button{display:block;width:100%;padding:13px 16px;text-align:left;font-size:14.5px;font-weight:600}
+.cm2 button:active{background:var(--lg)}.cm2 button.hl{color:var(--m)}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:6px 0 4px}
+.apps button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.apps .ap{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.apps .cam{animation:pulse 1.6s infinite}
+/* import */
+.steps{padding:10px 26px}.st{display:flex;align-items:center;gap:12px;padding:13px 0;font-size:15px;font-weight:600;color:#9CA3AF;transition:color .3s}
+.st.on{color:var(--ink)}.st .dot{width:26px;height:26px;border-radius:50%;border:2.5px solid #E5E7EB;display:grid;place-items:center;flex:none;transition:all .3s}
+.st.on .dot{border-color:var(--m);border-top-color:transparent;animation:spin .8s linear infinite}
+.st.ok{color:var(--ink)}.st.ok .dot{background:var(--m);border-color:var(--m);animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sk{height:14px;border-radius:7px;background:linear-gradient(90deg,#EEF0F3 25%,#F8F9FB 50%,#EEF0F3 75%);background-size:200% 100%;animation:shim 1.2s infinite;margin:10px 0}
+@keyframes shim{to{background-position:-200% 0}}
+.big{display:grid;place-items:center;padding:34px 24px 10px;text-align:center}
+.chk path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .15s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.aib{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--m);background:var(--tint);padding:4px 9px;border-radius:10px;margin-bottom:12px}
+.tsel{display:flex;gap:6px;flex-wrap:wrap}
+/* splash/onboarding */
+.splash{position:absolute;inset:0;z-index:90;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.splash .lg{animation:lg .9s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes lg{from{opacity:0;transform:scale(.6) rotate(-8deg)}}
+.splash h1{margin:6px 0 0;font-size:30px;letter-spacing:-1px;animation:fade .6s .35s both}
+.splash p{margin:0;color:var(--gray);font-size:14px;animation:fade .6s .5s both}
+.ldb{width:120px;height:4px;border-radius:2px;background:var(--lg);overflow:hidden;margin-top:30px}
+.ldb i{display:block;height:100%;background:var(--m);border-radius:2px;animation:ld 1.7s ease-in-out both}
+@keyframes ld{from{width:0}to{width:100%}}
+.ob{position:absolute;inset:0;z-index:80;background:#fff;display:flex;flex-direction:column;padding-top:44px}
+.phone.full .ob{padding-top:env(safe-area-inset-top,0)}
+.obv{flex:1;min-height:0;display:grid;place-items:center;padding:10px 24px}
+.obt{padding:0 28px;text-align:center;min-height:120px}
+.obt h2{margin:0 0 8px;font-size:23px;letter-spacing:-.5px;line-height:1.35}.obt p{margin:0;color:var(--gray);font-size:14.5px;line-height:1.6}
+.dots{display:flex;justify-content:center;gap:6px;padding:10px}
+.dots i{width:7px;height:7px;border-radius:4px;background:#D1D5DB;transition:all .3s}.dots i.on{width:22px;background:var(--m)}
+.obf{padding:6px 24px calc(20px + env(safe-area-inset-bottom,0));display:flex;gap:10px;align-items:center}
+.sl{animation:fade .5s both}
+.fly{animation:fly 2.6s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(-46px,-18px);opacity:0}25%{opacity:1}70%{transform:translate(8px,22px);opacity:1}100%{transform:translate(14px,26px) scale(.6);opacity:0}}
+.pulse2{animation:pulse 1.6s infinite}
+.float{animation:flt 3s ease-in-out infinite}@keyframes flt{50%{transform:translateY(-6px)}}
+.hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11.5px;color:var(--gray)}
+.aln{display:flex;gap:10px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--lg);width:100%;text-align:left}
+.aln .ic2{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none}
+.aln b{font-size:14.5px}.aln small{display:block;font-size:12.5px;color:var(--gray);margin-top:2px}
+</style>
+<div id="root"><div style="height:100%;display:grid;place-items:center;font:600 14px sans-serif;color:#6B7280">캠린더를 불러오는 중…</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useLayoutEffect,useRef,useMemo,useCallback,createContext,useContext}=React;
+/* ===== 날짜 유틸 ===== */
+const DEMO='2026-10-14';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((P(a)-P(b))/864e5);
+const WK=['일','월','화','수','목','금','토'];
+const md=s=>{const d=P(s);return `${d.getMonth()+1}/${d.getDate()}`};
+const mdw=s=>{const d=P(s);return `${d.getMonth()+1}월 ${d.getDate()}일 (${WK[d.getDay()]})`};
+const ymk=s=>s.slice(0,7);
+const dl=n=>n===0?'D-Day':n>0?`D-${n}`:`D+${-n}`;
+const DATE_RE=/^\d{4}-\d{2}-\d{2}$/,TIME_RE=/^\d{2}:\d{2}$/;
+/* ===== 유형 · 색 ===== */
+const TYPES=['강연','공모전','행사','기타'];
+const MINE='내 일정';
+const DEFCOL={강연:'#8A4FD6',공모전:'#D6457A',행사:'#12906B',기타:'#0E9FBF',[MINE]:'#4B5563'};
+const PALETTE=['#8A4FD6','#D6457A','#12906B','#0E9FBF','#4B5563','#F26B21','#0E4A84','#D92D3A','#B7791F','#6D28D9'];
+const colorOf=(e,st)=>e.color||st.typeColors[e.type]||DEFCOL[e.type]||'#4B5563';
+const isManual=e=>e.type===MINE;
+const inApply=(e,today)=>!isManual(e)&&!e.done&&!!e.applyEnd&&e.applyEnd>=today;
+const inMine=(e,today)=>!inApply(e,today)&&!expired(e,today);
+const expired=(e,today)=>!isManual(e)&&!e.done&&!!e.applyEnd&&e.applyEnd<today&&!(e.eventDate&&e.eventDate>=today);
+const dowOf=s=>P(s).getDay();
+const occursOn=(e,d)=>{if(!e.eventDate)return false;if(!e.repeat)return e.eventDate===d;return d>=e.eventDate&&(!e.repeat.until||d<=e.repeat.until)&&e.repeat.days.includes(dowOf(d))};
+const nextOcc=(e,from)=>{if(!e.eventDate)return null;if(!e.repeat)return e.eventDate>=from?e.eventDate:null;let d=from>e.eventDate?from:e.eventDate;for(let i=0;i<8;i++,d=add(d,1)){if(e.repeat.until&&d>e.repeat.until)return null;if(e.repeat.days.includes(dowOf(d)))return d}return null};
+const repText=e=>'매주 '+[...e.repeat.days].sort().map(d=>WK[d]).join('·');
+const rangeOf=(e,seg)=>seg==='apply'?[e.applyStart||e.applyEnd,e.applyEnd]:[e.eventDate||e.applyEnd,e.eventDate||e.applyEnd];
+/* ===== 예시 데이터 ===== */
+const NOTICE={
+ talk:b=>`📢 [특강] AI 활용 커리어 특강 안내\n\n현직 개발자가 말하는 AI 시대의 커리어와 포트폴리오 준비법을 소개합니다.\n\n▶ 일시: ${md(add(b,7))}(${WK[P(add(b,7)).getDay()]}) 14:00\n▶ 장소: 제1공학관 201호\n▶ 대상: 전 학년 재학생 (선착순 80명)\n▶ 신청: ${md(add(b,-2))} ~ ${md(add(b,4))} (구글폼)\nhttps://forms.gle/camlendar-demo`,
+ contest:b=>`[공모전] 교내 아이디어 공모전 접수 안내\n\n학교 생활을 편하게 만드는 아이디어를 모집합니다. 팀 또는 개인 모두 참여 가능합니다.\n\n- 접수 기간: ${md(add(b,-4))} ~ ${md(add(b,6))} 18:00까지\n- 발표 및 시상: ${md(add(b,22))} 13:00, 학생회관 대강당\n- 접수 방법: 구글폼 제출\nhttps://forms.gle/camlendar-demo`,
+ mt:b=>`📌 학과 MT 참가 신청\n\n올해 MT 장소가 확정되었습니다!\n일시: ${md(add(b,18))} ~ ${md(add(b,19))} (1박 2일)\n장소: 가평 펜션\n참가비: 3만원\n신청 기간: ${md(b)} ~ ${md(add(b,8))}\n자세한 내용은 학생회 인스타 참고해주세요 🙌`,
+ ux:b=>`[UX 디자인 챌린지] 참가자 모집\n\n모바일 앱 UX 개선 아이디어를 겨루는 챌린지입니다.\n접수: ${md(add(b,3))} ~ ${md(add(b,12))}\n본선 발표: ${md(add(b,30))} 15:00 (디자인관 3층)\n문의: 학과 사무실`,
+ talk2:b=>`[선배와의 대화] 졸업생 초청 토크\n\n${md(add(b,16))}(${WK[P(add(b,16)).getDay()]}) 17:00 정보관 세미나실\n신청 마감: ${md(add(b,14))}\n신청 링크: https://forms.gle/camlendar-demo`,
+ fair:b=>`[취업박람회] 사전등록 안내\n\n▶ 행사일: ${md(add(b,9))} 10:00 ~ 16:00\n▶ 장소: 스포츠문화관\n▶ 사전등록: ${md(add(b,-1))} ~ ${md(add(b,2))}\n사전등록자에게는 기념품을 드립니다.`,
+ sch:b=>`[장학] 2학기 국가장학금 2차 신청 안내\n\n신청 기간: ${md(add(b,-3))} ~ ${md(add(b,9))}\n한국장학재단 홈페이지/앱에서 신청하세요.\n소득 산정 관련 서류 제출 기한을 꼭 확인해 주세요.`,
+ sports:b=>`🏃 학과 체육대회 참가 팀 신청\n\n${md(add(b,20))}(${WK[P(add(b,20)).getDay()]}) 10:00 운동장에서 진행됩니다.\n팀 신청은 ${md(add(b,10))}까지 학생회로 부탁드려요!\n준비물: 편한 복장, 운동화`,
+ chip:b=>`📢 [특강] 반도체 설계 속 AI 활용 특강\n\n▶ 일시: ${md(add(b,15))}(${WK[P(add(b,15)).getDay()]}) 16:00\n▶ 장소: 제1공학관 B101\n▶ 대상: 전자공학부·ICT융합학부 재학생\n▶ 신청: ${md(add(b,1))} ~ ${md(add(b,11))} (구글폼)\nhttps://forms.gle/camlendar-demo`,
+ lib:()=>`📌 [안내] 중앙도서관 열람실 이용 시간 변경 안내\n\n시험 기간 중 열람실 운영 시간이 변경될 수 있습니다.\n자세한 사항은 도서관 홈페이지 공지를 참고해 주세요.`
+};
+function seed(b){
+ const L='https://docs.google.com/forms';let n=0;const id=()=>'e'+(++n);
+ return [
+ {id:id(),type:'강연',title:'AI 활용 커리어 특강',applyStart:add(b,-2),applyEnd:add(b,4),eventDate:add(b,7),eventTime:'14:00',place:'제1공학관 201호',target:'전 학년 재학생',summary:'현직 개발자가 전하는 AI 시대 커리어 준비법, 선착순 80명',link:L,notice:NOTICE.talk(b),done:false},
+ {id:id(),type:'공모전',title:'교내 아이디어 공모전',applyStart:add(b,-4),applyEnd:add(b,6),eventDate:add(b,22),eventTime:'13:00',place:'학생회관 대강당',target:'개인·팀',summary:'학교 생활 개선 아이디어 공모, 발표·시상은 학생회관 대강당',link:L,notice:NOTICE.contest(b),done:false},
+ {id:id(),type:'행사',title:'학과 MT 참가 신청',applyStart:b,applyEnd:add(b,8),eventDate:add(b,18),eventTime:null,place:'가평 펜션',target:'학과 재학생',summary:'1박 2일 학과 MT, 참가비 3만원',link:L,notice:NOTICE.mt(b),done:false},
+ {id:id(),type:'공모전',title:'UX 디자인 챌린지',applyStart:add(b,3),applyEnd:add(b,12),eventDate:add(b,30),eventTime:'15:00',place:'디자인관 3층',target:null,summary:'모바일 앱 UX 개선 아이디어를 겨루는 챌린지',link:L,notice:NOTICE.ux(b),done:false},
+ {id:id(),type:'강연',title:'선배와의 대화',applyStart:add(b,5),applyEnd:add(b,14),eventDate:add(b,16),eventTime:'17:00',place:'정보관 세미나실',target:null,summary:'졸업생 선배 초청 토크',link:L,notice:NOTICE.talk2(b),done:false},
+ {id:id(),type:'행사',title:'취업박람회 사전등록',applyStart:add(b,-1),applyEnd:add(b,2),eventDate:add(b,9),eventTime:'10:00',place:'스포츠문화관',target:null,summary:'사전등록자에게 기념품 제공',link:L,notice:NOTICE.fair(b),done:false},
+ {id:id(),type:'기타',title:'2학기 국가장학금 2차 신청',applyStart:add(b,-3),applyEnd:add(b,9),eventDate:null,eventTime:null,place:'한국장학재단 홈페이지·앱',target:null,summary:'서류 제출 기한 확인 필요',link:null,notice:NOTICE.sch(b),done:false},
+ {id:id(),type:'행사',title:'총학생회 신입생 환영회',applyStart:add(b,-6),applyEnd:add(b,-1),eventDate:add(b,4),eventTime:'18:00',place:'학생식당 2층',target:null,summary:'신청 완료한 행사',link:L,notice:null,done:true},
+ {id:id(),type:'강연',title:'창업동아리 설명회',applyStart:add(b,-9),applyEnd:add(b,-5),eventDate:add(b,-3),eventTime:'16:00',place:'창업보육센터',target:null,summary:'지난 행사',link:L,notice:null,done:true},
+ {id:id(),type:MINE,title:'모바일앱개발 기말 발표',applyStart:null,applyEnd:null,eventDate:add(b,12),eventTime:'10:00',place:'정보관 301호',target:null,summary:'팀 결초보은조 발표',link:null,notice:null,done:false},
+ {id:id(),type:MINE,title:'팀 회의',applyStart:null,applyEnd:null,eventDate:b,eventTime:'19:00',place:'도서관 스터디룸',target:null,summary:'앱 화면 최종 점검',link:null,notice:null,done:false},
+ {id:id(),type:MINE,title:'카페 알바',applyStart:null,applyEnd:null,eventDate:add(b,1),eventTime:'18:00',place:'학교 앞 카페',target:null,summary:null,link:null,notice:null,done:false,repeat:{days:[2,4],until:null}}];
+}
+const KAKAO=b=>[
+ {k:'o',n:'박지훈',t:'다들 기말 준비 잘 되어가?'},
+ {k:'n',n:'학생회',t:NOTICE.chip(b),notice:true},
+ {k:'o',n:'이서연',t:'헉 이거 신청해야겠다ㅋㅋ'},
+ {k:'n',n:'학생회',t:NOTICE.contest(b),notice:true},
+ {k:'n',n:'학과 사무실',t:NOTICE.lib(),notice:true},
+ {k:'o',n:'최민수',t:'MT 가는 사람 손'},
+ {k:'n',n:'학생회',t:NOTICE.sports(b),notice:true}];
+/* ===== 저장소 ===== */
+const KEY='camlendar-v2';
+const loadS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const saveS=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+const defSettings=()=>({demo:true,notify:true,lead:[3,1,0],typeColors:{...DEFCOL},seen:false});
+/* ===== 아이콘 ===== */
+const I={
+ cal:(c='currentColor',s=24)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="16.5" rx="5" fill={c}/><path d="M8 2.8v3.4M16 2.8v3.4" stroke={c} strokeWidth="2" strokeLinecap="round"/><path d="M8.2 13.2l2.6 2.6 5-5.2" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>,
+ list:(c='currentColor',s=24)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>,
+ tog:(c='currentColor',s=24)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3.5" width="19" height="7.5" rx="3.75" stroke={c} strokeWidth="2"/><circle cx="17.5" cy="7.25" r="2.2" fill={c}/><rect x="2.5" y="13" width="19" height="7.5" rx="3.75" stroke={c} strokeWidth="2"/><circle cx="6.5" cy="16.75" r="2.2" fill={c}/></svg>,
+ plus:(c='currentColor',s=20)=><svg width={s} height={s} viewBox="0 0 24 24" stroke={c} strokeWidth="2.6" strokeLinecap="round"><path d="M12 5v14M5 12h14"/></svg>,
+ back:(s=22)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7"/></svg>,
+ chev:(d='r',s=20)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{transform:d==='l'?'scaleX(-1)':'none'}}><path d="M9 5l7 7-7 7"/></svg>,
+ bell:(s=22)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7.5 2 7.5H4S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>,
+ srch:(s=18)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>,
+ more:(s=22)=><svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>,
+ spark:(c='currentColor',s=16)=><svg width={s} height={s} viewBox="0 0 24 24" fill={c}><path d="M12 2c.8 5.6 3.4 8.2 10 10-6.6 1.8-9.2 4.4-10 10-.8-5.6-3.4-8.2-10-10 6.6-1.8 9.2-4.4 10-10z"/></svg>,
+ x:(s=20)=><svg width={s} height={s} viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>,
+ chat:(s=22)=><svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7L5.5 21l4-2.3c.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>,
+ paste:(s=22)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="4" width="12" height="17" rx="3"/><path d="M9 4.5h6M9.5 11h5M9.5 15h5"/></svg>,
+ pen:(s=22)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>,
+ trash:(s=22)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>,
+ pal:(s=22)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="10" r="1.2" fill="currentColor"/></svg>,
+ out:(s=22)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg>,
+ clip:(c='currentColor',s=24)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="4" width="14" height="17" rx="3.5"/><path d="M9 3.5h6v2.5H9z" fill={c}/><path d="M8.8 13l2.2 2.2 4.2-4.4"/></svg>,
+ ok:(c='#fff',s=16)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+};
+const Logo=({s=88})=><svg width={s} height={s} viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#0E4A84"/><rect x="33" y="14" width="7" height="17" rx="3.5" fill="#9DB8D6"/><rect x="60" y="14" width="7" height="17" rx="3.5" fill="#9DB8D6"/><path d="M70 36H45a12 12 0 0 0-12 12v4a12 12 0 0 0 12 12h25" fill="none" stroke="#fff" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round"/><path d="M72 43q1 6.5 8 7.5-7 1-8 7.5-1-6.5-8-7.5 7-1 8-7.5z" fill="#CFE0F3"/></svg>;
+const Empty=({title,desc,children,icon})=><div className="empty"><svg width="84" height="84" viewBox="0 0 84 84" fill="none"><rect x="10" y="16" width="64" height="58" rx="16" fill="#E8EFF7"/><path d="M28 10v14M56 10v14" stroke="#9DB8D6" strokeWidth="5" strokeLinecap="round"/><path d="M30 46h24M30 58h14" stroke="#B7CBE2" strokeWidth="5" strokeLinecap="round"/></svg><b>{title}</b><p>{desc}</p>{children}</div>;
+/* ===== 컨텍스트 ===== */
+const Ctx=createContext(null);
+const useApp=()=>useContext(Ctx);
+/* ===== 공통 UI ===== */
+function Sheet({onClose,children,title}){
+ const [out,setOut]=useState(false);
+ const close=()=>{setOut(true);setTimeout(onClose,220)};
+ return <><div className="scrim" onClick={close} style={out?{opacity:0,transition:'opacity .2s'}:null}/><div className="bsheet" style={out?{transform:'translateY(100%)',transition:'transform .22s ease-in',animation:'none'}:null}><div className="g"/>{title&&<h3>{title}</h3>}{typeof children==='function'?children(close):children}</div></>;
+}
+function Dialog({title,desc,yes,no='취소',danger,onYes,onNo,href}){
+ return <><div className="scrim" onClick={onNo}/><div className="dlg"><h3>{title}</h3><p>{desc}</p><div className="row"><button className="btn ghost" onClick={onNo}>{no}</button>{href?<a className="btn" style={{textDecoration:'none'}} href={href} target="_blank" rel="noopener" onClick={onYes}>{yes}</a>:<button className={'btn'+(danger?' red':'')} onClick={onYes}>{yes}</button>}</div></div></>;
+}
+const Tag=({e,st})=>{const c=colorOf(e,st);return <span className="tag" style={{background:c+'1F',color:c}}>{e.type}</span>};
+/* D-Day 계산 */
+function ddInfo(e,today,seg){
+ if(seg==='apply'||inApply(e,today)){const n=diff(e.applyEnd,today);return {t:'마감 '+dl(n),hot:n<=3,done:false}}
+ const d=e.repeat?(nextOcc(e,today)||'0000-01-01'):(e.eventDate||e.applyEnd);if(!d)return {t:'상시',hot:false,done:true};
+ const n=diff(d,today);return n<0?{t:'종료',hot:false,done:true}:{t:dl(n),hot:n<=1,done:false};
+}
+const sub=(e,seg,today)=>{
+ if(isManual(e)){const nx=e.repeat?nextOcc(e,today):null;return [e.repeat?repText(e):null,nx?'다음 '+md(nx):null,e.eventTime,e.place].filter(Boolean).join(' · ')||'내 일정'}
+ const a=e.applyEnd?`신청 ${md(e.applyStart||e.applyEnd)}${e.applyStart&&e.applyStart!==e.applyEnd?'~'+md(e.applyEnd):''}`:'';
+ const v=e.eventDate?`행사 ${md(e.eventDate)}${e.eventTime?' '+e.eventTime:''}`:'';
+ return seg==='mine'&&v?v+(e.place?' · '+e.place:''):[a,v].filter(Boolean).join(' · ');
+};
+function EventCard({e,seg,i=0,onOpen,label,lcls=''}){
+ const {st,today}=useApp();const c=colorOf(e,st);const d=ddInfo(e,today,seg);
+ return <button className="card" style={{'--i':i}} onClick={()=>onOpen(e.id)}><span className="cb" style={{background:c}}/><div className="cm"><Tag e={e} st={st}/><div className="t">{e.title}</div><div className="s">{sub(e,seg,today)}</div></div><span className={'dd'+(label?lcls:(d.hot?' hot':'')+(d.done?' done':''))}>{label||d.t}</span></button>;
+}
+/* 스와이프 삭제 */
+function Swipe({children,onDelete}){
+ const [x,setX]=useState(0);const r=useRef({});
+ const down=ev=>{r.current={sx:ev.clientX,sy:ev.clientY,base:x,lock:null,moved:false}};
+ const move=ev=>{const s=r.current;if(s.sx==null)return;const dx=ev.clientX-s.sx,dy=ev.clientY-s.sy;
+  if(s.lock==null&&(Math.abs(dx)>8||Math.abs(dy)>8))s.lock=Math.abs(dx)>Math.abs(dy)?'x':'y';
+  if(s.lock==='x'){s.moved=true;setX(Math.max(-78,Math.min(0,s.base+dx)))}};
+ const up=()=>{const s=r.current;if(s.lock==='x')setX(x<-36?-78:0);r.current={}};
+ return <div className="swp" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClickCapture={ev=>{if(r.current.moved){ev.stopPropagation();ev.preventDefault();r.current.moved=false}else if(x<0){ev.stopPropagation();setX(0)}}}>
+  <button className="del" onClick={onDelete}>삭제</button>
+  <div style={{transform:`translateX(${x}px)`,transition:r.current.lock==='x'?'none':'transform .25s cubic-bezier(.3,.85,.3,1)',position:'relative',background:'#fff',borderRadius:16}}>{children}</div></div>;
+}
+/* ===== 분석 (AI + 대체) ===== */
+async function aiAnalyze(text,today){
+ const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
+ try{
+  const res=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,today}),signal:ctl.signal});
+  if(!res.ok)throw new Error('http '+res.status);
+  const r=await res.json();
+  if(!r||typeof r!=='object'||r.error)throw new Error('bad');
+  return r;
+ }finally{clearTimeout(tm)}
+}
+function localAnalyze(text,today){
+ const by=+today.slice(0,4);
+ const toD=(m,d)=>{let s=`${by}-${pad(m)}-${pad(d)}`;if(diff(s,today)<-60)s=`${by+1}-${pad(m)}-${pad(d)}`;return s};
+ const dates=l=>{const o=[];const re=/(\d{1,2})\s*(?:\/|월\s*)(\d{1,2})\s*일?/g;let m;while((m=re.exec(l)))if(+m[1]>=1&&+m[1]<=12&&+m[2]>=1&&+m[2]<=31)o.push(toD(+m[1],+m[2]));return o};
+ const lines=text.split('\n');let applyStart=null,applyEnd=null,eventDate=null,eventTime=null,place=null,target=null,link=null;
+ for(const l of lines){const ds=dates(l);const tm=l.match(/(\d{1,2}):(\d{2})/);
+  if(/신청|접수|등록|마감/.test(l)&&ds.length){applyStart=ds.length>1?ds[0]:null;applyEnd=ds[ds.length-1]}
+  else if(/일시|행사|발표|시상|진행|개최/.test(l)&&ds.length&&!eventDate){eventDate=ds[0];if(tm)eventTime=pad(tm[1])+':'+tm[2]}
+  else if(!eventDate&&!applyEnd&&ds.length){eventDate=ds[0];if(tm)eventTime=pad(tm[1])+':'+tm[2]}
+  const pm=l.match(/(?:장소)\s*[:：]\s*(.+)/);if(pm&&!place)place=pm[1].trim();
+  const tg=l.match(/대상\s*[:：]\s*(.+)/);if(tg&&!target)target=tg[1].replace(/\(.*?\)/g,'').trim();
+  const lk=l.match(/https:\/\/\S+/);if(lk&&!link)link=lk[0];}
+ let title=(lines.find(l=>l.trim())||'').replace(/\[[^\]]*\]|[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').replace(/(안내|공지|모집|접수)$/,'').trim().slice(0,30);
+ if(!title)title='새 일정';
+ const full=(lines.find(l=>l.trim())||'')+text.slice(0,80);
+ const type=/특강|강연|세미나|토크|대화/.test(full)?'강연':/공모전|경진|챌린지|대회/.test(full)&&!/체육/.test(full)?'공모전':/MT|행사|박람회|축제|체육|오리엔테이션|환영/.test(full)?'행사':'기타';
+ const ok=!!(applyEnd||eventDate);
+ return {ok,reason:'공지에서 날짜를 찾지 못했어요.',title,type,applyStart,applyEnd,eventDate,eventTime,place,target,link,summary:null,local:true};
+}
+const norm=s=>(s||'').replace(/\s+/g,'').toLowerCase();
+/* ===== 일정 폼 ===== */
+function EventForm({init,mode,onSave,onCancel,saveLabel='저장',dup,onDup}){
+ const {st,today}=useApp();
+ const [f,setF]=useState({title:'',type:TYPES[0],applyStart:'',applyEnd:'',eventDate:'',eventTime:'',place:'',target:'',summary:'',link:'',...init,rep:!!(init&&init.repeat),repDays:(init&&init.repeat&&init.repeat.days)||[],repUntil:(init&&init.repeat&&init.repeat.until)||''});
+ const [err,setErr]=useState({});
+ const set=(k,v)=>setF(o=>({...o,[k]:v}));
+ const manual=mode==='manual';
+ const validate=()=>{const e={};
+  if(!f.title.trim())e.title='제목을 입력해 주세요';
+  if(manual){if(!f.eventDate)e.eventDate='날짜를 선택해 주세요'}
+  else if(!f.applyEnd&&!f.eventDate){e.applyEnd='신청 마감일이나 행사일 중 하나는 필요해요'}
+  if(f.applyStart&&f.applyEnd&&f.applyStart>f.applyEnd)e.applyEnd='마감일이 시작일보다 빠를 수 없어요';
+  if(f.link&&!/^https:\/\//.test(f.link))e.link='https:// 로 시작하는 주소를 입력해 주세요';
+  if(manual&&f.rep){if(!f.repDays.length)e.repDays='요일을 하나 이상 선택해 주세요';if(f.repUntil&&f.eventDate&&f.repUntil<f.eventDate)e.repUntil='종료일이 시작일보다 빠를 수 없어요'}
+  setErr(e);return !Object.keys(e).length};
+ const go=()=>{if(!validate())return;
+  const o=Object.fromEntries(['title','applyStart','applyEnd','eventDate','eventTime','place','target','summary','link'].map(k=>[k,f[k]]));o.title=f.title.trim();o.type=manual?MINE:f.type;
+  ['applyStart','applyEnd','eventDate','eventTime','place','target','summary','link'].forEach(k=>{if(!o[k]||!String(o[k]).trim())o[k]=null});
+  if(manual){o.applyStart=null;o.applyEnd=null;o.link=null}
+  o.repeat=manual&&f.rep?{days:[...f.repDays].sort(),until:f.repUntil||null}:null;
+  onSave(o)};
+ const F=({k,label,type='text',ph,ta})=><div className={'fld'+(err[k]?' err':'')}><label>{label}</label>{ta?<textarea value={f[k]||''} placeholder={ph} onChange={e=>set(k,e.target.value)}/>:<input type={type} value={f[k]||''} placeholder={ph} onChange={e=>set(k,e.target.value)}/>}{err[k]&&<div className="em">{err[k]}</div>}</div>;
+ return <><div className="form">
+  {dup&&<div className="warn y">이미 등록된 일정과 같은 공지예요. 중복으로 등록하지 않도록 확인해 주세요.<div style={{display:'flex',gap:8,marginTop:8}}><button className="chip on" onClick={onDup}>기존 일정 보기</button></div></div>}
+  {F({k:'title',label:'제목',ph:'예) AI 활용 커리어 특강'})}
+  {!manual&&<div className="fld"><label>유형</label><div className="tsel">{TYPES.map(t=><button key={t} className={'chip'+(f.type===t?' on':'')} style={f.type===t?{background:st.typeColors[t]}:null} onClick={()=>set('type',t)}>{t}</button>)}</div></div>}
+  {!manual&&<div className="two">{F({k:'applyStart',label:'신청 시작',type:'date'})}{F({k:'applyEnd',label:'신청 마감',type:'date'})}</div>}
+  <div className="two">{F({k:'eventDate',label:manual?(f.rep?'시작 날짜':'날짜'):'행사일',type:'date'})}{F({k:'eventTime',label:'시간',type:'time'})}</div>
+  {manual&&<div className="fld"><div className="li" style={{padding:'2px 0',border:0}}><span className="g" style={{fontSize:15,fontWeight:600}}>매주 반복</span><button type="button" className={'tg'+(f.rep?' on':'')} onClick={()=>setF(o=>({...o,rep:!o.rep,repDays:!o.rep&&!o.repDays.length?[P(o.eventDate||today).getDay()]:o.repDays}))}/></div>
+   {f.rep&&<><div className="tsel" style={{margin:'10px 0 6px'}}>{WK.map((w,k)=><button key={k} type="button" className={'chip'+(f.repDays.includes(k)?' on':'')} onClick={()=>setF(o=>({...o,repDays:o.repDays.includes(k)?o.repDays.filter(x=>x!==k):[...o.repDays,k]}))}>{w}</button>)}</div>{err.repDays&&<div className="em">{err.repDays}</div>}
+   <div className={'fld'+(err.repUntil?' err':'')} style={{marginTop:10,marginBottom:0}}><label>반복 종료일 (비우면 계속 반복)</label><input type="date" value={f.repUntil} onChange={e=>set('repUntil',e.target.value)}/>{err.repUntil&&<div className="em">{err.repUntil}</div>}</div></>}</div>}
+  {F({k:'place',label:'장소',ph:'예) 제1공학관 201호'})}
+  {!manual&&F({k:'target',label:'대상',ph:'예) 전 학년 재학생'})}
+  {!manual&&F({k:'link',label:'신청 링크',ph:'https://'})}
+  {F({k:'summary',label:manual?'메모':'한 줄 요약',ta:true,ph:manual?'메모를 남겨 보세요':''})}
+ </div><div className="act"><button className="btn ghost" onClick={onCancel}>취소</button><button className="btn" onClick={go}>{saveLabel}</button></div></>;
+}
+/* ===== 오버레이 래퍼 ===== */
+const Ovl=({s,children,up})=><div className={'ovl'+(up?' up':'')+(s.leaving?' leave':'')} style={{zIndex:20+s.z}}>{children}</div>;
+const Head=({title,onBack,right,x})=><div className="dhead"><button className="ib" onClick={onBack}>{x?I.x(22):I.back()}</button><b style={{fontSize:17,flex:1,marginLeft:4}}>{title}</b>{right}</div>;
+/* ===== 상세 ===== */
+function Detail({s,nav}){
+ const {st,today,events,upd,del,toast}=useApp();
+ const e=events.find(x=>x.id===s.id);
+ const [menu,setMenu]=useState(false),[colorSheet,setCS]=useState(false),[confirmDel,setCD]=useState(false),[go,setGo]=useState(false),[done,setDone]=useState(false),[openOrig,setOO]=useState(false);
+ if(!e)return <Ovl s={s}><Head title="" onBack={nav.pop}/><Empty title="일정을 찾을 수 없어요" desc="삭제되었거나 이동된 일정이에요."><button className="btn" onClick={nav.pop}>돌아가기</button></Empty></Ovl>;
+ const c=colorOf(e,st);const d=ddInfo(e,today,inApply(e,today)?'apply':'mine');
+ 
+ return <Ovl s={s}>
+  <Head title="" onBack={nav.pop} right={<button className="ib" onClick={()=>setMenu(true)}>{I.more()}</button>}/>
+  <div style={{flex:1,minHeight:0,overflowY:'auto',paddingBottom:12}}>
+   <div className="hero"><div style={{display:'flex',gap:6,alignItems:'center'}}><Tag e={e} st={st}/>{e.done&&<span className="tag" style={{background:'#E8F6EF',color:'#12906B'}}>신청 완료</span>}</div><h2>{e.title}</h2><span className={'dd'+(d.hot?' hot':'')+(d.done?' done':'')}>{d.t}</span></div>
+   <div className="info">
+    {e.applyEnd&&<div className="r"><span className="l">신청 기간</span><span className="v">{e.applyStart&&e.applyStart!==e.applyEnd?`${mdw(e.applyStart)} ~ ${mdw(e.applyEnd)}`:mdw(e.applyEnd)+' 마감'}</span></div>}
+    {e.repeat?<><div className="r"><span className="l">반복</span><span className="v">{repText(e)}{e.eventTime?' '+e.eventTime:''}{e.repeat.until?` · ${md(e.repeat.until)}까지`:' · 계속'}</span></div>{nextOcc(e,today)&&<div className="r"><span className="l">다음</span><span className="v">{mdw(nextOcc(e,today))}</span></div>}</>:e.eventDate&&<div className="r"><span className="l">{isManual(e)?'날짜':'행사일'}</span><span className="v">{mdw(e.eventDate)}{e.eventTime?' '+e.eventTime:''}</span></div>}
+    {e.place&&<div className="r"><span className="l">장소</span><span className="v">{e.place}</span></div>}
+    {e.target&&<div className="r"><span className="l">대상</span><span className="v">{e.target}</span></div>}
+    {!e.applyEnd&&!e.eventDate&&<div className="r"><span className="l">일정</span><span className="v">상시</span></div>}
+   </div>
+   {e.summary&&<div className="ai"><div className="h">{I.spark('#0E4A84',14)}{isManual(e)?'메모':'AI 요약'}</div><p>{e.summary}</p></div>}
+   {e.notice&&<details className="orig" open={openOrig} onToggle={x=>setOO(x.target.open)}><summary>공지 원문 보기</summary><pre>{e.notice}</pre></details>}
+  </div>
+  <div className="act">
+   {isManual(e)?<button className="btn" onClick={()=>nav.push({t:'form',mode:'manual',editId:e.id})}>{I.pen(18)} 수정</button>
+   :e.done?<><button className="btn ghost" onClick={()=>{upd(e.id,{done:false});toast('신청 예정으로 되돌렸어요')}}>신청 취소</button>{e.link&&<a className="btn sec" style={{textDecoration:'none'}} href={e.link} target="_blank" rel="noopener">신청 링크</a>}</>
+   :<><button className="btn ghost" onClick={()=>setDone(true)}>신청 완료로 표시</button>{e.link?<button className="btn" onClick={()=>setGo(true)}>신청하기</button>:<button className="btn" disabled>링크 없음</button>}</>}
+  </div>
+  {menu&&<Sheet onClose={()=>setMenu(false)}>{close=><>
+   <button className="opt" onClick={()=>{close();setTimeout(()=>nav.push({t:'form',mode:isManual(e)?'manual':'edit',editId:e.id}),230)}}><span className="ic">{I.pen()}</span>일정 수정</button>
+   <button className="opt" onClick={()=>{close();setTimeout(()=>setCS(true),230)}}><span className="ic">{I.pal()}</span>색 변경</button>
+   <button className="opt red" onClick={()=>{close();setTimeout(()=>setCD(true),230)}}><span className="ic">{I.trash()}</span>삭제</button></>}</Sheet>}
+  {colorSheet&&<Sheet title="이 일정의 색" onClose={()=>setCS(false)}>{close=><><div className="sw">{PALETTE.map(p=><button key={p} className={c===p?'on':''} style={{background:p,color:p}} onClick={()=>{upd(e.id,{color:p});close()}}>{c===p&&I.ok()}</button>)}</div><button className="btn sec block" style={{marginTop:14}} onClick={()=>{upd(e.id,{color:null});close()}}>유형 기본 색으로</button></>}</Sheet>}
+  {confirmDel&&<Dialog title="일정을 삭제할까요?" desc={e.repeat?'반복 일정 전체가 삭제돼요. 잠시 동안은 실행 취소할 수 있어요.':'삭제한 뒤에도 잠시 동안은 실행 취소할 수 있어요.'} yes="삭제" danger onNo={()=>setCD(false)} onYes={()=>{setCD(false);nav.pop();del(e.id)}}/>}
+  {go&&<Dialog title="신청 페이지로 이동할까요?" desc="새 탭에서 신청 링크가 열려요. 신청을 마치고 돌아오면 완료 여부를 알려 주세요." yes="열기" href={e.link} onNo={()=>setGo(false)} onYes={()=>{setGo(false);setTimeout(()=>setDone(true),600)}}/>}
+  {done&&<Dialog title="신청을 완료하셨나요?" desc="완료로 표시하면 신청할 공지에서 빠지고, 행사일이 캘린더에 표시돼요." yes="완료했어요" no="아직이에요" onNo={()=>setDone(false)} onYes={()=>{setDone(false);upd(e.id,{done:true});toast(e.eventDate?'캘린더에 추가했어요':'신청 완료로 옮겼어요')}}/>}
+ </Ovl>;
+}
+/* ===== 폼 오버레이 ===== */
+function FormScr({s,nav}){
+ const {events,today,add:addEv,upd,toast}=useApp();
+ const ed=s.editId?events.find(x=>x.id===s.editId):null;
+ const mode=s.mode;const title=ed?'일정 수정':mode==='manual'?'일정 추가':'일정 정보 수정';
+ return <Ovl s={s} up><Head title={title} onBack={nav.pop} x/>
+  <EventForm mode={mode==='edit'?'edit':mode} init={ed||{eventDate:s.date||''}} saveLabel={ed?'저장':'추가'} onCancel={nav.pop}
+   onSave={o=>{if(ed){upd(ed.id,o);toast('일정을 수정했어요');nav.pop()}else{const id=addEv({...o,done:false});toast('일정을 추가했어요');nav.closeAll();nav.focus&&nav.focus(o.eventDate,'mine',id)}}}/></Ovl>;
+}
+/* ===== 공지 가져오기 ===== */
+function Import({s,nav}){
+ const {events,today,add:addEv,toast}=useApp();
+ const [text,setText]=useState(s.text||'');
+ const [ph,setPh]=useState(s.text?'run':'input');
+ const [step,setStep]=useState(0);
+ const [res,setRes]=useState(null);const [em,setEm]=useState('');
+ const run=async(t)=>{setPh('run');setStep(0);setEm('');
+  const t0=Date.now();let r,ai=true;
+  const timers=[setTimeout(()=>setStep(1),700),setTimeout(()=>setStep(2),1500)];
+  try{r=await aiAnalyze(t,today);
+   const dv=v=>v&&DATE_RE.test(v)&&!isNaN(P(v))?v:null;
+   r={ok:!!r.ok,reason:r.reason,title:(r.title||'').toString().slice(0,40),type:TYPES.includes(r.type)?r.type:'기타',applyStart:dv(r.applyStart),applyEnd:dv(r.applyEnd),eventDate:dv(r.eventDate),eventTime:r.eventTime&&TIME_RE.test(r.eventTime)?r.eventTime:null,place:r.place||null,target:r.target||null,link:r.link&&/^https:\/\//.test(r.link)?r.link:null,summary:r.summary||null};
+   if(r.ok&&!r.applyEnd&&!r.eventDate)r.ok=false}
+  catch(x){ai=false;r=localAnalyze(t,today)}
+  if(r.ok){const late=[r.applyEnd,r.eventDate].filter(Boolean).sort().pop();if(late<today){r.ok=false;r.reason='신청 마감이나 행사일이 이미 지난 공지예요.'}}
+  const wait=Math.max(0,2300-(Date.now()-t0));await new Promise(k=>setTimeout(k,wait));timers.forEach(clearTimeout);
+  setStep(3);setTimeout(()=>{setRes({...r,ai});setPh(r.ok?'review':'none')},450)};
+ useEffect(()=>{if(s.text)run(s.text)},[]);
+ const start=()=>{const t=text.trim();if(t.length<15){setEm(t?'공지 내용이 너무 짧아요. 전체 내용을 붙여넣어 주세요.':'붙여넣은 내용이 없어요.');return}run(t)};
+ const dup=res&&events.find(e=>(e.eventDate||'')===(res.eventDate||'')&&(norm(e.title)===norm(res.title)||norm(res.title).includes(norm(e.title))||norm(e.title).includes(norm(res.title))));
+ const steps=['공지 내용을 읽는 중','날짜와 장소를 찾는 중','일정으로 정리하는 중'];
+ return <Ovl s={s}><Head title="공지 가져오기" onBack={nav.pop}/>
+  {ph==='input'&&<div className="form fade"><div className="fld"><label>카카오톡 공지 붙여넣기</label><textarea style={{minHeight:220}} placeholder="카카오톡에서 복사한 공지 내용을 붙여넣어 주세요." value={text} onChange={e=>{setText(e.target.value);setEm('')}}/>{em&&<div className="em" style={{color:'var(--red)',fontSize:12,marginTop:6,fontWeight:600}}>{em}</div>}</div>
+   <button className="chip" onClick={()=>setText(NOTICE.chip(today))}>예시 공지 넣기</button><div style={{height:16}}/><button className="btn block" onClick={start}>{I.spark('#fff',16)} AI로 정리하기</button></div>}
+  {ph==='run'&&<div className="fade" style={{padding:'20px 0'}}><div className="big" style={{paddingTop:10}}><div className="float">{I.spark('#0E4A84',44)}</div><h3 style={{margin:'14px 0 2px',fontSize:19}}>공지를 정리하고 있어요</h3><span style={{color:'var(--gray)',fontSize:13.5}}>잠시만 기다려 주세요</span></div>
+   <div className="steps">{steps.map((t,i)=><div key={i} className={'st'+(step>i?' ok':step===i?' on':'')}><span className="dot">{step>i&&I.ok('#fff',14)}</span>{t}</div>)}</div>
+   <div style={{padding:'0 26px'}}><div className="sk" style={{width:'70%'}}/><div className="sk"/><div className="sk" style={{width:'85%'}}/></div></div>}
+  {ph==='none'&&<div className="fade" style={{padding:'10px 24px'}}><Empty title="일정으로 등록할 수 없어요" desc={(res&&res.reason)||'공지에서 날짜를 찾지 못했어요.'}><div style={{display:'grid',gap:8}}><button className="btn block" onClick={()=>{nav.pop();setTimeout(()=>nav.push({t:'form',mode:'manual'}),300)}}>직접 입력해서 추가</button><button className="btn ghost block" onClick={nav.pop}>돌아가기</button></div></Empty></div>}
+  {ph==='review'&&res&&<div style={{flex:1,minHeight:0,display:'flex',flexDirection:'column'}}><div style={{padding:'0 20px'}}><span className="aib">{I.spark('#0E4A84',13)}{res.ai?'AI가 정리했어요':'자동 분석으로 정리했어요'}</span>{!res.ai&&<div className="warn b">AI에 연결하지 못해 기본 분석을 사용했어요. 내용을 꼭 확인해 주세요.</div>}</div>
+   <EventForm init={res} mode="import" saveLabel="캘린더에 등록" dup={!!dup} onDup={()=>{nav.closeAll();nav.push({t:'detail',id:dup.id})}} onCancel={nav.pop} onSave={o=>{const id=addEv({...o,notice:text||s.text,source:'kakao',done:false,createdAt:Date.now()});toast('캘린더에 등록했어요');nav.closeAll();nav.focus(o.applyEnd?o.applyEnd:o.eventDate,o.applyEnd?'apply':'mine',id,true)}}/></div>}
+ </Ovl>;
+}
+/* ===== 카카오톡 시연 ===== */
+function Kakao({s,nav}){
+ const {today}=useApp();
+ const msgs=useMemo(()=>KAKAO(today),[today]);
+ const [hold,setHold]=useState(null);const [menu,setMenu]=useState(null);const [share,setShare]=useState(null);
+ const t=useRef(null);
+ const ds=(i,ev)=>{const r=ev.currentTarget.getBoundingClientRect();const host=ev.currentTarget.closest('.ovl').getBoundingClientRect();const pos={x:Math.min(r.left-host.left+20,host.width-170),y:Math.max(60,Math.min(r.top-host.top+8,host.height-260))};
+  setHold(i);t.current=setTimeout(()=>{setMenu({i,...pos});setHold(null)},480)};
+ const de=()=>{clearTimeout(t.current);setHold(null)};
+ return <Ovl s={s}><div className="kkh"><button className="ib" onClick={nav.pop}>{I.back()}</button><b>학과 단톡방 <span style={{fontWeight:500,color:'#4B5563',fontSize:13}}>143</span></b></div>
+  <div className="kk" onScroll={()=>setMenu(null)}>{msgs.map((m,i)=><div key={i} className={'msg'+(m.k==='me'?' me':'')}>{m.k!=='me'&&<div className="av">{m.n[0]}</div>}<div><div className="nm">{m.n}</div>
+   <div className={'bub'+(hold===i?' hold':'')} onPointerDown={m.notice?e=>ds(i,e):undefined} onPointerUp={de} onPointerLeave={de} onPointerCancel={de} onContextMenu={e=>e.preventDefault()}>{m.t}{m.notice&&<span className="ring"/>}</div></div></div>)}</div>
+  <div className="tip">공지를 길게 눌러 공유해 보세요</div>
+  {menu&&<><div className="scrim" style={{zIndex:25,background:'rgba(0,0,0,.25)'}} onClick={()=>setMenu(null)}/><div className="cm2" style={{left:menu.x,top:menu.y}}>{['답장','복사','전달'].map(x=><button key={x} onClick={()=>setMenu(null)}>{x}</button>)}<button className="hl" onClick={()=>{setShare(msgs[menu.i].t);setMenu(null)}}>공유</button></div></>}
+  {share&&<Sheet title="공유" onClose={()=>setShare(null)}>{close=><div className="apps">{[['카카오톡','#FEE500','K','#3A1D1D'],['메시지','#34C759','M'],['메일','#3B82F6','@'],['캠린더',null,null]].map(([n,bg,l,fg])=><button key={n} onClick={()=>{if(n==='캠린더'){const tx=share;close();setTimeout(()=>nav.push({t:'import',text:tx}),230)}else close()}}>{bg?<span className="ap" style={{background:bg,color:fg||'#fff'}}>{l}</span>:<span className="cam"><Logo s={54}/></span>}{n}</button>)}</div>}</Sheet>}
+ </Ovl>;
+}
+/* ===== 알림 ===== */
+function alertsOf(events,today,st){
+ if(!st.notify)return [];
+ return events.filter(e=>inApply(e,today)).map(e=>({e,n:diff(e.applyEnd,today)})).filter(a=>st.lead.some(l=>a.n<=l)).map(a=>({...a,key:a.e.id+':'+Math.min(...st.lead.filter(l=>a.n<=l))})).sort((a,b)=>a.n-b.n);
+}
+function Notifs({s,nav}){
+ const {events,today,st,setSt}=useApp();const al=alertsOf(events,today,st);
+ const [was]=useState(st.readKeys||[]);
+ useEffect(()=>{setSt(o=>({...o,readKeys:[...new Set([...(o.readKeys||[]),...al.map(a=>a.key)])]}))},[]);
+ return <Ovl s={s}><Head title="알림" onBack={nav.pop}/><div className="body">{al.length===0?<Empty title="새 알림이 없어요" desc={st.notify?'마감이 다가오는 신청 일정이 생기면 여기에서 알려 드려요.':'설정에서 마감 알림을 켜면 알림을 받을 수 있어요.'}/>:al.map(({e,n,key},i)=><button key={e.id} className="aln" style={{animation:'fade .4s both',animationDelay:i*50+'ms'}} onClick={()=>nav.push({t:'detail',id:e.id})}><span className="ic2" style={{background:n<=1?'var(--redt)':'var(--tint)',color:n<=1?'var(--red)':'var(--m)'}}>{I.bell(20)}</span><div style={{flex:1,minWidth:0}}><b>{e.title}</b><small>신청 마감 {n===0?'오늘':n+'일 전'} · {md(e.applyEnd)}</small></div>{!was.includes(key)&&<i style={{width:8,height:8,borderRadius:4,background:'var(--red)',flex:'none'}}/>}<span className={'dd'+(n<=1?' hot':'')}>{dl(n)}</span></button>)}</div></Ovl>;
+}
+/* ===== 색 설정 ===== */
+function Colors({s,nav}){
+ const {st,setSt}=useApp();
+ return <Ovl s={s}><Head title="유형별 색" onBack={nav.pop}/><div className="body">{[...TYPES,MINE].map(t=><div key={t} className="grp" style={{margin:'0 2px 14px'}}><h4 style={{display:'flex',alignItems:'center',gap:8}}><i style={{width:10,height:10,borderRadius:5,background:st.typeColors[t]}}/>{t}{t===MINE&&<span style={{fontWeight:400}}> (직접 추가한 일정은 모두 같은 색)</span>}</h4><div className="sw">{PALETTE.map(p=><button key={p} className={st.typeColors[t]===p?'on':''} style={{background:p,color:p}} onClick={()=>setSt(o=>({...o,typeColors:{...o.typeColors,[t]:p}}))}>{st.typeColors[t]===p&&I.ok()}</button>)}</div></div>)}</div></Ovl>;
+}
+/* ===== 캘린더 화면 (내 일정만) ===== */
+const onCal=e=>isManual(e)||(e.done&&!!e.eventDate);
+function CalScreen({nav,v,setV}){
+ const {events,today,st}=useApp();
+ const {sel,mon,dir}=v;
+ const areaRef=useRef(null);const [H,setH]=useState(560);
+ useLayoutEffect(()=>{const m=()=>areaRef.current&&setH(areaRef.current.clientHeight);m();const ro=new ResizeObserver(m);areaRef.current&&ro.observe(areaRef.current);return()=>ro.disconnect()},[]);
+ const peek=Math.max(240,Math.min(432,H-150)),rowH=peek/6,full=rowH,mid=(peek+full)/2;
+ const [top,setTop]=useState(null);const [drag,setDrag]=useState(false);const dr=useRef({});
+ const curTop=top==null?peek:Math.min(Math.max(top,full),peek);
+ useEffect(()=>{setTop(null)},[peek]);
+ const first=useMemo(()=>{const d=P(mon+'-01');d.setDate(1-d.getDay());return ymd(d)},[mon]);
+ const cells=useMemo(()=>Array.from({length:42},(_,i)=>add(first,i)),[first]);
+ const vis=useMemo(()=>events.filter(onCal),[events]);
+ const dayMap=useMemo(()=>{const m={};cells.forEach(d=>{m[d]=vis.filter(e=>occursOn(e,d)).sort((a,b)=>(a.eventTime||'99').localeCompare(b.eventTime||'99'))});return m},[cells,vis]);
+ const selRow=Math.max(0,Math.floor(cells.indexOf(sel)/7));
+ const p=(peek-curTop)/(peek-full||1);
+ const onDay=dayMap[sel]||[];
+ const maxC=rowH>=64?2:1;
+ const snap=(y,vy)=>{const pts=[full,mid,peek];let t=y+vy*120;let best=pts[0];pts.forEach(q=>{if(Math.abs(q-t)<Math.abs(best-t))best=q});setTop(best)};
+ const gd=ev=>{dr.current={y:ev.clientY,t:curTop,ly:ev.clientY,lt:Date.now(),vy:0};setDrag(true);ev.currentTarget.setPointerCapture(ev.pointerId)};
+ const gm=ev=>{const d=dr.current;if(d.y==null)return;const now=Date.now();d.vy=(ev.clientY-d.ly)/Math.max(1,now-d.lt);d.ly=ev.clientY;d.lt=now;setTop(Math.min(peek,Math.max(full,d.t+ev.clientY-d.y)))};
+ const gu=()=>{const d=dr.current;if(d.y==null)return;setDrag(false);snap(curTop,d.vy);dr.current={}};
+ const sw=useRef({});
+ const go=n=>{const d=P(mon+'-01');d.setMonth(d.getMonth()+n);const m=ymd(d).slice(0,7);const ns=add(m+'-01',Math.min(P(sel).getDate(),28)-1);setV(o=>({...o,mon:m,sel:ns,dir:n>0?'l':'r'}))};
+ const tdown=ev=>{sw.current={x:ev.clientX,y:ev.clientY}};
+ const tup=ev=>{const s=sw.current;if(s.x==null)return;const dx=ev.clientX-s.x,dy=ev.clientY-s.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1);sw.current={}};
+ const showToday=sel!==today||mon!==ymk(today);
+ const y=+mon.slice(0,4),mm=+mon.slice(5,7);
+ return <>
+  <div className="hd"><h1>{y}년 {mm}월</h1>{showToday&&<button className="pill" onClick={()=>setV(o=>({...o,mon:ymk(today),sel:today,dir:today>sel?'l':'r'}))}>오늘</button>}<button className="ib" onClick={()=>go(-1)}>{I.chev('l')}</button><button className="ib" onClick={()=>go(1)}>{I.chev('r')}</button><button className="ib pl" onClick={()=>nav.menu()}>{I.plus('#fff',18)}</button></div>
+  <div className="wk">{WK.map(w=><span key={w}>{w}</span>)}</div>
+  <div className="area" ref={areaRef}>
+   <div className="calbox" style={{height:curTop,transition:drag?'none':'height .32s cubic-bezier(.3,.85,.3,1)'}} onPointerDown={tdown} onPointerUp={tup}>
+    <div key={mon} className={'grid '+(dir||'')} style={{transform:`translateY(${-selRow*rowH*p}px)`,transition:drag?'none':'transform .32s cubic-bezier(.3,.85,.3,1)'}}>
+     {cells.map((d,i)=>{const dt=P(d);const out=ymk(d)!==mon;const en=dayMap[d]||[];
+      return <button key={d} className={'cell c3'+(out?' out':'')+(i%7===0?' sun':'')+(d===today?' today':'')+(d===sel?' sel':'')} style={{height:rowH}} onClick={()=>setV(o=>({...o,sel:d,mon:out?ymk(d):o.mon,dir:out?(d>mon+'-15'?'l':'r'):''}))}>
+       <span className="n">{dt.getDate()}</span>
+       {en.length>0&&<span className="evs">{en.slice(0,en.length>maxC?maxC-1:maxC).map(e=>{const c=colorOf(e,st);return <span key={e.id} className="ev" style={{background:c+'1F',color:c,boxShadow:`inset 2px 0 0 ${c}`}}>{e.title}</span>})}{en.length>maxC&&<span className="evm">+{en.length-maxC+1}</span>}</span>}
+      </button>})}
+    </div></div>
+   <div className={'sheet'+(drag?'':' anim')} style={{top:curTop}}>
+    <div className="grab" onPointerDown={gd} onPointerMove={gm} onPointerUp={gu} onPointerCancel={gu}><i/><div className="r"><b>{mdw(sel)}</b><span>{onDay.length>0?`${onDay.length}개 일정`:'일정 없음'}{sel===today?' · 오늘':''}</span></div></div>
+    <div className={'slist'+(curTop>full+2?' lock':'')}>
+     {onDay.length===0?<Empty title="이 날은 일정이 없어요" desc="신청을 완료한 행사와 직접 추가한 일정이 캘린더에 표시돼요."><button className="btn sec" onClick={()=>nav.menu(sel)}>{I.plus('#0E4A84',16)} 일정 추가</button></Empty>
+      :onDay.map((e,i)=><EventCard key={e.id+sel} e={e} seg="mine" i={i} label={e.eventTime||'종일'} lcls=" done" onOpen={id=>nav.push({t:'detail',id})}/>)}
+    </div></div>
+  </div></>;
+}
+/* ===== 신청 탭 ===== */
+const grpOf=n=>n===0?'오늘 마감':n<=3?'마감 임박':n<=7?'이번 주 마감':'여유 있어요';
+function ApplyScreen({nav}){
+ const {events,today,st,del,markSeen}=useApp();
+ const [seg,setSeg]=useState('apply');const [q,setQ]=useState('');const [ty,setTy]=useState('전체');
+ useEffect(()=>{markSeen()},[]);
+ const A=events.filter(e=>inApply(e,today)),D=events.filter(e=>!isManual(e)&&e.done);
+ const base=seg==='apply'?A:D;
+ const dk=e=>e.eventDate||'0000';
+ const shown=base.filter(e=>(ty==='전체'||e.type===ty)&&(!q.trim()||norm(e.title+(e.place||'')+e.type+(e.summary||'')).includes(norm(q))))
+  .sort(seg==='apply'?(a,b)=>a.applyEnd.localeCompare(b.applyEnd):(a,b)=>{const fa=dk(a)>=today,fb=dk(b)>=today;return fa!==fb?(fa?-1:1):fa?dk(a).localeCompare(dk(b)):dk(b).localeCompare(dk(a))});
+ const alerts=alertsOf(events,today,st).filter(a=>!(st.readKeys||[]).includes(a.key)).length;
+ let last=null;
+ return <>
+  <div className="hd"><h1>신청할 공지</h1><button className="ib" onClick={()=>nav.push({t:'notif'})}>{I.bell()}{alerts>0&&<span className="badge" key={alerts}>{alerts}</span>}</button><button className="ib pl" onClick={()=>nav.menu()}>{I.plus('#fff',18)}</button></div>
+  <div className="seg"><span className="th" style={{transform:seg==='apply'?'none':'translateX(100%)'}}/><button className={seg==='apply'?'on':''} onClick={()=>setSeg('apply')}>신청 예정 {A.length}</button><button className={seg==='done'?'on':''} onClick={()=>setSeg('done')}>신청 완료 {D.length}</button></div>
+  <div className="srch">{I.srch()}<input placeholder="제목, 장소로 검색" value={q} onChange={e=>setQ(e.target.value)}/>{q&&<button onClick={()=>setQ('')} style={{display:'grid'}}>{I.x(16)}</button>}</div>
+  <div className="chips">{['전체',...TYPES].map(t=><button key={t} className={'chip'+(ty===t?' on':'')} onClick={()=>setTy(t)}>{t}</button>)}</div>
+  <div className="body" key={seg+ty}>
+   {shown.length===0?(base.length===0?<Empty title={seg==='apply'?'신청할 공지가 없어요':'신청 완료한 공지가 없어요'} desc={seg==='apply'?'카카오톡 공지를 가져오면 마감일순으로 정리돼요.':'공지 상세에서 신청을 마치면 여기로 옮겨져요.'}>{seg==='apply'&&<button className="btn" onClick={()=>nav.menu()}>공지 가져오기</button>}</Empty>
+    :<Empty title={q?`‘${q}’ 검색 결과가 없어요`:'조건에 맞는 공지가 없어요'} desc="검색어나 필터를 바꿔 보세요."><button className="btn sec" onClick={()=>{setQ('');setTy('전체')}}>필터 초기화</button></Empty>)
+   :shown.map((e,i)=>{let h=null;if(seg==='apply'){const g=grpOf(diff(e.applyEnd,today));if(g!==last){h=<div className={'gh'+(g==='오늘 마감'||g==='마감 임박'?' hot':'')}>{g}</div>;last=g}}
+     return <React.Fragment key={e.id}>{h}<Swipe onDelete={()=>del(e.id)}><EventCard e={e} seg={seg==='apply'?'apply':'mine'} i={i} label={seg==='done'&&!e.eventDate?'완료':undefined} lcls=" done" onOpen={id=>nav.push({t:'detail',id})}/></Swipe></React.Fragment>})}
+   {shown.length>0&&<div style={{textAlign:'center',fontSize:12,color:'var(--gray)',padding:'6px 0'}}>{seg==='done'?'행사일이 있는 공지는 캘린더에도 표시돼요':'왼쪽으로 밀어서 삭제할 수 있어요'}</div>}
+  </div></>;
+}
+/* ===== 설정 ===== */
+function SettingsScreen({nav}){
+ const {st,setSt,toast,reset,today,events,push}=useApp();
+ const [dlg,setDlg]=useState(null);
+ const Tg=({on,f})=><button className={'tg'+(on?' on':'')} onClick={f} aria-pressed={on}/>;
+ return <><div className="hd"><h1>설정</h1></div><div className="body" style={{paddingTop:4}}>
+  <div className="grp"><h4>알림</h4><div className="lst">
+   <div className="li"><span className="g">마감 알림<small>신청 마감이 다가오면 알려 드려요</small></span><Tg on={st.notify} f={()=>setSt(o=>({...o,notify:!o.notify}))}/></div>
+   {st.notify&&<div className="li" style={{display:'block'}}><div style={{marginBottom:8}}>알림 시점</div><div className="tsel">{[[3,'3일 전'],[1,'1일 전'],[0,'당일']].map(([n,l])=><button key={n} className={'chip'+(st.lead.includes(n)?' on':'')} onClick={()=>setSt(o=>{const has=o.lead.includes(n);if(has&&o.lead.length===1){toast('알림 시점은 하나 이상 선택해야 해요');return o}return {...o,lead:has?o.lead.filter(x=>x!==n):[...o.lead,n]}})}>{l}</button>)}</div></div>}
+   <button className="li" onClick={()=>{const a=alertsOf(events,today,st)[0];push(a?{title:a.e.title+' 신청 마감 '+dl(a.n),id:a.e.id}:{title:'알림 미리보기',body:'마감이 다가오는 일정이 없어요.'})}}><span className="g">알림 미리보기<small>푸시 알림이 어떻게 보이는지 확인해요</small></span>{I.chev('r',18)}</button></div></div>
+  <div className="grp"><h4>화면</h4><div className="lst"><button className="li" onClick={()=>nav.push({t:'colors'})}><span className="g">유형별 일정 색<small>강연·공모전·행사·기타</small></span><span style={{display:'flex',gap:4}}>{[...TYPES,MINE].map(t=><i key={t} style={{width:12,height:12,borderRadius:6,background:st.typeColors[t]}}/>)}</span>{I.chev('r',18)}</button></div></div>
+  <div className="grp"><h4>시연</h4><div className="lst">
+   <div className="li"><span className="g">기준 날짜 고정<small>{st.demo?`시연용으로 ${mdw(DEMO)}에 맞춰요`:`오늘(${mdw(today)}) 날짜를 써요`}</small></span><Tg on={st.demo} f={()=>setDlg('demo')}/></div>
+   <button className="li" onClick={()=>setDlg('reset')}><span className="g" style={{color:'var(--red)'}}>예시 데이터로 초기화<small>추가·수정한 일정이 모두 사라져요</small></span></button>
+   <button className="li" onClick={()=>nav.onboard()}><span className="g">시작 안내 다시 보기</span>{I.chev('r',18)}</button></div></div>
+  <div className="grp"><h4>정보</h4><div className="lst"><div className="li"><span className="g">캠린더 CamLendar<small>버전 1.0 · 결초보은조 이초은·김세진</small></span></div></div></div>
+  {dlg==='demo'&&<Dialog title="기준 날짜를 바꿀까요?" desc="예시 일정이 새 기준 날짜에 맞춰 다시 만들어져요." yes="바꾸기" onNo={()=>setDlg(null)} onYes={()=>{setDlg(null);reset(!st.demo)}}/>}
+  {dlg==='reset'&&<Dialog title="초기화할까요?" desc="추가하거나 수정한 일정이 모두 사라지고 예시 일정이 다시 채워져요." yes="초기화" danger onNo={()=>setDlg(null)} onYes={()=>{setDlg(null);reset(st.demo)}}/>}
+ </div></>;
+}
+/* ===== 온보딩 ===== */
+function Onboard({onDone}){
+ const [i,setI]=useState(0);const sx=useRef(null);
+ const S=[
+  {h:'흩어진 공지,\n하나의 캘린더로',p:'카카오톡 단톡방에 묻힌 학교 공지를\n한곳에서 날짜별로 확인해요.',v:<div style={{position:'relative',width:240,height:200}}>{[0,1,2].map(k=><div key={k} className="fly" style={{position:'absolute',left:10+k*30,top:10+k*14,animationDelay:k*.7+'s',background:'#FEE500',borderRadius:14,padding:'8px 12px',fontSize:12,fontWeight:700}}>공지 {k+1}</div>)}<div style={{position:'absolute',right:0,bottom:0}}><Logo s={110}/></div></div>},
+  {h:'공유만 하면\nAI가 정리해요',p:'공지를 길게 눌러 캠린더로 공유하면\n제목·신청 기간·장소를 찾아 줘요.',v:<div className="float" style={{width:250,background:'#fff',border:'1px solid var(--bd)',borderRadius:22,padding:'16px 18px',boxShadow:'0 14px 34px rgba(14,74,132,.12)'}}><div className="aib">{I.spark('#0E4A84',13)}AI가 정리했어요</div>{[['제목','AI 활용 커리어 특강'],['신청','10/12 ~ 10/18'],['행사','10/21 14:00']].map(([a,b])=><div key={a} style={{display:'flex',gap:12,padding:'7px 0',borderBottom:'1px solid var(--lg)',fontSize:13.5}}><span style={{color:'var(--gray)',width:34}}>{a}</span><b>{b}</b></div>)}</div>},
+  {h:'마감도\n놓치지 않아요',p:'신청 기간과 D-Day를 한눈에 보고\n신청을 마친 행사는 캘린더에 모여요.',v:<div style={{display:'grid',gap:10,width:260}}>{[['강연','AI 활용 커리어 특강','D-4','#8A4FD6'],['공모전','교내 아이디어 공모전','D-6','#D6457A'],['행사','학과 MT 참가 신청','D-8','#12906B']].map(([t,n,d,c],k)=><div key={k} className="card sl" style={{margin:0,animationDelay:k*.15+'s',padding:'10px 12px'}}><span className="cb" style={{background:c}}/><div className="cm"><span className="tag" style={{background:c+'1F',color:c}}>{t}</span><div className="t" style={{fontSize:14}}>{n}</div></div><span className={'dd'+(k===0?' hot':'')}>{d}</span></div>)}</div>}];
+ const s=S[i];
+ return <div className="ob" onPointerDown={e=>sx.current=e.clientX} onPointerUp={e=>{if(sx.current==null)return;const dx=e.clientX-sx.current;if(dx<-50&&i<2)setI(i+1);if(dx>50&&i>0)setI(i-1);sx.current=null}}>
+  <div style={{display:'flex',justifyContent:'flex-end',padding:'8px 20px'}}><button style={{color:'var(--gray)',fontWeight:600,fontSize:14,padding:8}} onClick={onDone}>건너뛰기</button></div>
+  <div className="obv" key={'v'+i}><div className="sl">{s.v}</div></div>
+  <div className="obt" key={'t'+i}><h2 className="sl" style={{whiteSpace:'pre-line'}}>{s.h}</h2><p className="sl" style={{whiteSpace:'pre-line',animationDelay:'.08s'}}>{s.p}</p></div>
+  <div className="dots">{S.map((_,k)=><i key={k} className={k===i?'on':''}/>)}</div>
+  <div className="obf">{i>0&&<button className="btn ghost" style={{width:84}} onClick={()=>setI(i-1)}>이전</button>}<button className="btn" style={{flex:1}} onClick={()=>i<2?setI(i+1):onDone()}>{i<2?'다음':'시작하기'}</button></div></div>;
+}
+/* ===== 앱 ===== */
+function App(){
+ const saved=useMemo(loadS,[]);
+ const [st,setSt]=useState(()=>({...defSettings(),...(saved&&saved.st)}));
+ const today=st.demo?DEMO:ymd(new Date());
+ const [events,setEvents]=useState(()=>saved&&saved.events&&saved.base===(saved.st&&saved.st.demo?DEMO:ymd(new Date()))?saved.events:seed(st.demo?DEMO:ymd(new Date())));
+ const [phase,setPhase]=useState('splash');
+ const [tab,setTab]=useState('cal');
+ const [stack,setStack]=useState([]);
+ const [v,setV]=useState({filter:'all',sel:today,mon:ymk(today),dir:''});
+ const [tst,setTst]=useState(null);const [menu,setMenu]=useState(null);const [pushN,setPushN]=useState(null);
+ const [desk,setDesk]=useState(innerWidth>=520);
+ useEffect(()=>{const f=()=>setDesk(innerWidth>=520);addEventListener('resize',f);return()=>removeEventListener('resize',f)},[]);
+ useEffect(()=>{saveS({st,events,base:today})},[st,events,today]);
+ useEffect(()=>{
+  let shared=null;try{shared=new URLSearchParams(location.search).get('text')}catch(e){}
+  if(shared&&shared.trim()){
+   try{history.replaceState(null,'',location.pathname)}catch(e){}
+   const t=setTimeout(()=>{setSt(o=>({...o,seen:true}));setPhase('app');pushS({t:'import',text:shared.trim()})},700);
+   return()=>clearTimeout(t)}
+  const t=setTimeout(()=>setPhase(st.seen?'app':'onboard'),1900);return()=>clearTimeout(t)},[]);
+ /* 마감 지난 신청 예정 일정 정리 */
+ useEffect(()=>{const ex=events.filter(e=>expired(e,today));if(ex.length){setEvents(o=>o.filter(e=>!expired(e,today)))}},[today]);
+ const tt=useRef(null);
+ const toast=useCallback((msg,action,fn)=>{clearTimeout(tt.current);setTst({msg,action,fn,id:Date.now()});tt.current=setTimeout(()=>{setTst(o=>o&&{...o,out:true});setTimeout(()=>setTst(null),260)},4200)},[]);
+ const push=useCallback(o=>{setPushN({...o});setTimeout(()=>setPushN(p=>p&&{...p,out:true}),3800);setTimeout(()=>setPushN(null),4200)},[]);
+ const addEv=o=>{const id='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);setEvents(l=>[...l,{...o,id}]);return id};
+ const upd=(id,p)=>setEvents(l=>l.map(e=>e.id===id?{...e,...p}:e));
+ const del=id=>{const e=events.find(x=>x.id===id);setEvents(l=>l.filter(x=>x.id!==id));toast('일정을 삭제했어요','실행 취소',()=>{setEvents(l=>l.some(x=>x.id===id)?l:[...l,e]);setTst(null)})};
+ const reset=demo=>{const b=demo?DEMO:ymd(new Date());const ns={...st,demo};setSt(ns);setEvents(seed(b));setV({filter:'all',sel:b,mon:ymk(b),dir:''});toast('예시 일정으로 새로 채웠어요')};
+ const pop=()=>{setStack(s=>{const t=s.filter(x=>!x.leaving).slice(-1)[0];return t?s.map(x=>x===t?{...x,leaving:true}:x):s});setTimeout(()=>setStack(s=>s.filter(x=>!x.leaving)),270)};
+ const pushS=o=>setStack(s=>[...s,{...o,key:Math.random(),z:s.length}]);
+ const nav={pop,push:pushS,closeAll:()=>setStack([]),tab:t=>{setStack([]);setTab(t)},menu:d=>setMenu({date:d}),onboard:()=>setPhase('onboard'),
+  focus:(d,seg,id,isNew)=>{if(seg==='apply')setTab('apply');else{setTab('cal');if(d)setV({sel:d,mon:ymk(d),dir:''})}if(isNew)setTimeout(()=>pushS({t:'detail',id}),350)}};
+ const markSeen=()=>setEvents(l=>l.map(e=>e.createdAt&&!e.seen?{...e,seen:true}:e));
+ const ctx={st,setSt,today,events,add:addEv,upd,del,toast,reset,push,markSeen};
+ const openMenu=menu&&<Sheet title="일정 추가" onClose={()=>setMenu(null)}>{close=><>
+  <button className="opt" onClick={()=>{close();setTimeout(()=>nav.push({t:'kakao'}),230)}}><span className="ic">{I.chat()}</span><span>카카오톡에서 공지 가져오기<small>단톡방 공지를 길게 눌러 공유해요</small></span></button>
+  <button className="opt" onClick={()=>{close();setTimeout(()=>nav.push({t:'import'}),230)}}><span className="ic">{I.paste()}</span><span>공지 붙여넣기<small>복사한 공지를 AI가 정리해요</small></span></button>
+  <button className="opt" onClick={()=>{const d=menu.date;close();setTimeout(()=>nav.push({t:'form',mode:'manual',date:d}),230)}}><span className="ic">{I.pen()}</span><span>직접 일정 추가<small>나만의 일정을 만들어요</small></span></button></>}</Sheet>;
+ const urgent=events.filter(e=>inApply(e,today)&&diff(e.applyEnd,today)<=3).length;
+ const live=stack.filter(x=>!x.leaving);
+ return <Ctx.Provider value={ctx}><div className={desk?'stage':''}><div className={'phone'+(desk?'':' full')}>
+  {desk&&<div className="sbar" style={{position:'absolute',left:0,right:0,top:0,zIndex:100,pointerEvents:'none'}}><span>9:41</span><span><i/><i/><i/></span></div>}
+  <div className="scr"><div className="main">
+   {tab==='cal'&&<div key="c" className="fade" style={{flex:1,minHeight:0,display:'flex',flexDirection:'column'}}><CalScreen nav={nav} v={v} setV={setV}/></div>}
+   {tab==='apply'&&<div key="l" className="fade" style={{flex:1,minHeight:0,display:'flex',flexDirection:'column'}}><ApplyScreen nav={nav}/></div>}
+   {tab==='set'&&<div key="s" className="fade" style={{flex:1,minHeight:0,display:'flex',flexDirection:'column'}}><SettingsScreen nav={nav}/></div>}
+  </div>
+  <div className="tabs">{[['cal','캘린더',I.cal],['apply','신청',I.clip],['set','설정',I.tog]].map(([k,l,ic])=><button key={k} style={{position:'relative'}} className={tab===k?'on':''} onClick={()=>{setStack([]);setTab(k)}}>{ic('currentColor',24)}{l}{k==='apply'&&urgent>0&&<span className="tb" key={urgent}>{urgent}</span>}</button>)}</div></div>
+  {stack.map((s,i)=>{const p={s:{...s,z:i},nav};return s.t==='detail'?<Detail key={s.key} {...p}/>:s.t==='form'?<FormScr key={s.key} {...p}/>:s.t==='import'?<Import key={s.key} {...p}/>:s.t==='kakao'?<Kakao key={s.key} {...p}/>:s.t==='notif'?<Notifs key={s.key} {...p}/>:s.t==='colors'?<Colors key={s.key} {...p}/>:null})}
+  {openMenu}
+  {pushN&&<button className={'push'+(pushN.out?' out':'')} onClick={()=>{setPushN(null);if(pushN.id!=null&&typeof pushN.id==='string')nav.push({t:'detail',id:pushN.id})}}><span className="ap"><Logo s={38}/></span><div><b>캠린더 · 마감 임박</b><small>{pushN.title}{pushN.body?'\n'+pushN.body:''}</small></div></button>}
+  {tst&&<div key={tst.id} className={'toast'+(tst.out?' out':'')}><span>{tst.msg}</span>{tst.action&&<button onClick={tst.fn}>{tst.action}</button>}</div>}
+  {phase==='onboard'&&<Onboard onDone={()=>{setSt(o=>({...o,seen:true}));setPhase('app')}}/>}
+  {phase==='splash'&&<div className="splash"><div className="lg"><Logo s={96}/></div><h1>캠린더</h1><p>흩어진 공지를 하나로, 캠린더</p><div className="ldb"><i/></div></div>}
+ </div></div></Ctx.Provider>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
