@@ -1,52 +1,39 @@
 // 캠린더 AI 요약 서버 함수 (Vercel)
 // 1) 앱이 공지 텍스트를 보내면
 // 2) 이 함수가 Gemini API에 물어보고
-// 3) 정리된 공지 정보(JSON)를 앱에 돌려준다.
+// 3) 정리된 일정 정보(JSON)를 앱에 돌려준다.
 // API 키는 코드에 쓰지 않고, Vercel 설정의 환경 변수 GEMINI_API_KEY에서 읽는다.
-// 원칙: AI는 내용을 뽑고, 날짜 형식·순서 같은 검증은 코드가 한다.
 
 const MODELS = [
   process.env.GEMINI_MODEL,   // 필요하면 Vercel 설정에서 모델 이름을 직접 지정
-  'gemini-flash-latest',      // 일반 Flash (판단이 더 정확)
-  'gemini-flash-lite-latest', // 가벼운 모델 (붐빌 때 대신)
-  'gemini-3.5-flash-lite',
+  'gemini-flash-lite-latest', // 가볍고 빠른 모델 — 공지 정리에는 충분하고 덜 붐빔
+  'gemini-3.5-flash-lite',    // 구글이 안내한 대체 모델
+  'gemini-flash-latest',      // 붐비지 않을 때 쓰는 일반 Flash
   'gemini-3.7-flash',
 ].filter(Boolean);
 
 function buildPrompt(text, today) {
-  return `너는 대학생을 위해 학교 단톡방 공지를 읽고 정리하는 도우미야. 아래 공지를 읽고 JSON 객체 하나만 출력해.
-오늘 날짜: ${today}. 연도가 없으면 오늘 기준으로 가장 자연스러운 연도로 해석해("다음 주 화요일", "내일" 같은 표현도 오늘 기준으로 계산). 날짜는 YYYY-MM-DD, 시간은 24시간 HH:MM. 없는 값은 null.
-
-필드:
-- isNotice: 학교·학생 대상 공지면 true, 잡담·인사처럼 공지가 아니면 false
-- kind: 학생이 할 행동 기준으로 하나만 고름
-  "deadline" = 기한 안에 신청·지원·제출·설문·회수 등 해야 할 일이 있음
-  "event" = 신청 없이 그 날짜·기간에 가거나 이용하면 되는 행사·특강·공간 개방
-  "info" = 읽고 알기만 하면 됨 (결과 발표, 선거 공고, 제휴 안내, 투표율, 광고 등)
-- title: 대괄호 태그·단체명·이모지를 뺀 20자 안팎의 짧은 제목
-- summary: 핵심 한 줄 (35자 이내, 명사형으로 끝냄)
-- bullets: 꼭 알아야 할 내용 최대 3개 (각 30자 이내)
-- dates: 공지에 나온 날짜 목록. 각 항목 {label, type, start, end, time, endTime, conditional, calendar}
-  label: "지원 마감", "신청 마감", "행사", "서류 발표", "면접", "이용 기간", "회수 마감" 같은 짧은 이름
-  type: "deadline"(무언가를 해야 하는 마감일) | "event"(행사·참석일) | "period"(여러 날 이용 가능한 기간) | "step"(발표·결과 등 확인할 날)
-  start/end: 기간이면 시작과 끝, 하루면 end는 null. "~ 11월 21일까지"처럼 끝만 있으면 start에 그 날짜
-  time/endTime: 시간이 있으면 HH:MM. "18:00~09:00"처럼 다음 날로 넘어가도 적힌 그대로
-  conditional: "합격 시 면접"처럼 조건부 일정이면 true
-  calendar: 학생 캘린더에 표시할 가치가 있으면 true. 마감·행사·발표·면접·짧은 이용 기간은 true. 활동 기간, 제휴·할인 기간, 수업·사업 운영 기간처럼 몇 주~몇 달씩 이어져서 캘린더를 가리기만 하는 참고용 기간은 false
-- place: 장소 (여러 곳이면 쉼표로)
-- target: 참여 대상
-- how: 신청·참여 방법 한 줄 (예: "구글폼 제출", "이메일 제출", "카드뉴스 QR", "현장 방문", "신청 필요 없음")
-- link: 공지에 적힌 신청·상세 https 주소 하나 (문의용 채널 주소는 제외)
-- contact: 문의처 한 줄 (인스타 계정, 카카오톡 채널, 이메일 등. 개인 휴대폰 번호는 넣지 말 것)
-- notes: 예외·주의사항 최대 3개 (예: "12/12(토) 07:30~18:00 사용 금지")
-- hasImage: "카드뉴스 참고", "QR코드"처럼 사진에만 있는 정보가 있으면 true
-- isAd: 학교 밖 업체의 광고면 true
-
+  return `너는 대학 공지를 일정으로 정리하는 도우미야. 아래 카카오톡 공지에서 일정 정보를 뽑아 JSON 객체 하나만 출력해.
+오늘 날짜: ${today}. 연도가 없으면 오늘 이후 가장 가까운 날짜로 해석해. 날짜는 YYYY-MM-DD, 시간은 24시간 HH:MM. 없는 값은 null.
+필드: ok(신청 기간이나 행사 날짜가 하나라도 있으면 true, 날짜가 전혀 없으면 false), reason(ok가 false일 때 이유 한 줄), title(대괄호 태그·이모지 뺀 30자 이내 제목), type("강연"|"공모전"|"행사"|"기타" 중 하나), applyStart, applyEnd, eventDate(행사 첫날), eventEnd(여러 날 행사의 마지막 날, 하루짜리면 null), eventTime, place, target(참여 대상), link(공지에 적힌 https 주소), summary(핵심을 담은 45자 이내 한 줄 요약, 명사형으로 끝냄).
 공지:
 ---
 ${text}
 ---`;
 }
+
+// 모델이 항상 같은 모양의 JSON을 내도록 형식을 지정한다
+const S = { type: 'STRING', nullable: true };
+const SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    ok: { type: 'BOOLEAN' }, reason: S, title: { type: 'STRING' },
+    type: { type: 'STRING', enum: ['강연', '공모전', '행사', '기타'] },
+    applyStart: S, applyEnd: S, eventDate: S, eventEnd: S, eventTime: S,
+    place: S, target: S, link: S, summary: S,
+  },
+  required: ['ok', 'title', 'type', 'applyStart', 'applyEnd', 'eventDate', 'eventEnd', 'eventTime', 'place', 'target', 'link', 'summary'],
+};
 
 const pad = n => String(n).padStart(2, '0');
 // '2026.12.22', '12/22', '12월 22일' 같은 다양한 날짜 표기를 YYYY-MM-DD로 맞춘다
@@ -61,7 +48,7 @@ function normDate(v, today) {
     if (!m) return null;
     mo = +m[1]; d = +m[2]; y = +today.slice(0, 4);
     const cand = new Date(y, mo - 1, d), base = new Date(today);
-    if ((cand - base) / 864e5 < -120) y += 1; // 넉 달 넘게 지난 날짜면 내년으로 본다
+    if ((cand - base) / 864e5 < -60) y += 1; // 두 달 넘게 지난 날짜면 내년으로 본다
   }
   if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
   return `${y}-${pad(mo)}-${pad(d)}`;
@@ -75,45 +62,34 @@ function normTime(v) {
   if (m) { let h = +m[2]; if (m[1] && h < 12) h += 12; return `${pad(h)}:${pad(+(m[3] || 0))}`; }
   return null;
 }
-const str = (v, n = 80) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null);
-const arr = (v, n, len) => (Array.isArray(v) ? v.map(x => str(x, len)).filter(Boolean).slice(0, n) : []);
 // 배열이나 한 번 더 감싼 객체로 와도 알맹이만 꺼낸다
 function unwrap(r) {
   if (Array.isArray(r)) r = r.find(x => x && typeof x === 'object') || {};
-  if (r && typeof r === 'object' && !('title' in r) && !('kind' in r)) {
-    const inner = Object.values(r).find(x => x && typeof x === 'object' && !Array.isArray(x));
+  if (r && typeof r === 'object' && !('title' in r) && !('applyEnd' in r) && !('eventDate' in r)) {
+    const inner = Object.values(r).find(x => x && typeof x === 'object');
     if (inner) return unwrap(inner);
   }
   return r || {};
 }
-const TYPES = ['deadline', 'event', 'period', 'step'];
 function normalize(raw, today) {
   const r = unwrap(raw);
-  const dates = (Array.isArray(r.dates) ? r.dates : []).map(d => {
-    if (!d || typeof d !== 'object') return null;
-    let start = normDate(d.start, today), end = normDate(d.end, today);
-    if (!start && end) { start = end; end = null; }
-    if (!start) return null;
-    if (end && end < start) end = null;           // 끝이 시작보다 빠르면 버린다
-    if (end === start) end = null;
-    let type = TYPES.includes(d.type) ? d.type : 'event';
-    if (type === 'period' && !end) type = 'event';
-    return { label: str(d.label, 16) || (type === 'deadline' ? '마감' : '일정'), type, start, end, time: normTime(d.time), endTime: normTime(d.endTime), conditional: !!d.conditional, calendar: d.calendar !== false && !(type !== 'deadline' && end && (new Date(end) - new Date(start)) / 864e5 > 21) };
-  }).filter(Boolean).slice(0, 8);
-  let kind = ['deadline', 'event', 'info'].includes(r.kind) ? r.kind : 'info';
-  if (kind === 'deadline' && !dates.some(d => d.type === 'deadline')) kind = dates.length ? 'event' : 'info';
-  if (kind === 'event' && !dates.length) kind = 'info';
-  const link = typeof r.link === 'string' && /^https:\/\//.test(r.link.trim()) ? r.link.trim() : null;
-  return {
-    isNotice: r.isNotice !== false,
-    kind, title: str(r.title, 40) || '제목 없는 공지', summary: str(r.summary, 60),
-    bullets: arr(r.bullets, 3, 60), dates,
-    place: str(r.place), target: str(r.target), how: str(r.how), link, contact: str(r.contact),
-    notes: arr(r.notes, 3, 80), hasImage: !!r.hasImage, isAd: !!r.isAd,
+  const o = {
+    title: String(r.title || '').trim().slice(0, 40),
+    type: ['강연', '공모전', '행사', '기타'].includes(r.type) ? r.type : '기타',
+    applyStart: normDate(r.applyStart, today), applyEnd: normDate(r.applyEnd, today),
+    eventDate: normDate(r.eventDate, today), eventEnd: normDate(r.eventEnd, today),
+    eventTime: normTime(r.eventTime),
+    place: r.place || null, target: r.target || null,
+    link: typeof r.link === 'string' && /^https:\/\//.test(r.link) ? r.link : null,
+    summary: r.summary || null,
   };
+  if (!o.applyEnd && o.applyStart && !o.eventDate) o.applyEnd = o.applyStart;
+  o.ok = !!(o.applyEnd || o.eventDate);          // 날짜가 하나라도 있으면 등록 가능
+  o.reason = o.ok ? null : (r.reason || '공지에서 날짜를 찾지 못했어요.');
+  return o;
 }
 
-async function callGemini(model, key, prompt, ms = 12000) {
+async function callGemini(model, key, prompt, schema = false, ms = 12000) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), ms);
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
@@ -122,7 +98,7 @@ async function callGemini(model, key, prompt, ms = 12000) {
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
+      generationConfig: { responseMimeType: 'application/json', temperature: 0.1, ...(schema ? { responseSchema: SCHEMA } : {}) },
     }),
     signal: ctl.signal,
   }).catch(e => { throw new Error(`${model}: ${e.name === 'AbortError' ? '시간 초과' : e.message}`); }).finally(() => clearTimeout(timer));
@@ -135,29 +111,29 @@ async function callGemini(model, key, prompt, ms = 12000) {
   return JSON.parse(out.replace(/^```json\s*|```$/g, '').trim());
 }
 
-const SAMPLE = '[소프트웨어융합대학 학생회 LINK] #43\n안녕하십니까, 제10대 소프트웨어융합대학 학생회 LINK입니다.\n기말고사 기간 동안 오픈스페이스를 제공합니다.\n🗓 제공 기간\n- 12/09(화) ~ 12/18(금)\n✨️ 제공 장소\n- 융합교육관 305, 306, 307호\n📢 유의사항\n- 제공된 강의실은 매일 18:00 ~ 09:00에만 사용 가능합니다.\n- 306호의 경우 월요일은 19시 이후부터 사용 가능합니다.\n- 12일 토요일은 전 강의실 07:30 ~ 18:00까지 사용 금지\n* 문의사항\nLINK 인스타그램 @hyu_computing';
-
 module.exports = async function handler(req, res) {
   const key = (process.env.GEMINI_API_KEY || '').trim();
 
-  // 진단용: /api/analyze?test=1 → 예시 공지를 실제로 정리해 본 결과
+  // 진단용: 브라우저에서 /api/analyze 주소를 그냥 열면 연결 상태를 보여 준다 (키 값은 절대 보여 주지 않음)
   if (req.method === 'GET' && req.query && req.query.test) {
     if (!key) return res.status(200).json({ ok: false, problem: 'GEMINI_API_KEY 환경 변수가 없어요.' });
-    const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const today = new Date().toISOString().slice(0, 10);
+    const sample = '[특강] 포트폴리오 작성법 특강\n일시: 12/23 14:00\n장소: 제1공학관 201호\n신청: 12/19 ~ 12/22 (구글폼)\nhttps://forms.gle/test';
     const errors = [];
     for (const model of MODELS) {
-      try { const t0 = Date.now(); const raw = await callGemini(model, key, buildPrompt(SAMPLE, today)); return res.status(200).json({ model, ms: Date.now() - t0, result: normalize(raw, today), raw, tried: errors }); }
+      try { const t0 = Date.now(); const raw = await callGemini(model, key, buildPrompt(sample, today)); return res.status(200).json({ model, ms: Date.now() - t0, raw, result: normalize(raw, today), tried: errors }); }
       catch (e) { errors.push(String(e.message || e).slice(0, 200)); }
     }
     return res.status(200).json({ ok: false, errors });
   }
-  // 진단용: /api/analyze → 연결 상태 (키 값은 절대 보여 주지 않음)
   if (req.method === 'GET') {
     if (!key) return res.status(200).json({ ok: false, problem: 'GEMINI_API_KEY 환경 변수가 없어요. Vercel 설정에 넣고 Redeploy 해야 해요.' });
     const errors = [];
     for (const model of MODELS) {
-      try { await callGemini(model, key, '{"ok":true} 이 JSON을 그대로 출력해'); return res.status(200).json({ ok: true, model, keyPrefix: key.slice(0, 3), tried: errors }); }
-      catch (e) { errors.push(String(e.message || e).slice(0, 300)); }
+      try {
+        await callGemini(model, key, '{"ok":true} 이 JSON을 그대로 출력해', false);
+        return res.status(200).json({ ok: true, model, keyPrefix: key.slice(0, 3), tried: errors });
+      } catch (e) { errors.push(String(e.message || e).slice(0, 300)); }
     }
     return res.status(200).json({ ok: false, keyPrefix: key.slice(0, 3), keyLength: key.length, errors });
   }
@@ -166,7 +142,7 @@ module.exports = async function handler(req, res) {
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
-  const text = String((body && body.text) || '').slice(0, 5000);
+  const text = String((body && body.text) || '').slice(0, 4000);
   const today = /^\d{4}-\d{2}-\d{2}$/.test(body && body.today) ? body.today : new Date().toISOString().slice(0, 10);
   if (text.trim().length < 15) return res.status(400).json({ error: '공지 내용이 너무 짧아요' });
 
@@ -186,4 +162,3 @@ module.exports = async function handler(req, res) {
   console.error('Gemini 실패:', errors);
   return res.status(502).json({ error: 'AI 요약에 실패했어요', detail: errors.map(s => s.slice(0, 200)) });
 };
-module.exports.normalize = normalize;
