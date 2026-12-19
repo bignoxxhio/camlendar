@@ -8,6 +8,8 @@ const MODELS = [
   process.env.GEMINI_MODEL,   // 필요하면 Vercel 설정에서 모델 이름을 직접 지정
   'gemini-flash-latest',      // 최신 Flash 모델을 가리키는 별칭
   'gemini-3.7-flash',
+  'gemini-2.5-flash',
+  'gemini-flash-lite-latest',
 ].filter(Boolean);
 
 function buildPrompt(text, today) {
@@ -40,9 +42,21 @@ async function callGemini(model, key, prompt) {
 }
 
 module.exports = async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'POST만 가능해요' });
+  const key = (process.env.GEMINI_API_KEY || '').trim();
 
-  const key = process.env.GEMINI_API_KEY;
+  // 진단용: 브라우저에서 /api/analyze 주소를 그냥 열면 연결 상태를 보여 준다 (키 값은 절대 보여 주지 않음)
+  if (req.method === 'GET') {
+    if (!key) return res.status(200).json({ ok: false, problem: 'GEMINI_API_KEY 환경 변수가 없어요. Vercel 설정에 넣고 Redeploy 해야 해요.' });
+    const errors = [];
+    for (const model of MODELS) {
+      try {
+        await callGemini(model, key, '{"ok":true} 이 JSON을 그대로 출력해');
+        return res.status(200).json({ ok: true, model, keyPrefix: key.slice(0, 3), tried: errors });
+      } catch (e) { errors.push(String(e.message || e).slice(0, 300)); }
+    }
+    return res.status(200).json({ ok: false, keyPrefix: key.slice(0, 3), keyLength: key.length, errors });
+  }
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST만 가능해요' });
   if (!key) return res.status(500).json({ error: 'GEMINI_API_KEY가 설정되지 않았어요' });
 
   let body = req.body;
@@ -62,5 +76,5 @@ module.exports = async function handler(req, res) {
     }
   }
   console.error('Gemini 실패:', errors);
-  return res.status(502).json({ error: 'AI 요약에 실패했어요', detail: errors });
+  return res.status(502).json({ error: 'AI 요약에 실패했어요', detail: errors.map(s => s.slice(0, 200)) });
 };
