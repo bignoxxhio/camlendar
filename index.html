@@ -739,7 +739,9 @@ function Import({s,nav}){
   try{r=await aiAnalyze(t,today);
    const dv=v=>v&&DATE_RE.test(v)&&!isNaN(P(v))?v:null;
    r={ok:!!r.ok,reason:r.reason,title:(r.title||'').toString().slice(0,40),type:TYPES.includes(r.type)?r.type:'기타',applyStart:dv(r.applyStart),applyEnd:dv(r.applyEnd),eventDate:dv(r.eventDate),eventEnd:dv(r.eventEnd),eventTime:r.eventTime&&TIME_RE.test(r.eventTime)?r.eventTime:null,place:r.place||null,target:r.target||null,link:r.link&&/^https:\/\//.test(r.link)?r.link:null,summary:r.summary||null};
-   if(r.ok&&!r.applyEnd&&!r.eventDate)r.ok=false}
+   /* AI가 날짜를 놓치면 기본 분석에서 찾은 날짜로 채운다 */
+   if(!r.applyEnd&&!r.eventDate){const L=localAnalyze(t,today);['applyStart','applyEnd','eventDate','eventEnd','eventTime','place','link'].forEach(k=>{if(!r[k]&&L[k])r[k]=L[k]});if(!r.title)r.title=L.title}
+   r.ok=!!(r.applyEnd||r.eventDate)}
   catch(x){ai=false;r=localAnalyze(t,today);r.why=x&&x.name==='AbortError'?'응답 시간 초과':String((x&&x.message)||x).slice(0,160)}
   if(r.ok){const late=[r.applyEnd,r.eventEnd,r.eventDate].filter(Boolean).sort().pop();if(late<today){r.ok=false;r.reason='신청 마감이나 행사일이 이미 지난 공지예요.'}}
   const wait=Math.max(0,2300-(Date.now()-t0));await new Promise(k=>setTimeout(k,wait));timers.forEach(clearTimeout);

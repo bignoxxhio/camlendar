@@ -22,14 +22,81 @@ ${text}
 ---`;
 }
 
-async function callGemini(model, key, prompt) {
+// 모델이 항상 같은 모양의 JSON을 내도록 형식을 지정한다
+const S = { type: 'STRING', nullable: true };
+const SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    ok: { type: 'BOOLEAN' }, reason: S, title: { type: 'STRING' },
+    type: { type: 'STRING', enum: ['강연', '공모전', '행사', '기타'] },
+    applyStart: S, applyEnd: S, eventDate: S, eventEnd: S, eventTime: S,
+    place: S, target: S, link: S, summary: S,
+  },
+  required: ['ok', 'title', 'type', 'applyStart', 'applyEnd', 'eventDate', 'eventEnd', 'eventTime', 'place', 'target', 'link', 'summary'],
+};
+
+const pad = n => String(n).padStart(2, '0');
+// '2026.12.22', '12/22', '12월 22일' 같은 다양한 날짜 표기를 YYYY-MM-DD로 맞춘다
+function normDate(v, today) {
+  if (!v) return null;
+  const s = String(v);
+  let m = s.match(/(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})/);
+  let y, mo, d;
+  if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else {
+    m = s.match(/(\d{1,2})\s*[-./월]\s*(\d{1,2})/);
+    if (!m) return null;
+    mo = +m[1]; d = +m[2]; y = +today.slice(0, 4);
+    const cand = new Date(y, mo - 1, d), base = new Date(today);
+    if ((cand - base) / 864e5 < -60) y += 1; // 두 달 넘게 지난 날짜면 내년으로 본다
+  }
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  return `${y}-${pad(mo)}-${pad(d)}`;
+}
+function normTime(v) {
+  if (!v) return null;
+  const s = String(v);
+  let m = s.match(/(\d{1,2}):(\d{2})/);
+  if (m) return `${pad(+m[1] % 24)}:${m[2]}`;
+  m = s.match(/(오후|PM|pm)?\s*(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?/);
+  if (m) { let h = +m[2]; if (m[1] && h < 12) h += 12; return `${pad(h)}:${pad(+(m[3] || 0))}`; }
+  return null;
+}
+// 배열이나 한 번 더 감싼 객체로 와도 알맹이만 꺼낸다
+function unwrap(r) {
+  if (Array.isArray(r)) r = r.find(x => x && typeof x === 'object') || {};
+  if (r && typeof r === 'object' && !('title' in r) && !('applyEnd' in r) && !('eventDate' in r)) {
+    const inner = Object.values(r).find(x => x && typeof x === 'object');
+    if (inner) return unwrap(inner);
+  }
+  return r || {};
+}
+function normalize(raw, today) {
+  const r = unwrap(raw);
+  const o = {
+    title: String(r.title || '').trim().slice(0, 40),
+    type: ['강연', '공모전', '행사', '기타'].includes(r.type) ? r.type : '기타',
+    applyStart: normDate(r.applyStart, today), applyEnd: normDate(r.applyEnd, today),
+    eventDate: normDate(r.eventDate, today), eventEnd: normDate(r.eventEnd, today),
+    eventTime: normTime(r.eventTime),
+    place: r.place || null, target: r.target || null,
+    link: typeof r.link === 'string' && /^https:\/\//.test(r.link) ? r.link : null,
+    summary: r.summary || null,
+  };
+  if (!o.applyEnd && o.applyStart && !o.eventDate) o.applyEnd = o.applyStart;
+  o.ok = !!(o.applyEnd || o.eventDate);          // 날짜가 하나라도 있으면 등록 가능
+  o.reason = o.ok ? null : (r.reason || '공지에서 날짜를 찾지 못했어요.');
+  return o;
+}
+
+async function callGemini(model, key, prompt, schema = true) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
+      generationConfig: { responseMimeType: 'application/json', temperature: 0.1, ...(schema ? { responseSchema: SCHEMA } : {}) },
     }),
   });
   const data = await res.json().catch(() => ({}));
@@ -45,12 +112,23 @@ module.exports = async function handler(req, res) {
   const key = (process.env.GEMINI_API_KEY || '').trim();
 
   // 진단용: 브라우저에서 /api/analyze 주소를 그냥 열면 연결 상태를 보여 준다 (키 값은 절대 보여 주지 않음)
+  if (req.method === 'GET' && req.query && req.query.test) {
+    if (!key) return res.status(200).json({ ok: false, problem: 'GEMINI_API_KEY 환경 변수가 없어요.' });
+    const today = new Date().toISOString().slice(0, 10);
+    const sample = '[특강] 포트폴리오 작성법 특강\n일시: 12/23 14:00\n장소: 제1공학관 201호\n신청: 12/19 ~ 12/22 (구글폼)\nhttps://forms.gle/test';
+    const errors = [];
+    for (const model of MODELS) {
+      try { const raw = await callGemini(model, key, buildPrompt(sample, today)); return res.status(200).json({ model, raw, result: normalize(raw, today), tried: errors }); }
+      catch (e) { errors.push(String(e.message || e).slice(0, 200)); }
+    }
+    return res.status(200).json({ ok: false, errors });
+  }
   if (req.method === 'GET') {
     if (!key) return res.status(200).json({ ok: false, problem: 'GEMINI_API_KEY 환경 변수가 없어요. Vercel 설정에 넣고 Redeploy 해야 해요.' });
     const errors = [];
     for (const model of MODELS) {
       try {
-        await callGemini(model, key, '{"ok":true} 이 JSON을 그대로 출력해');
+        await callGemini(model, key, '{"ok":true} 이 JSON을 그대로 출력해', false);
         return res.status(200).json({ ok: true, model, keyPrefix: key.slice(0, 3), tried: errors });
       } catch (e) { errors.push(String(e.message || e).slice(0, 300)); }
     }
@@ -69,8 +147,8 @@ module.exports = async function handler(req, res) {
   const errors = [];
   for (const model of MODELS) {          // 모델 하나가 실패하면 다음 모델로 다시 시도
     try {
-      const result = await callGemini(model, key, prompt);
-      return res.status(200).json(result);
+      const result = normalize(await callGemini(model, key, prompt), today);
+      return res.status(200).json({ ...result, model });
     } catch (e) {
       errors.push(String(e.message || e));
     }
