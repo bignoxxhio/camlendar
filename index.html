@@ -148,7 +148,7 @@ input,textarea,select{font:inherit;color:inherit}
 .bar2.multi{background:color-mix(in srgb,var(--c) 24%,#fff)}
 .bar2.cont{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-2px}.bar2.more{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:-2px}
 .bar2.holi{background:none;box-shadow:none;color:#D9534F;font-weight:600;padding-left:3px}
-.bar2.dlb{background:#fff;box-shadow:inset 0 0 0 1px var(--c);border-style:dashed}
+.bar2.dlb{background:#fff;box-shadow:inset 0 0 0 1.3px var(--c)}
 .hn{font-style:normal;color:#D9534F;font-weight:700;margin-right:6px}
 .grab .r{align-items:center}
 .dlbar{display:flex;align-items:center;gap:6px;margin:0 16px 6px;height:34px;border-radius:12px;background:var(--redt);color:var(--red);padding:0 12px;font-size:12.5px;font-weight:700;flex:none;animation:fade .4s both}
@@ -184,6 +184,66 @@ input,textarea,select{font:inherit;color:inherit}
 .clr{font-size:12.5px;color:var(--m);font-weight:700;white-space:nowrap}.hint2{font-style:normal;font-size:12px;color:var(--gray);white-space:nowrap}
 .chip.day{width:38px;padding:0;text-align:center}
 .sw.sm{gap:8px}.sw.sm button{width:30px;height:30px}
+/* v5 받은 공지 · 담기 */
+.sub{font-size:12.5px;color:var(--gray);padding:0 20px 8px;flex:none}.sub b{color:var(--m)}
+.sec{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;margin:8px 4px 8px}
+.sec.hot{color:var(--red)}.sec em{font-style:normal;font-size:12px;font-weight:800;background:var(--redt);color:var(--red);border-radius:8px;padding:1px 7px}
+.ncard{display:flex;gap:10px;border:1px solid var(--bd);border-radius:16px;padding:12px 12px 12px 14px;align-items:center;background:#fff;cursor:pointer;animation:fade .4s both;animation-delay:calc(var(--i,0)*40ms)}
+.ncard:active{background:#FAFBFC}.ncard .cm{flex:1;min-width:0}
+.ncard .t{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ncard .s{font-size:12.5px;color:#4B5563;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;gap:5px;margin-top:6px;align-items:center;flex-wrap:wrap}
+.pp{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:7px;background:var(--tint);color:var(--m);white-space:nowrap}
+.pp.hot{background:var(--redt);color:var(--red)}.pp.g{background:var(--lg);color:var(--gray)}.pp.y{background:#FFF6E5;color:#8A5A00}
+.add{flex:none;height:34px;padding:0 14px;border-radius:17px;background:var(--m);color:#fff;font-size:13px;font-weight:800}
+.add.done{background:#E5F4EE;color:#12906B}
+.chev{color:#C4C7CC;display:grid;flex:none}
+.fold{display:flex;align-items:center;gap:8px;border-radius:14px;background:var(--lg);padding:12px 14px;font-size:13px;color:#374151;font-weight:800;margin:6px 0 8px;width:100%;text-align:left}
+.fold span{flex:1;font-weight:500;font-size:12px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fold i{display:grid;transition:transform .2s}
+.foldin{animation:fade .3s both}
+.calm{text-align:center;color:var(--gray);font-size:13.5px;padding:18px 0 8px}
+.guide .empty{padding-bottom:8px}
+.gsteps{display:grid;gap:8px;margin:0 4px 16px}
+.gsteps div{display:flex;align-items:center;gap:10px;background:var(--lg);border-radius:13px;padding:11px 13px;font-size:13.5px;font-weight:600}
+.gsteps b{width:22px;height:22px;border-radius:11px;background:var(--m);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.gsteps em{font-style:normal;color:var(--m);font-weight:800}
+.tip2{font-size:12.5px;color:var(--gray);margin-top:14px;line-height:1.55}.tip2 b{color:var(--m)}
+.hero .from{font-size:12px;color:var(--gray);font-weight:700}
+.hero .sum{margin:0;color:#374151;font-size:14px;line-height:1.5}
+.ai ul{margin:0;padding:0}.ai li{list-style:none;font-size:14px;font-weight:600;line-height:1.55;padding-left:12px;position:relative}
+.ai li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:2px;background:var(--m)}
+.dates{margin:0 18px 12px;border:1.5px solid var(--bd);border-radius:16px;padding:4px 14px}
+.dr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--lg);font-size:13.5px}
+.dr:last-child{border:0}.dr i{width:9px;height:9px;border-radius:5px;flex:none}
+.dr b{flex:none;font-weight:800}.dr b small{font-weight:500;color:var(--gray)}
+.dr span{flex:1;text-align:right;color:#4B5563;font-size:12.5px}
+.dr em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--m);background:var(--tint);border-radius:7px;padding:2px 6px}.dr em.hot{color:var(--red);background:var(--redt)}
+.dr.past{opacity:.45}
+.notes{margin:0 18px 12px;background:#FFF6E5;border-radius:16px;padding:12px 14px;color:#6B4A00}
+.notes .h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;margin-bottom:4px}.notes p{margin:4px 0 0;font-size:13.5px;font-weight:600;line-height:1.5}
+.imgnote{margin:0 18px 12px;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--gray);background:var(--lg);border-radius:12px;padding:10px 12px}
+.it{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--bd);border-radius:14px;margin-bottom:8px;background:#fff;cursor:pointer;animation:fade .4s both;animation-delay:calc(var(--i,0)*50ms)}
+.it .cm{flex:1;min-width:0}.it .t{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it .s{font-size:12px;color:var(--gray);margin-top:2px}
+.ck{width:24px;height:24px;border-radius:7px;border:2px solid #C4CBD5;flex:none;display:grid;place-items:center;background:#fff;transition:background .2s,border-color .2s}
+.ck.on{background:#12906B;border-color:#12906B;animation:pop .25s both}.ck.sm{width:22px;height:22px}
+.t.strike{text-decoration:line-through;color:#9CA3AF}
+.bar2.band{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,#fff) 0 6px,color-mix(in srgb,var(--c) 24%,#fff) 6px 12px)}
+.bar2.cond{opacity:.5}.bar2.dn{text-decoration:line-through;opacity:.5}
+.mbox{margin-top:12px;border:1.5px solid var(--bd);border-radius:18px;padding:16px}
+.mbox h3{margin:0 0 4px;font-size:17px}.mbox p{margin:0 0 12px;font-size:13.5px;color:var(--gray);line-height:1.5}
+.diff{border:1.5px solid var(--bd);border-radius:14px;padding:2px 12px;margin-bottom:12px}
+.diff .r{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--lg);font-size:13px}.diff .r:last-child{border:0}
+.diff .l{width:62px;color:var(--gray);flex:none}.diff .v{flex:1;font-weight:700;line-height:1.5}
+.diff s{color:#9CA3AF;font-weight:500;margin-right:6px}.diff em{font-style:normal;color:var(--m);background:var(--tint);padding:1px 6px;border-radius:6px}
+.seg3b{display:flex;gap:6px}.seg3b button{flex:1;height:40px;border-radius:12px;background:var(--lg);font-size:13.5px;font-weight:700;color:var(--gray)}
+.seg3b button.on{background:var(--m);color:#fff}
+.nodate{font-size:13px;color:var(--gray);background:var(--lg);border-radius:12px;padding:12px;margin-bottom:8px}
+.drow{border:1.5px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:grid;gap:8px}.drow.bad{border-color:var(--red)}
+.drh{display:flex;gap:8px;align-items:center}
+.drow input{border:0;background:var(--lg);border-radius:10px;height:36px;padding:0 10px;font-size:14px;min-width:0;font-weight:600;color:var(--ink);width:100%}
+.drow input.dl{font-weight:800}.dx{width:30px;height:30px;border-radius:15px;display:grid;place-items:center;color:var(--gray);flex:none}
+.dt2{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}.dt2 span{color:var(--gray)}
+.chip.xs{height:28px;padding:0 10px;font-size:12px}
 /* list */
 .srch{margin:0 20px 8px;height:42px;border-radius:13px;background:var(--lg);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--gray);flex:none}
 .srch input{flex:1;border:0;background:none;outline:none;font-size:14.5px;min-width:0}
@@ -210,7 +270,7 @@ input,textarea,select{font:inherit;color:inherit}
 .orig summary{font-size:13.5px;font-weight:700;color:var(--gray);cursor:pointer;padding:8px 2px}
 .orig pre{white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.6;background:var(--lg);border-radius:14px;padding:14px;margin:6px 0 0;color:#374151}
 .act{flex:none;padding:10px 18px 14px;display:flex;gap:8px;border-top:1px solid var(--bd);background:#fff}
-.act .btn{flex:1}
+.act .btn{flex:1;padding:0 10px;font-size:14.5px;white-space:nowrap}
 /* scrim/sheets/dialog */
 .scrim{position:absolute;inset:0;z-index:40;background:rgba(15,23,42,.42);animation:fadeo .25s both}
 @keyframes fadeo{from{opacity:0}}
@@ -345,16 +405,61 @@ const fromM=m=>{m=Math.max(0,Math.min(23*60+59,m));return pad(Math.floor(m/60))+
 /* ===== 공휴일 (우주항공청 월력요항 기준) ===== */
 const HOLI={'2026-01-01':'신정','2026-02-16':'설날 연휴','2026-02-17':'설날','2026-02-18':'설날 연휴','2026-03-01':'삼일절','2026-03-02':'대체공휴일','2026-05-05':'어린이날','2026-05-24':'부처님오신날','2026-05-25':'대체공휴일','2026-06-03':'지방선거','2026-06-06':'현충일','2026-08-15':'광복절','2026-08-17':'대체공휴일','2026-09-24':'추석 연휴','2026-09-25':'추석','2026-09-26':'추석 연휴','2026-10-03':'개천절','2026-10-05':'대체공휴일','2026-10-09':'한글날','2026-12-25':'성탄절',
 '2027-01-01':'신정','2027-02-06':'설날 연휴','2027-02-07':'설날','2027-02-08':'설날 연휴','2027-02-09':'대체공휴일','2027-03-01':'삼일절','2027-05-01':'노동절','2027-05-03':'대체공휴일','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-07-17':'제헌절','2027-07-19':'대체공휴일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-10-11':'대체공휴일','2027-12-25':'성탄절','2027-12-27':'대체공휴일'};
-/* ===== 유형 · 색 ===== */
-const TYPES=['강연','공모전','행사','기타'];
+/* ===== 공지 · 색 ===== */
 const MINE='내 일정';
-const DEFCOL={강연:'#8A4FD6',공모전:'#D6457A',행사:'#12906B',기타:'#0E9FBF',[MINE]:'#0E4A84'};
+const DTYPE={deadline:'마감',event:'행사',period:'이용 기간',step:'발표·단계'};
+const DEFCOL={마감:'#D92D3A',행사:'#8A4FD6','이용 기간':'#0E9FBF','발표·단계':'#0E4A84',[MINE]:'#12906B'};
 const PALETTE=['#0E4A84','#8A4FD6','#D6457A','#12906B','#0E9FBF','#F26B21','#D92D3A','#B7791F','#4B5563','#6D28D9'];
-const colorOf=(e,st)=>e.color||st.typeColors[e.type]||DEFCOL[e.type]||'#4B5563';
+const colorOf=(e,st)=>e.color||st.typeColors[MINE]||DEFCOL[MINE];
 const isManual=e=>e.type===MINE;
-/* 공지: 마감일이 없으면 행사일을 마감으로 본다 */
-const deadline=n=>n.applyEnd||n.eventDate||null;
-const inApply=(e,today)=>!isManual(e)&&!e.done&&!!deadline(e)&&deadline(e)>=today;
+const dColor=(d,st)=>st.typeColors[DTYPE[d.type]]||'#4B5563';
+const KIND={deadline:'마감 있음',event:'행사·이용',info:'참고'};
+const dueOf=d=>d.end||d.start;
+const dKey=(n,i)=>n.id+':'+i;
+const isDone=(n,i)=>!!(n.done&&n.done[dKey(n,i)]);
+/* 받은 공지 분류: 놓치면 안 돼요 / 가볼 만한 행사·이용 / 참고 / 지난 공지 */
+function groupOf(n,today){
+ const dl=n.dates.map((d,i)=>({d,i})).filter(x=>x.d.type==='deadline'&&dueOf(x.d)>=today&&!isDone(n,x.i));
+ if(dl.length&&!n.isAd)return {g:'urgent',due:dl.map(x=>dueOf(x.d)).sort()[0]};
+ const fut=n.dates.filter(d=>d.type!=='deadline'&&dueOf(d)>=today);
+ if(fut.length&&!n.isAd&&n.kind!=='info')return {g:'event',due:fut.map(d=>d.start>=today?d.start:today).sort()[0]};
+ if(n.isAd||n.kind==='info'||!n.dates.length)return {g:'info',due:n.createdAt?ymd(new Date(n.createdAt)):''};
+ if(n.dates.some(d=>dueOf(d)>=today))return {g:'event',due:today};
+ return {g:'past',due:n.dates.map(dueOf).sort().pop()};
+}
+const hasFuture=(n,today)=>n.dates.some(d=>dueOf(d)>=today);
+const dueText=(due,today)=>{const k=diff(due,today);return k===0?'오늘 마감':k===1?'내일 마감':k<0?'마감 지남':`${md(due)} 마감 · D-${k}`};
+const dRange=d=>`${mdw(d.start)}${d.end?' ~ '+mdw(d.end):''}${d.time?' '+d.time+(d.endTime?'~'+d.endTime:''):''}`;
+/* 공지 날짜 → 캘린더 항목 (마감은 마감일 하루에만) */
+function noticeItems(notices,from,to){
+ const out=[];
+ notices.forEach(n=>{if(!n.saved)return;n.dates.forEach((d,i)=>{const s=d.type==='deadline'?dueOf(d):d.start,e=d.type==='deadline'?dueOf(d):(d.end||d.start);if(e>=from&&s<=to)out.push({n,d,i,date:s,end:e})})});
+ return out;
+}
+function calItems(events,notices,from,to){
+ const out=[];
+ events.forEach(e=>{if(isManual(e)&&e.start)out.push(...expand(e,from,to))});
+ return out.concat(noticeItems(notices,from,to));
+}
+const occTime=o=>{
+ if(o.n){const d=o.d;return d.type==='deadline'?'마감'+(d.time?' '+d.time:''):(d.time?d.time+(d.endTime?' ~ '+d.endTime:''):(o.end!==o.date?`${md(o.date)} ~ ${md(o.end)}`:'종일'))}
+ const e=o.e;
+ if(e.allDay)return o.end!==o.date?`종일 · ${md(o.date)}~${md(o.end)}`:'종일';
+ return o.end!==o.date?`${md(o.date)} ${e.time} ~ ${md(o.end)} ${e.endTime}`:`${e.time} ~ ${e.endTime}`};
+/* 요일 검증: "12/09(화)"처럼 날짜와 요일이 함께 적혀 있으면 코드로 확인 */
+function weekdayWarnings(text,today){
+ const out=[];const re=/(?:(\d{4})\s*[.\-/년]\s*)?(\d{1,2})\s*[./월]\s*(\d{1,2})\s*일?\.?\s*\(\s*([월화수목금토일])/g;let m;
+ while((m=re.exec(text))&&out.length<3){const mo=+m[2],d=+m[3];if(mo<1||mo>12||d<1||d>31)continue;
+  let y=m[1]?+m[1]:+today.slice(0,4);if(!m[1]&&diff(`${y}-${pad(mo)}-${pad(d)}`,today)<-120)y++;
+  const s=`${y}-${pad(mo)}-${pad(d)}`;const real=WK[dowOf(s)];if(real!==m[4])out.push(`${mo}/${d}(${m[4]})라고 적혀 있지만 ${y}년 ${mo}월 ${d}일은 ${real}요일이에요`)}
+ return out;
+}
+const SAMPLE_NOTICE=`📢 [특강] 반도체 설계 속 AI 활용 특강\n\n▶ 일시: 12/30(수) 16:00\n▶ 장소: 제1공학관 B101\n▶ 대상: 전자공학부·ICT융합학부 재학생\n▶ 신청: 12/20 ~ 12/28 (구글폼)\nhttps://forms.gle/camlendar-demo`;
+/* ===== 저장소 ===== */
+const KEY='camlendar-v5';
+const loadS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const saveS=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+const defSettings=()=>({notify:true,lead:[3,1,0],typeColors:{...DEFCOL},seen:false,showHoli:true,readKeys:[]});
 /* ===== 반복 일정 ===== */
 const FREQ=[['none','안 함'],['daily','매일'],['weekly','매주'],['monthly','매월'],['yearly','매년']];
 const ALERTS=[[null,'없음'],[0,'정시'],[10,'10분 전'],[60,'1시간 전'],[1440,'하루 전']];
@@ -387,65 +492,6 @@ const repText=e=>{const r=e.repeat;if(!r)return '';
  const s=r.freq==='daily'?'매일':r.freq==='weekly'?'매주 '+[...(r.days&&r.days.length?r.days:[dowOf(e.start)])].sort().map(d=>WK[d]).join('·'):r.freq==='monthly'?`매월 ${+e.start.slice(8)}일`:`매년 ${+e.start.slice(5,7)}월 ${+e.start.slice(8)}일`;
  return s+(r.until?` · ${md(r.until)}까지`:'')};
 const alertText=a=>(ALERTS.find(x=>x[0]===a)||ALERTS[0])[1];
-/* 캘린더에 보이는 항목: 내 일정(반복 펼침) + 신청 완료한 행사 */
-function calItems(events,from,to){
- const out=[];
- events.forEach(e=>{
-  if(isManual(e)){if(e.start)out.push(...expand(e,from,to))}
-  else if(e.done&&e.eventDate){const en=e.eventEnd&&e.eventEnd>e.eventDate?e.eventEnd:e.eventDate;if(en>=from&&e.eventDate<=to)out.push({e,date:e.eventDate,end:en})}
- });
- return out;
-}
-const occTime=o=>{const e=o.e;
- if(!isManual(e))return e.eventTime||'종일';
- if(e.allDay)return o.end!==o.date?`종일 · ${md(o.date)}~${md(o.end)}`:'종일';
- return o.end!==o.date?`${md(o.date)} ${e.time} ~ ${md(o.end)} ${e.endTime}`:`${e.time} ~ ${e.endTime}`};
-/* ===== 예시 데이터 ===== */
-const NOTICE={
- talk:b=>`📢 [특강] AI 활용 커리어 특강 안내\n\n현직 개발자가 말하는 AI 시대의 커리어와 포트폴리오 준비법을 소개합니다.\n\n▶ 일시: ${md(add(b,7))}(${WK[P(add(b,7)).getDay()]}) 14:00\n▶ 장소: 제1공학관 201호\n▶ 대상: 전 학년 재학생 (선착순 80명)\n▶ 신청: ${md(add(b,-2))} ~ ${md(add(b,4))} (구글폼)\nhttps://forms.gle/camlendar-demo`,
- contest:b=>`[공모전] 교내 아이디어 공모전 접수 안내\n\n학교 생활을 편하게 만드는 아이디어를 모집합니다. 팀 또는 개인 모두 참여 가능합니다.\n\n- 접수 기간: ${md(add(b,-4))} ~ ${md(add(b,6))} 18:00까지\n- 발표 및 시상: ${md(add(b,22))} 13:00, 학생회관 대강당\n- 접수 방법: 구글폼 제출\nhttps://forms.gle/camlendar-demo`,
- mt:b=>`📌 학과 MT 참가 신청\n\n올해 MT 장소가 확정되었습니다!\n일시: ${md(add(b,18))} ~ ${md(add(b,19))} (1박 2일)\n장소: 가평 펜션\n참가비: 3만원\n신청 기간: ${md(b)} ~ ${md(add(b,8))}\n자세한 내용은 학생회 인스타 참고해주세요 🙌`,
- ux:b=>`[UX 디자인 챌린지] 참가자 모집\n\n모바일 앱 UX 개선 아이디어를 겨루는 챌린지입니다.\n접수: ${md(add(b,3))} ~ ${md(add(b,12))}\n본선 발표: ${md(add(b,30))} 15:00 (디자인관 3층)\n문의: 학과 사무실`,
- talk2:b=>`[선배와의 대화] 졸업생 초청 토크\n\n${md(add(b,16))}(${WK[P(add(b,16)).getDay()]}) 17:00 정보관 세미나실\n신청 마감: ${md(add(b,14))}\n신청 링크: https://forms.gle/camlendar-demo`,
- fair:b=>`[취업박람회] 사전등록 안내\n\n▶ 행사일: ${md(add(b,9))} 10:00 ~ 16:00\n▶ 장소: 스포츠문화관\n▶ 사전등록: ${md(add(b,-1))} ~ ${md(add(b,2))}\n사전등록자에게는 기념품을 드립니다.`,
- sch:b=>`[장학] 2학기 국가장학금 2차 신청 안내\n\n신청 기간: ${md(add(b,-3))} ~ ${md(add(b,9))}\n한국장학재단 홈페이지/앱에서 신청하세요.\n소득 산정 관련 서류 제출 기한을 꼭 확인해 주세요.`,
- sports:b=>`🏃 학과 체육대회 참가 팀 신청\n\n${md(add(b,20))}(${WK[P(add(b,20)).getDay()]}) 10:00 운동장에서 진행됩니다.\n팀 신청은 ${md(add(b,10))}까지 학생회로 부탁드려요!\n준비물: 편한 복장, 운동화`,
- chip:b=>`📢 [특강] 반도체 설계 속 AI 활용 특강\n\n▶ 일시: ${md(add(b,15))}(${WK[P(add(b,15)).getDay()]}) 16:00\n▶ 장소: 제1공학관 B101\n▶ 대상: 전자공학부·ICT융합학부 재학생\n▶ 신청: ${md(add(b,1))} ~ ${md(add(b,11))} (구글폼)\nhttps://forms.gle/camlendar-demo`,
- lib:()=>`📌 [안내] 중앙도서관 열람실 이용 시간 변경 안내\n\n시험 기간 중 열람실 운영 시간이 변경될 수 있습니다.\n자세한 사항은 도서관 홈페이지 공지를 참고해 주세요.`
-};
-function seed(b){
- const L='https://docs.google.com/forms';let n=0;const id=()=>'e'+(++n);
- const N=o=>({id:id(),applyStart:null,applyEnd:null,eventDate:null,eventEnd:null,eventTime:null,place:null,target:null,summary:null,link:null,notice:null,done:false,...o});
- const M=o=>({id:id(),type:MINE,allDay:false,time:null,endTime:null,place:null,memo:null,repeat:null,exdates:[],alert:null,color:null,...o,end:o.end||o.start});
- return [
- N({type:'강연',title:'AI 활용 커리어 특강',applyStart:add(b,-2),applyEnd:add(b,4),eventDate:add(b,7),eventTime:'14:00',place:'제1공학관 201호',target:'전 학년 재학생',summary:'현직 개발자가 전하는 AI 시대 커리어 준비법, 선착순 80명',link:L,notice:NOTICE.talk(b)}),
- N({type:'공모전',title:'교내 아이디어 공모전',applyStart:add(b,-4),applyEnd:add(b,6),eventDate:add(b,22),eventTime:'13:00',place:'학생회관 대강당',target:'개인·팀',summary:'학교 생활 개선 아이디어 공모, 발표·시상은 학생회관 대강당',link:L,notice:NOTICE.contest(b)}),
- N({type:'행사',title:'학과 MT',applyStart:b,applyEnd:add(b,8),eventDate:add(b,18),eventEnd:add(b,19),place:'가평 펜션',target:'학과 재학생',summary:'1박 2일 학과 MT, 참가비 3만원',link:L,notice:NOTICE.mt(b)}),
- N({type:'공모전',title:'UX 디자인 챌린지',applyStart:add(b,3),applyEnd:add(b,12),eventDate:add(b,30),eventTime:'15:00',place:'디자인관 3층',summary:'모바일 앱 UX 개선 아이디어를 겨루는 챌린지',link:L,notice:NOTICE.ux(b)}),
- N({type:'강연',title:'선배와의 대화',applyStart:add(b,5),applyEnd:add(b,14),eventDate:add(b,16),eventTime:'17:00',place:'정보관 세미나실',summary:'졸업생 선배 초청 토크',link:L,notice:NOTICE.talk2(b)}),
- N({type:'행사',title:'취업박람회 사전등록',applyStart:add(b,-1),applyEnd:add(b,2),eventDate:add(b,9),eventTime:'10:00',place:'스포츠문화관',summary:'사전등록자에게 기념품 제공',link:L,notice:NOTICE.fair(b)}),
- N({type:'기타',title:'2학기 국가장학금 2차 신청',applyStart:add(b,-3),applyEnd:add(b,9),place:'한국장학재단 홈페이지·앱',summary:'서류 제출 기한 확인 필요',notice:NOTICE.sch(b)}),
- N({type:'행사',title:'총학생회 신입생 환영회',applyStart:add(b,-6),applyEnd:add(b,-1),eventDate:add(b,4),eventTime:'18:00',place:'학생식당 2층',summary:'신청 완료한 행사',link:L,done:true}),
- N({type:'강연',title:'창업동아리 설명회',applyStart:add(b,-9),applyEnd:add(b,-5),eventDate:add(b,-3),eventTime:'16:00',place:'창업보육센터',summary:'지난 행사',link:L,done:true}),
- M({title:'팀 회의',start:b,time:'19:00',endTime:'20:00',place:'도서관 스터디룸',memo:'앱 화면 최종 점검',alert:10}),
- M({title:'카페 알바',start:add(b,1),time:'18:00',endTime:'22:00',place:'학교 앞 카페',repeat:{freq:'weekly',days:[2,4],until:null},alert:60,color:'#F26B21'}),
- M({title:'중간고사',start:add(b,5),end:add(b,9),allDay:true,memo:'시험 기간',color:'#D92D3A'}),
- M({title:'동아리 정기모임',start:add(b,3),time:'17:00',endTime:'19:00',place:'학생회관 304호',repeat:{freq:'monthly',days:[],until:null},color:'#12906B'}),
- M({title:'모바일앱개발 기말 발표',start:add(b,12),time:'10:00',endTime:'11:00',place:'정보관 301호',memo:'팀 결초보은조 발표',alert:1440})];
-}
-const KAKAO=b=>[
- {k:'o',n:'박지훈',t:'다들 기말 준비 잘 되어가?'},
- {k:'n',n:'학생회',t:NOTICE.chip(b),notice:true},
- {k:'o',n:'이서연',t:'헉 이거 신청해야겠다ㅋㅋ'},
- {k:'n',n:'학생회',t:NOTICE.contest(b),notice:true},
- {k:'n',n:'학과 사무실',t:NOTICE.lib(),notice:true},
- {k:'o',n:'최민수',t:'MT 가는 사람 손'},
- {k:'n',n:'학생회',t:NOTICE.sports(b),notice:true}];
-/* ===== 저장소 ===== */
-const KEY='camlendar-v3';
-const loadS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
-const saveS=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
-const defSettings=()=>({demo:true,notify:true,lead:[3,1,0],typeColors:{...DEFCOL},seen:false,showHoli:true,showDeadlines:false});
 /* ===== 아이콘 ===== */
 const I={
  cal:(c='currentColor',s=24)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="16.5" rx="5" fill={c}/><path d="M8 2.8v3.4M16 2.8v3.4" stroke={c} strokeWidth="2" strokeLinecap="round"/><path d="M8.2 13.2l2.6 2.6 5-5.2" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>,
@@ -473,7 +519,6 @@ const Empty=({title,desc,children})=><div className="empty"><svg width="84" heig
 /* ===== 컨텍스트 ===== */
 const Ctx=createContext(null);
 const useApp=()=>useContext(Ctx);
-/* ===== 공통 UI ===== */
 function Sheet({onClose,children,title,desc}){
  const [out,setOut]=useState(false);
  const close=()=>{setOut(true);setTimeout(onClose,220)};
@@ -488,26 +533,6 @@ function ScopeSheet({verb,danger,onPick,onClose,isFirst}){
  return <Sheet title={`반복 일정 ${verb}`} desc={`어떤 일정을 ${verb}할까요?`} onClose={onClose}>{close=><div style={{display:'grid',gap:8}}>
   {opts.map(([k,l])=><button key={k} className={'btn block '+(danger?'ghost dz':'ghost')} onClick={()=>{close();setTimeout(()=>onPick(k),230)}}>{l}</button>)}
   <button className="btn sec block" onClick={close}>취소</button></div>}</Sheet>;
-}
-const Tag=({e,st})=>{const c=colorOf(e,st);return <span className="tag" style={{background:c+'1F',color:c}}>{e.type}</span>};
-/* 공지 D-Day */
-function ddInfo(e,today){
- if(!e.done){const n=diff(deadline(e),today);return {t:n===0?'오늘 마감':'마감 '+dl(n),hot:n<=3,done:n<0}}
- const d=e.eventDate;if(!d)return {t:'완료',hot:false,done:true};
- const n=diff(d,today);return n<0?{t:'종료',hot:false,done:true}:{t:dl(n),hot:n<=1,done:false};
-}
-const noticeSub=e=>{
- const a=deadline(e)?(e.applyStart&&e.applyStart!==deadline(e)?`신청 ${md(e.applyStart)}~${md(deadline(e))}`:`마감 ${md(deadline(e))}`):'';
- const v=e.eventDate?`행사 ${md(e.eventDate)}${e.eventEnd&&e.eventEnd!==e.eventDate?'~'+md(e.eventEnd):''}${e.eventTime?' '+e.eventTime:''}`:'';
- return e.done?[v,e.place].filter(Boolean).join(' · ')||'신청 완료':[a,v].filter(Boolean).join(' · ')};
-function NoticeCard({e,i=0,onOpen,label,lcls}){
- const {st,today}=useApp();const c=colorOf(e,st);const d=ddInfo(e,today);
- return <button className="card" style={{'--i':i}} onClick={()=>onOpen(e)}><span className="cb" style={{background:c}}/><div className="cm"><Tag e={e} st={st}/><div className="t">{e.title}</div><div className="s">{noticeSub(e)}</div></div><span className={'dd'+(label?(lcls||''):(d.hot?' hot':'')+(d.done?' done':''))}>{label||d.t}</span></button>;
-}
-function OccCard({o,i=0,onOpen}){
- const {st}=useApp();const e=o.e;const c=colorOf(e,st);
- return <button className="card occ" style={{'--i':i}} onClick={()=>onOpen(o)}><span className="cb" style={{background:c}}/><div className="cm"><div className="t">{e.title}</div><div className="s">{occTime(o)}{e.place?' · '+e.place:''}</div></div>
-  {isManual(e)?(e.repeat?<span className="rpi" title="반복">{I.rep(15)}</span>:null):<span className="tag" style={{background:c+'1F',color:c,alignSelf:'center'}}>신청 완료</span>}</button>;
 }
 /* 스와이프: 왼쪽으로 밀면 오른쪽 버튼, 오른쪽으로 밀면 바로 실행 */
 function Swipe({children,actions=[],lead}){
@@ -568,37 +593,6 @@ const Ovl=({s,children,up})=><div className={'ovl'+(up?' up':'')+(s.leaving?' le
 const Head=({title,onBack,right,x})=><div className="dhead"><button className="ib" onClick={onBack} aria-label="뒤로">{x?I.x(22):I.back()}</button><b style={{fontSize:17,flex:1,marginLeft:4}}>{title}</b>{right}</div>;
 const Fld=({label,err,children,style})=><div className={'fld'+(err?' err':'')} style={style}>{label&&<label>{label}</label>}{children}{err&&<div className="em">{err}</div>}</div>;
 const Tg=({on,f,label})=><button type="button" className={'tg'+(on?' on':'')} onClick={f} aria-pressed={on} aria-label={label}/>;
-/* ===== 공지 폼 (AI 결과 확인 · 공지 수정) ===== */
-function NoticeForm({init,onSave,onCancel,saveLabel='저장',dup,onDup}){
- const {st}=useApp();
- const [f,setF]=useState({title:'',type:TYPES[0],applyStart:'',applyEnd:'',eventDate:'',eventEnd:'',eventTime:'',place:'',target:'',summary:'',link:'',...init});
- const [err,setErr]=useState({});
- const set=(k,v)=>{setF(o=>({...o,[k]:v}));setErr(o=>({...o,[k]:null}))};
- const go=()=>{const e={};
-  if(!String(f.title||'').trim())e.title='제목을 입력해 주세요';
-  if(!f.applyEnd&&!f.eventDate)e.applyEnd='신청 마감일이나 행사일 중 하나는 필요해요';
-  if(f.applyStart&&f.applyEnd&&f.applyStart>f.applyEnd)e.applyEnd='마감일이 시작일보다 빠를 수 없어요';
-  if(f.eventEnd&&f.eventDate&&f.eventEnd<f.eventDate)e.eventEnd='마지막 날이 행사일보다 빠를 수 없어요';
-  if(f.link&&!/^https:\/\//.test(f.link))e.link='https:// 로 시작하는 주소를 입력해 주세요';
-  setErr(e);if(Object.keys(e).length)return;
-  const o={type:f.type,title:f.title.trim()};
-  ['applyStart','applyEnd','eventDate','eventEnd','eventTime','place','target','summary','link'].forEach(k=>{o[k]=f[k]&&String(f[k]).trim()?String(f[k]).trim():null});
-  if(o.eventEnd&&o.eventEnd===o.eventDate)o.eventEnd=null;
-  onSave(o)};
- const inp=(k,type='text',ph)=><input type={type} value={f[k]||''} placeholder={ph} onChange={e=>set(k,e.target.value)}/>;
- return <><div className="form">
-  {dup&&<div className="warn y">이미 등록된 공지와 같은 내용이에요. 중복으로 등록하지 않도록 확인해 주세요.<div style={{marginTop:8}}><button className="chip on" onClick={onDup}>기존 공지 보기</button></div></div>}
-  <Fld label="제목" err={err.title}>{inp('title','text','예) AI 활용 커리어 특강')}</Fld>
-  <Fld label="유형"><div className="tsel">{TYPES.map(t=><button key={t} type="button" className={'chip'+(f.type===t?' on':'')} style={f.type===t?{background:st.typeColors[t]}:null} onClick={()=>set('type',t)}>{t}</button>)}</div></Fld>
-  <div className="two"><Fld label="신청 시작" err={err.applyStart}>{inp('applyStart','date')}</Fld><Fld label="신청 마감" err={err.applyEnd}>{inp('applyEnd','date')}</Fld></div>
-  <div className="two"><Fld label="행사일">{inp('eventDate','date')}</Fld><Fld label="시간">{inp('eventTime','time')}</Fld></div>
-  <Fld label="행사 마지막 날 (여러 날 행사일 때)" err={err.eventEnd}>{inp('eventEnd','date')}</Fld>
-  <Fld label="장소">{inp('place','text','예) 제1공학관 201호')}</Fld>
-  <Fld label="대상">{inp('target','text','예) 전 학년 재학생')}</Fld>
-  <Fld label="신청 링크" err={err.link}>{inp('link','url','https://')}</Fld>
-  <Fld label="한 줄 요약"><textarea value={f.summary||''} onChange={e=>set('summary',e.target.value)}/></Fld>
- </div><div className="act"><button className="btn ghost" onClick={onCancel}>취소</button><button className="btn" onClick={go}>{saveLabel}</button></div></>;
-}
 /* ===== 내 일정 폼 (아이폰·갤럭시 캘린더 방식) ===== */
 function MineForm({init,onSave,onCancel,saveLabel}){
  const {st,today}=useApp();
@@ -641,39 +635,6 @@ function MineForm({init,onSave,onCancel,saveLabel}){
   <Fld><textarea value={f.memo} placeholder="메모" onChange={e=>set({memo:e.target.value})}/></Fld>
  </div><div className="act"><button className="btn ghost" onClick={onCancel}>취소</button><button className="btn" onClick={go}>{saveLabel}</button></div></>;
 }
-/* ===== 상세: 공지 ===== */
-function NoticeDetail({s,nav,e}){
- const {st,today,upd,del,toast}=useApp();
- const [menu,setMenu]=useState(false),[colorSheet,setCS]=useState(false),[confirmDel,setCD]=useState(false),[go,setGo]=useState(false),[done,setDone]=useState(false);
- const c=colorOf(e,st);const d=ddInfo(e,today);
- return <Ovl s={s}>
-  <Head title="" onBack={nav.pop} right={<button className="ib" onClick={()=>setMenu(true)} aria-label="더보기">{I.more()}</button>}/>
-  <div className="dscroll">
-   <div className="hero"><div style={{display:'flex',gap:6,alignItems:'center'}}><Tag e={e} st={st}/>{e.done&&<span className="tag" style={{background:'#E8F6EF',color:'#12906B'}}>신청 완료</span>}</div><h2>{e.title}</h2><span className={'dd'+(d.hot?' hot':'')+(d.done?' done':'')}>{d.t}</span></div>
-   <div className="info">
-    {deadline(e)&&<div className="r"><span className="l">신청 기간</span><span className="v">{e.applyStart&&e.applyStart!==deadline(e)?`${mdw(e.applyStart)} ~ ${mdw(deadline(e))}`:mdw(deadline(e))+' 마감'}</span></div>}
-    {e.eventDate&&<div className="r"><span className="l">행사일</span><span className="v">{mdw(e.eventDate)}{e.eventEnd&&e.eventEnd!==e.eventDate?' ~ '+mdw(e.eventEnd):''}{e.eventTime?' '+e.eventTime:''}</span></div>}
-    {e.place&&<div className="r"><span className="l">장소</span><span className="v">{e.place}</span></div>}
-    {e.target&&<div className="r"><span className="l">대상</span><span className="v">{e.target}</span></div>}
-   </div>
-   {e.summary&&<div className="ai"><div className="h">{I.spark('#0E4A84',14)}AI 요약</div><p>{e.summary}</p></div>}
-   {e.done&&e.eventDate&&<button className="calnote" onClick={()=>nav.calendarAt(e.eventDate)}>{I.cal('#0E4A84',18)}<span>캘린더 <b>{mdw(e.eventDate)}</b>에 표시되고 있어요</span>{I.chev('r',16)}</button>}
-   {e.notice&&<details className="orig"><summary>공지 원문 보기</summary><pre>{e.notice}</pre></details>}
-  </div>
-  <div className="act">
-   {e.done?<><button className="btn ghost" onClick={()=>{upd(e.id,{done:false});toast('신청 예정으로 되돌렸어요')}}>신청 취소</button>{e.link&&<a className="btn sec" style={{textDecoration:'none'}} href={e.link} target="_blank" rel="noopener">신청 링크</a>}</>
-   :<><button className="btn ghost" onClick={()=>setDone(true)}>신청 완료로 표시</button>{e.link?<button className="btn" onClick={()=>setGo(true)}>신청하기</button>:<button className="btn" disabled>링크 없음</button>}</>}
-  </div>
-  {menu&&<Sheet onClose={()=>setMenu(false)}>{close=><>
-   <button className="opt" onClick={()=>{close();setTimeout(()=>nav.push({t:'nform',editId:e.id}),230)}}><span className="ic">{I.pen()}</span>공지 정보 수정</button>
-   <button className="opt" onClick={()=>{close();setTimeout(()=>setCS(true),230)}}><span className="ic">{I.pal()}</span>색 변경</button>
-   <button className="opt red" onClick={()=>{close();setTimeout(()=>setCD(true),230)}}><span className="ic">{I.trash()}</span>삭제</button></>}</Sheet>}
-  {colorSheet&&<Sheet title="이 공지의 색" onClose={()=>setCS(false)}>{close=><><div className="sw">{PALETTE.map(p=><button key={p} className={c===p?'on':''} style={{background:p,color:p}} onClick={()=>{upd(e.id,{color:p});close()}}>{c===p&&I.ok()}</button>)}</div><button className="btn sec block" style={{marginTop:14}} onClick={()=>{upd(e.id,{color:null});close()}}>유형 기본 색으로</button></>}</Sheet>}
-  {confirmDel&&<Dialog title="공지를 삭제할까요?" desc="삭제한 뒤에도 잠시 동안은 실행 취소할 수 있어요." yes="삭제" danger onNo={()=>setCD(false)} onYes={()=>{setCD(false);nav.pop();del(e.id)}}/>}
-  {go&&<Dialog title="신청 페이지로 이동할까요?" desc="새 탭에서 신청 링크가 열려요. 신청을 마치고 돌아오면 완료 여부를 알려 주세요." yes="열기" href={e.link} onNo={()=>setGo(false)} onYes={()=>{setGo(false);setTimeout(()=>setDone(true),600)}}/>}
-  {done&&<Dialog title="신청을 완료하셨나요?" desc={e.eventDate?'신청 완료로 옮기고, 행사일을 캘린더에 표시해요.':'신청 완료 목록으로 옮겨요.'} yes="완료했어요" no="아직이에요" onNo={()=>setDone(false)} onYes={()=>{setDone(false);upd(e.id,{done:true});toast(e.eventDate?`캘린더 ${md(e.eventDate)}에 추가했어요`:'신청 완료로 옮겼어요')}}/>}
- </Ovl>;
-}
 /* ===== 상세: 내 일정 ===== */
 function MineDetail({s,nav,e}){
  const {st,today,removeOcc,toast}=useApp();
@@ -706,9 +667,8 @@ function MineDetail({s,nav,e}){
 function Detail({s,nav}){
  const {events}=useApp();const e=events.find(x=>x.id===s.id);
  if(!e)return <Ovl s={s}><Head title="" onBack={nav.pop}/><Empty title="일정을 찾을 수 없어요" desc="삭제되었거나 이동된 일정이에요."><button className="btn" onClick={nav.pop}>돌아가기</button></Empty></Ovl>;
- return isManual(e)?<MineDetail s={s} nav={nav} e={e}/>:<NoticeDetail s={s} nav={nav} e={e}/>;
+ return <MineDetail s={s} nav={nav} e={e}/>;
 }
-/* ===== 폼 오버레이 ===== */
 function MineFormScr({s,nav}){
  const {events,addEv,editOcc,toast}=useApp();
  const ed=s.editId?events.find(x=>x.id===s.editId):null;
@@ -721,99 +681,260 @@ function MineFormScr({s,nav}){
   {pending&&<ScopeSheet verb="수정" isFirst={(s.date||ed.start)===ed.start} onClose={()=>setPending(null)} onPick={k=>{editOcc(ed,s.date||ed.start,pending,k);toast('일정을 수정했어요');nav.closeAll();nav.calendarAt(pending.start)}}/>}
  </Ovl>;
 }
-function NoticeFormScr({s,nav}){
- const {events,upd,toast}=useApp();const ed=events.find(x=>x.id===s.editId);
- if(!ed)return null;
- return <Ovl s={s} up><Head title="공지 정보 수정" onBack={nav.pop} x/>
-  <NoticeForm init={ed} saveLabel="저장" onCancel={nav.pop} onSave={o=>{upd(ed.id,o);toast('공지 정보를 수정했어요');nav.pop()}}/></Ovl>;
+Object.assign(I,{
+ inbox:(c='currentColor',s=24)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 13l2.5-7.5A2 2 0 0 1 8.4 4h7.2a2 2 0 0 1 1.9 1.5L20 13"/><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5h-5l-1 2h-4l-1-2H4z" fill={c} fillOpacity=".12"/></svg>,
+ link:(s=18)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>,
+ img:(s=16)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>,
+ warn:(s=16)=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg>
+});
+/* ===== 받은 공지 카드 ===== */
+function NoticeCard({n,i=0,onOpen,onSave}){
+ const {today}=useApp();const g=groupOf(n,today);const can=hasFuture(n,today)&&n.dates.length;
+ const firstEv=n.dates.find(d=>d.type!=='deadline'&&dueOf(d)>=today);
+ return <div className="ncard" style={{'--i':i}} onClick={()=>onOpen(n)}>
+  <div className="cm"><div className="t">{n.title}</div>{(n.summary||n.how)&&<div className="s">{n.summary||n.how}</div>}
+   <div className="meta">
+    {g.g==='urgent'&&<span className={'pp'+(diff(g.due,today)<=1?' hot':'')}>{dueText(g.due,today)}</span>}
+    {g.g==='event'&&firstEv&&<span className="pp">{md(firstEv.start)}{firstEv.end?'~'+md(firstEv.end):''}{firstEv.time?' '+firstEv.time:''}</span>}
+    {g.g==='past'&&<span className="pp g">지난 공지</span>}
+    {n.isAd&&<span className="pp g">광고</span>}
+    {g.g==='urgent'&&n.how&&<span className="pp g">{n.how}</span>}
+    {g.g==='event'&&n.kind==='event'&&n.how&&/필요 ?없/.test(n.how)&&<span className="pp g">신청 필요 없음</span>}
+    {n.merged>0&&<span className="pp y">재공지 {n.merged}건 합침</span>}
+   </div></div>
+  {can?<button className={'add'+(n.saved?' done':'')} onClick={ev=>{ev.stopPropagation();onSave(n)}}>{n.saved?'✓ 담음':'담기'}</button>:<span className="chev">{I.chev('r',18)}</span>}
+ </div>;
 }
-/* ===== 공지 가져오기 ===== */
+/* ===== 받은 공지 탭 ===== */
+function InboxScreen({nav}){
+ const {notices,today,toggleSave,delNotice,st}=useApp();
+ const [open,setOpen]=useState({info:false,past:false});
+ const G={urgent:[],event:[],info:[],past:[]};
+ notices.forEach(n=>{const g=groupOf(n,today);G[g.g].push({n,due:g.due})});
+ G.urgent.sort((a,b)=>a.due.localeCompare(b.due));G.event.sort((a,b)=>a.due.localeCompare(b.due));
+ G.info.sort((a,b)=>(b.n.createdAt||0)-(a.n.createdAt||0));G.past.sort((a,b)=>b.due.localeCompare(a.due));
+ const alerts=alertsOf([],notices,today,st).filter(a=>!(st.readKeys||[]).includes(a.key)).length;
+ const card=({n},i)=><Swipe key={n.id} actions={[{label:'삭제',color:'var(--red)',fn:()=>delNotice(n.id)}]}><NoticeCard n={n} i={i} onOpen={n=>nav.push({t:'notice',id:n.id})} onSave={toggleSave}/></Swipe>;
+ const week=notices.filter(n=>n.createdAt&&Date.now()-n.createdAt<7*864e5).length;
+ return <>
+  <div className="hd"><h1>받은 공지</h1><button className="ib" onClick={()=>nav.push({t:'search'})} aria-label="검색">{I.srch(21)}</button><button className="ib" onClick={()=>nav.push({t:'notif'})} aria-label="알림">{I.bell()}{alerts>0&&<span className="badge" key={alerts}>{alerts}</span>}</button><button className="ib pl" onClick={()=>nav.push({t:'import'})} aria-label="공지 추가">{I.plus('#fff',18)}</button></div>
+  {notices.length>0&&<div className="sub">최근 7일 공지 <b>{week}건</b> · 꼭 볼 것만 위로 올렸어요</div>}
+  <div className="body">
+   {notices.length===0?<div className="guide fade">
+     <Empty title="아직 받은 공지가 없어요" desc="카카오톡 공지를 캠린더로 보내면 AI가 읽고 한 줄로 정리해 드려요."/>
+     <div className="gsteps"><div><b>1</b>카카오톡에서 공지를 길게 누르기</div><div><b>2</b>공유 → <em>캠린더에 등록</em> 누르기</div><div><b>3</b>AI 정리를 확인하고 <em>담기</em></div></div>
+     <button className="btn block" onClick={()=>nav.push({t:'import'})}>{I.paste(18)} 공지 붙여넣어 시작하기</button></div>
+   :<>
+    {G.urgent.length>0&&<><div className="sec hot">놓치면 안 돼요 <em>{G.urgent.length}</em></div>{G.urgent.map(card)}</>}
+    {G.event.length>0&&<><div className="sec">가볼 만한 행사·이용</div>{G.event.map(card)}</>}
+    {G.urgent.length===0&&G.event.length===0&&<div className="calm">지금 챙길 마감과 행사는 없어요 👍</div>}
+    {G.info.length>0&&<><button className="fold" onClick={()=>setOpen(o=>({...o,info:!o.info}))}>참고 공지 {G.info.length}건<span>{[...new Set(G.info.map(x=>x.n.isAd?'광고':'안내'))].join(' · ')} · 읽기만 하면 되는 공지</span><i style={{transform:open.info?'rotate(90deg)':'none'}}>{I.chev('r',16)}</i></button>{open.info&&<div className="foldin">{G.info.map(card)}</div>}</>}
+    {G.past.length>0&&<><button className="fold" onClick={()=>setOpen(o=>({...o,past:!o.past}))}>지난 공지 {G.past.length}건<span>마감·행사가 끝난 공지</span><i style={{transform:open.past?'rotate(90deg)':'none'}}>{I.chev('r',16)}</i></button>{open.past&&<div className="foldin">{G.past.map(card)}</div>}</>}
+    <div className="hint3">← 밀어서 삭제</div>
+   </>}
+  </div></>;
+}
+/* ===== 공지 상세 ===== */
+function NoticeDetail({s,nav}){
+ const {notices,today,toggleSave,delNotice,toggleDone,st}=useApp();
+ const n=notices.find(x=>x.id===s.id);const [menu,setMenu]=useState(false);const [conf,setConf]=useState(false);
+ if(!n)return <Ovl s={s}><Head title="" onBack={nav.pop}/><Empty title="공지를 찾을 수 없어요" desc="삭제된 공지예요."><button className="btn" onClick={nav.pop}>돌아가기</button></Empty></Ovl>;
+ const can=hasFuture(n,today)&&n.dates.length;
+ return <Ovl s={s}>
+  <Head title="" onBack={nav.pop} right={<button className="ib" onClick={()=>setMenu(true)} aria-label="더보기">{I.more()}</button>}/>
+  <div className="dscroll">
+   <div className="hero"><div className="from">{KIND[n.kind]} · {n.createdAt?`${md(ymd(new Date(n.createdAt)))} 받음`:''}{n.merged?` · 재공지 ${n.merged}건 합침`:''}</div><h2>{n.title}</h2>{n.summary&&<p className="sum">{n.summary}</p>}</div>
+   {(n.bullets||[]).length>0&&<div className="ai"><div className="h">{I.spark('#0E4A84',14)}AI 요약</div><ul>{n.bullets.map((b,i)=><li key={i}>{b}</li>)}</ul></div>}
+   {n.dates.length>0&&<div className="dates">{n.dates.map((d,i)=>{const due=dueOf(d),k=diff(d.type==='deadline'?due:d.start,today),past=due<today;
+    return <div key={i} className={'dr'+(past?' past':'')}><i style={{background:d.conditional?'#fff':dColor(d,st),boxShadow:d.conditional?`inset 0 0 0 2px ${dColor(d,st)}`:'none'}}/><b>{d.label}{d.conditional&&<small> (조건부)</small>}</b><span>{d.type==='deadline'?mdw(due)+(d.time?' '+d.time:''):dRange(d)}</span>
+     {d.type==='deadline'&&!past&&(n.saved?<button className={'ck sm'+(isDone(n,i)?' on':'')} onClick={()=>toggleDone(n,i)} aria-label="완료 체크">{isDone(n,i)&&I.ok('#fff',12)}</button>:<em className={k<=1?'hot':''}>{k===0?'오늘':'D-'+k}</em>)}</div>})}</div>}
+   <div className="info">
+    {n.how&&<div className="r"><span className="l">신청 방법</span><span className="v">{n.how}</span></div>}
+    {n.place&&<div className="r"><span className="l">장소</span><span className="v">{n.place}</span></div>}
+    {n.target&&<div className="r"><span className="l">대상</span><span className="v">{n.target}</span></div>}
+    {n.contact&&<div className="r"><span className="l">문의</span><span className="v">{n.contact}</span></div>}
+   </div>
+   {(n.notes||[]).length>0&&<div className="notes"><div className="h">{I.warn(15)} 꼭 알아둘 것</div>{n.notes.map((x,i)=><p key={i}>{x}</p>)}</div>}
+   {(n.warns||[]).map((w,i)=><div key={i} className="warn y" style={{margin:'0 18px 10px'}}>{w}</div>)}
+   {n.hasImage&&<div className="imgnote">{I.img(16)} 카드뉴스(사진)에 내용이 더 있어요. 공지방에서 사진을 확인해 주세요.</div>}
+   {n.source&&<details className="orig"><summary>공지 원문 보기</summary><pre>{n.source}</pre></details>}
+  </div>
+  <div className="act">
+   {n.link&&<a className="btn ghost" style={{textDecoration:'none'}} href={n.link} target="_blank" rel="noopener">{I.link(17)} 공고 열기</a>}
+   {can?<button className={'btn'+(n.saved?' sec':'')} onClick={()=>toggleSave(n)}>{n.saved?'✓ 캘린더에 담김':'캘린더에 담기'}</button>:<button className="btn sec" onClick={nav.pop}>확인</button>}
+  </div>
+  {menu&&<Sheet onClose={()=>setMenu(false)}>{close=><>
+   <button className="opt" onClick={()=>{close();setTimeout(()=>nav.push({t:'nform',id:n.id}),230)}}><span className="ic">{I.pen()}</span>내용 고치기</button>
+   <button className="opt red" onClick={()=>{close();setTimeout(()=>setConf(true),230)}}><span className="ic">{I.trash()}</span>공지 삭제</button></>}</Sheet>}
+  {conf&&<Dialog title="공지를 삭제할까요?" desc={n.saved?'캘린더에 담긴 날짜도 함께 사라져요. 잠시 동안은 실행 취소할 수 있어요.':'잠시 동안은 실행 취소할 수 있어요.'} yes="삭제" danger onNo={()=>setConf(false)} onYes={()=>{setConf(false);nav.pop();delNotice(n.id)}}/>}
+ </Ovl>;
+}
+/* ===== 공지 편집기 (AI 결과 확인 · 고치기) ===== */
+const blankDate=()=>({label:'',type:'deadline',start:'',end:'',time:'',endTime:'',conditional:false});
+function NoticeEditor({init,actions,onCancel,top}){
+ const [f,setF]=useState(()=>({title:'',kind:'deadline',summary:'',place:'',target:'',how:'',link:'',contact:'',...init,
+  dates:(init.dates||[]).map(d=>({...blankDate(),...d,end:d.end||'',time:d.time||'',endTime:d.endTime||''})),bulletsT:(init.bullets||[]).join('\n'),notesT:(init.notes||[]).join('\n')}));
+ const [err,setErr]=useState({});
+ const set=p=>{setF(o=>({...o,...p}));setErr({})};
+ const setD=(i,p)=>set({dates:f.dates.map((d,k)=>k===i?{...d,...p}:d)});
+ const build=()=>{const e={};
+  if(!String(f.title||'').trim())e.title='제목을 입력해 주세요';
+  f.dates.forEach((d,i)=>{if(!d.start)e['d'+i]='날짜를 선택해 주세요';else if(d.end&&d.end<d.start)e['d'+i]='끝나는 날이 시작보다 빠를 수 없어요'});
+  if(f.kind==='deadline'&&!f.dates.some(d=>d.type==='deadline'))e.kind='‘마감 있음’ 공지는 마감 날짜가 하나 이상 필요해요';
+  if(f.kind==='event'&&!f.dates.length)e.kind='행사·이용 공지는 날짜가 하나 이상 필요해요';
+  if(f.link&&!/^https:\/\//.test(f.link))e.link='https:// 로 시작하는 주소를 입력해 주세요';
+  setErr(e);if(Object.keys(e).length)return null;
+  const t=v=>String(v||'').trim()||null;
+  return {title:f.title.trim(),kind:f.kind,summary:t(f.summary),place:t(f.place),target:t(f.target),how:t(f.how),link:t(f.link),contact:t(f.contact),
+   bullets:f.bulletsT.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3),notes:f.notesT.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3),
+   dates:f.dates.map(d=>({label:t(d.label)||DTYPE[d.type],type:d.end&&d.type==='event'?'period':d.type,start:d.start,end:d.end&&d.end!==d.start?d.end:null,time:t(d.time),endTime:t(d.endTime),conditional:!!d.conditional})).sort((a,b)=>dueOf(a).localeCompare(dueOf(b)))}};
+ const inp=(k,ph,type='text')=><input type={type} value={f[k]||''} placeholder={ph} onChange={e=>set({[k]:e.target.value})}/>;
+ return <><div className="form">
+  {top}
+  <Fld label="제목" err={err.title}><input className="big-in" value={f.title} onChange={e=>set({title:e.target.value})}/></Fld>
+  <Fld label="이 공지로 할 일" err={err.kind}><div className="seg3b">{Object.entries(KIND).map(([k,l])=><button key={k} type="button" className={f.kind===k?'on':''} onClick={()=>set({kind:k})}>{l}</button>)}</div></Fld>
+  <Fld label="한 줄 요약">{inp('summary','핵심 한 줄')}</Fld>
+  <div className="fld"><label>날짜</label>
+   {f.dates.length===0&&<div className="nodate">날짜가 없는 공지예요. 필요하면 추가해 주세요.</div>}
+   {f.dates.map((d,i)=><div key={i} className={'drow'+(err['d'+i]?' bad':'')}>
+    <div className="drh"><input className="dl" value={d.label} placeholder={DTYPE[d.type]} onChange={e=>setD(i,{label:e.target.value})}/><button type="button" className="dx" onClick={()=>set({dates:f.dates.filter((_,k)=>k!==i)})} aria-label="날짜 삭제">{I.x(16)}</button></div>
+    <div className="tsel">{Object.entries(DTYPE).map(([k,l])=><button key={k} type="button" className={'chip xs'+(d.type===k?' on':'')} onClick={()=>setD(i,{type:k})}>{l}</button>)}<button type="button" className={'chip xs'+(d.conditional?' on':'')} onClick={()=>setD(i,{conditional:!d.conditional})}>조건부</button></div>
+    <div className="dt2"><input type="date" value={d.start} onChange={e=>setD(i,{start:e.target.value})}/><span>~</span><input type="date" value={d.end} min={d.start} onChange={e=>setD(i,{end:e.target.value})}/></div>
+    <div className="dt2"><input type="time" value={d.time} onChange={e=>setD(i,{time:e.target.value})}/><span>~</span><input type="time" value={d.endTime} onChange={e=>setD(i,{endTime:e.target.value})}/></div>
+    {err['d'+i]&&<div className="em">{err['d'+i]}</div>}</div>)}
+   <button type="button" className="chip" onClick={()=>set({dates:[...f.dates,blankDate()]})}>+ 날짜 추가</button></div>
+  <Fld label="신청 방법">{inp('how','예) 구글폼 제출, 이메일 제출, 신청 필요 없음')}</Fld>
+  <Fld label="링크" err={err.link}>{inp('link','https://','url')}</Fld>
+  <div className="two"><Fld label="장소">{inp('place','')}</Fld><Fld label="대상">{inp('target','')}</Fld></div>
+  <Fld label="문의">{inp('contact','인스타, 카카오톡 채널 등')}</Fld>
+  <Fld label="AI 요약 (줄마다 하나, 최대 3개)"><textarea value={f.bulletsT} onChange={e=>set({bulletsT:e.target.value})}/></Fld>
+  <Fld label="꼭 알아둘 것 (줄마다 하나, 최대 3개)"><textarea value={f.notesT} onChange={e=>set({notesT:e.target.value})}/></Fld>
+ </div><div className="act">{onCancel&&<button className="btn ghost" style={{flex:.6}} onClick={onCancel}>취소</button>}{actions.map(a=><button key={a.label} className={'btn'+(a.sec?' sec':'')} onClick={()=>{const o=build();if(o)a.fn(o)}}>{a.label}</button>)}</div></>;
+}
+function NoticeFormScr({s,nav}){
+ const {notices,updNotice,toast}=useApp();const n=notices.find(x=>x.id===s.id);
+ if(!n)return null;
+ return <Ovl s={s} up><Head title="내용 고치기" onBack={nav.pop} x/>
+  <NoticeEditor init={n} onCancel={nav.pop} actions={[{label:'저장',fn:o=>{updNotice(n.id,o);toast('공지를 고쳤어요');nav.pop()}}]}/></Ovl>;
+}
+/* 같은 행사의 재공지·변경 공지 찾기 */
+function findDup(notices,r){
+ const a=norm(r.title);if(a.length<3)return null;
+ return notices.find(n=>{const b=norm(n.title);return b===a||(b.length>=4&&a.includes(b))||(a.length>=4&&b.includes(a))})||null;
+}
+function diffOf(old,r){
+ const out=[];
+ [['place','장소'],['how','신청 방법'],['link','링크'],['contact','문의']].forEach(([k,l])=>{if(r[k]&&r[k]!==old[k])out.push({l,a:old[k]||'없음',b:r[k]})});
+ const fmt=ds=>ds.map(d=>`${d.label} ${md(d.start)}${d.end?'~'+md(d.end):''}${d.time?' '+d.time:''}`).join(', ');
+ if(r.dates.length){const m=mergeDates(old.dates,r.dates);const ch=m.filter(d=>!old.dates.some(o=>fmt([o])===fmt([d])));if(ch.length)out.push({l:'날짜',a:fmt(old.dates.filter(o=>!m.some(d=>fmt([d])===fmt([o]))))||'없음',b:fmt(ch)})}
+ return out;
+}
+function fromLocal(L){
+ const dates=[];
+ if(L.applyEnd)dates.push({label:'신청 마감',type:'deadline',start:L.applyStart||L.applyEnd,end:L.applyStart&&L.applyStart!==L.applyEnd?L.applyEnd:null,time:null,endTime:null,conditional:false});
+ if(L.eventDate)dates.push({label:'행사',type:L.eventEnd?'period':'event',start:L.eventDate,end:L.eventEnd||null,time:L.eventTime,endTime:null,conditional:false});
+ return {isNotice:true,kind:L.applyEnd?'deadline':L.eventDate?'event':'info',title:L.title,summary:L.summary,bullets:[],dates,place:L.place,target:L.target,how:L.link?'링크로 신청':null,link:L.link,contact:null,notes:[],hasImage:/카드뉴스|QR/i.test(L.raw||''),isAd:false};
+}
+/* 재공지 날짜 합치기: 같은 이름·종류의 날짜만 바꾸고 나머지는 그대로 둔다 */
+function mergeDates(old,nw){
+ const out=old.map(d=>({...d}));
+ nw.forEach(d=>{const k=out.findIndex(o=>o.type===d.type&&(norm(o.label)===norm(d.label)||(d.type==='deadline'&&out.filter(x=>x.type==='deadline').length===1)));
+  if(k>=0)out[k]={...out[k],...d,label:out[k].label||d.label};else out.push(d)});
+ return out.sort((a,b)=>dueOf(a).localeCompare(dueOf(b)));
+}
+/* ===== 공지 가져오기 (카톡 공유 · 붙여넣기) ===== */
 function Import({s,nav}){
- const {events,today,addEv,toast}=useApp();
+ const {notices,today,addNotice,updNotice,toast}=useApp();
  const [text,setText]=useState(s.text||'');
  const [ph,setPh]=useState(s.text?'run':'input');
  const [step,setStep]=useState(0);
- const [res,setRes]=useState(null);const [em,setEm]=useState('');
+ const [res,setRes]=useState(null);const [em,setEm]=useState('');const [skipDup,setSkipDup]=useState(false);
  const run=async(t)=>{setPh('run');setStep(0);setEm('');
-  const t0=Date.now();let r,ai=true;
+  const t0=Date.now();let r,ai=true,why=null;
   const timers=[setTimeout(()=>setStep(1),700),setTimeout(()=>setStep(2),1500)];
-  try{r=await aiAnalyze(t,today);
-   const dv=v=>v&&DATE_RE.test(v)&&!isNaN(P(v))?v:null;
-   r={ok:!!r.ok,reason:r.reason,title:(r.title||'').toString().slice(0,40),type:TYPES.includes(r.type)?r.type:'기타',applyStart:dv(r.applyStart),applyEnd:dv(r.applyEnd),eventDate:dv(r.eventDate),eventEnd:dv(r.eventEnd),eventTime:r.eventTime&&TIME_RE.test(r.eventTime)?r.eventTime:null,place:r.place||null,target:r.target||null,link:r.link&&/^https:\/\//.test(r.link)?r.link:null,summary:r.summary||null};
-   /* AI가 날짜를 놓치면 기본 분석에서 찾은 날짜로 채운다 */
-   if(!r.applyEnd&&!r.eventDate){const L=localAnalyze(t,today);['applyStart','applyEnd','eventDate','eventEnd','eventTime','place','link'].forEach(k=>{if(!r[k]&&L[k])r[k]=L[k]});if(!r.title)r.title=L.title}
-   r.ok=!!(r.applyEnd||r.eventDate)}
-  catch(x){ai=false;r=localAnalyze(t,today);r.why=x&&x.name==='AbortError'?'응답 시간 초과':String((x&&x.message)||x).slice(0,160)}
-  if(r.ok){const late=[r.applyEnd,r.eventEnd,r.eventDate].filter(Boolean).sort().pop();if(late<today){r.ok=false;r.reason='신청 마감이나 행사일이 이미 지난 공지예요.'}}
-  const wait=Math.max(0,2300-(Date.now()-t0));await new Promise(k=>setTimeout(k,wait));timers.forEach(clearTimeout);
-  setStep(3);setTimeout(()=>{setRes({...r,ai});setPh(r.ok?'review':'none')},450)};
+  try{r=await aiAnalyze(t,today);if(!r||!Array.isArray(r.dates))throw new Error('형식 오류')}
+  catch(x){ai=false;why=x&&x.name==='AbortError'?'응답 시간 초과':String((x&&x.message)||x).slice(0,160);const L=localAnalyze(t,today);L.raw=t;r=fromLocal(L)}
+  const warns=weekdayWarnings(t,today);
+  const wait=Math.max(0,2000-(Date.now()-t0));await new Promise(k=>setTimeout(k,wait));timers.forEach(clearTimeout);
+  setStep(3);setTimeout(()=>{setRes({...r,ai,why,warns});setPh(r.isNotice===false?'none':'review')},400)};
  useEffect(()=>{if(s.text)run(s.text)},[]);
  const start=()=>{const t=text.trim();if(t.length<15){setEm(t?'공지 내용이 너무 짧아요. 전체 내용을 붙여넣어 주세요.':'붙여넣은 내용이 없어요.');return}run(t)};
- const dup=res&&events.find(e=>!isManual(e)&&(e.eventDate||'')===(res.eventDate||'')&&(norm(e.title)===norm(res.title)||norm(res.title).includes(norm(e.title))||norm(e.title).includes(norm(res.title))));
- const steps=['공지 내용을 읽는 중','날짜와 장소를 찾는 중','일정으로 정리하는 중'];
+ const src=text||s.text||'';
+ const dup=res&&!skipDup?findDup(notices,res):null;
+ const changes=dup?diffOf(dup,res):[];
+ const save=(o,saveIt)=>{const id=addNotice({...o,source:src,warns:res.warns,hasImage:res.hasImage,isAd:res.isAd,saved:!!saveIt});toast(saveIt?`받은 공지에 추가하고 날짜 ${o.dates.length}개를 캘린더에 담았어요`:'받은 공지에 추가했어요');nav.closeAll();nav.tab('inbox');setTimeout(()=>nav.push({t:'notice',id}),350)};
+ const merge=()=>{const p={};['place','how','link','contact','target','summary'].forEach(k=>{if(res[k])p[k]=res[k]});if(res.dates.length)p.dates=mergeDates(dup.dates,res.dates);if(res.notes&&res.notes.length)p.notes=res.notes;p.merged=(dup.merged||0)+1;p.source=(dup.source||'')+'\n\n──── 재공지 ────\n'+src;updNotice(dup.id,p);
+  toast(changes.length?'기존 공지를 새 내용으로 고쳤어요':'같은 공지라서 하나로 합쳤어요');nav.closeAll();nav.tab('inbox');setTimeout(()=>nav.push({t:'notice',id:dup.id}),350)};
+ const steps=['공지 내용을 읽는 중','날짜와 할 일을 찾는 중','한 줄로 정리하는 중'];
+ const past=res&&res.dates.length>0&&!res.dates.some(d=>dueOf(d)>=today);
  return <Ovl s={s}><Head title="공지 가져오기" onBack={nav.pop}/>
   {ph==='input'&&<div className="form fade"><Fld label="카카오톡 공지 붙여넣기" err={em}><textarea style={{minHeight:220}} placeholder="카카오톡에서 복사한 공지 내용을 붙여넣어 주세요." value={text} onChange={e=>{setText(e.target.value);setEm('')}}/></Fld>
-   <button className="chip" onClick={()=>setText(NOTICE.chip(today))}>예시 공지 넣기</button><div style={{height:16}}/><button className="btn block" onClick={start}>{I.spark('#fff',16)} AI로 정리하기</button></div>}
-  {ph==='run'&&<div className="fade" style={{padding:'20px 0'}}><div className="big" style={{paddingTop:10}}><div className="float">{I.spark('#0E4A84',44)}</div><h3 style={{margin:'14px 0 2px',fontSize:19}}>공지를 정리하고 있어요</h3><span style={{color:'var(--gray)',fontSize:13.5}}>잠시만 기다려 주세요</span></div>
+   <button className="chip" onClick={()=>setText(SAMPLE_NOTICE)}>예시 공지 넣기</button><div style={{height:16}}/><button className="btn block" onClick={start}>{I.spark('#fff',16)} AI로 정리하기</button>
+   <p className="tip2">카카오톡에서 공지를 길게 누르고 <b>공유 → 캠린더에 등록</b>을 누르면 붙여넣지 않아도 바로 정리돼요.</p></div>}
+  {ph==='run'&&<div className="fade" style={{padding:'20px 0'}}><div className="big" style={{paddingTop:10}}><div className="float">{I.spark('#0E4A84',44)}</div><h3 style={{margin:'14px 0 2px',fontSize:19}}>공지를 읽고 있어요</h3><span style={{color:'var(--gray)',fontSize:13.5}}>잠시만 기다려 주세요</span></div>
    <div className="steps">{steps.map((t,i)=><div key={i} className={'st'+(step>i?' ok':step===i?' on':'')}><span className="dot">{step>i&&I.ok('#fff',14)}</span>{t}</div>)}</div>
    <div style={{padding:'0 26px'}}><div className="sk" style={{width:'70%'}}/><div className="sk"/><div className="sk" style={{width:'85%'}}/></div></div>}
-  {ph==='none'&&<div className="fade" style={{padding:'10px 24px'}}><Empty title="일정으로 등록할 수 없어요" desc={(res&&res.reason)||'공지에서 날짜를 찾지 못했어요.'}><div style={{display:'grid',gap:8}}><button className="btn block" onClick={()=>{nav.pop();setTimeout(()=>nav.push({t:'mform'}),300)}}>직접 입력해서 추가</button><button className="btn ghost block" onClick={nav.pop}>돌아가기</button></div></Empty></div>}
-  {ph==='review'&&res&&<div style={{flex:1,minHeight:0,display:'flex',flexDirection:'column'}}><div style={{padding:'0 20px'}}><span className="aib">{I.spark('#0E4A84',13)}{res.ai?'AI가 정리했어요':'자동 분석으로 정리했어요'}</span>{!res.ai&&<div className="warn b">AI에 연결하지 못해 기본 분석을 사용했어요. 내용을 꼭 확인해 주세요.{res.why&&<div style={{fontSize:11.5,fontWeight:500,marginTop:6,opacity:.75,wordBreak:'break-all'}}>원인: {res.why}</div>}</div>}</div>
-   <NoticeForm init={res} saveLabel="신청 목록에 추가" dup={!!dup} onDup={()=>{nav.closeAll();nav.push({t:'detail',id:dup.id})}} onCancel={nav.pop} onSave={o=>{const id=addEv({...o,notice:text||s.text,source:'kakao',done:false,createdAt:Date.now()});toast('신청할 공지에 추가했어요');nav.closeAll();nav.tab('apply');setTimeout(()=>nav.push({t:'detail',id}),350)}}/></div>}
- </Ovl>;
-}
-/* ===== 카카오톡 시연 ===== */
-function Kakao({s,nav}){
- const {today}=useApp();
- const msgs=useMemo(()=>KAKAO(today),[today]);
- const [hold,setHold]=useState(null);const [menu,setMenu]=useState(null);const [share,setShare]=useState(null);
- const t=useRef(null);
- const ds=(i,ev)=>{const r=ev.currentTarget.getBoundingClientRect();const host=ev.currentTarget.closest('.ovl').getBoundingClientRect();const pos={x:Math.min(r.left-host.left+20,host.width-170),y:Math.max(60,Math.min(r.top-host.top+8,host.height-260))};
-  setHold(i);t.current=setTimeout(()=>{setMenu({i,...pos});setHold(null)},480)};
- const de=()=>{clearTimeout(t.current);setHold(null)};
- return <Ovl s={s}><div className="kkh"><button className="ib" onClick={nav.pop}>{I.back()}</button><b>학과 단톡방 <span style={{fontWeight:500,color:'#4B5563',fontSize:13}}>143</span></b></div>
-  <div className="kk" onScroll={()=>setMenu(null)}>{msgs.map((m,i)=><div key={i} className={'msg'+(m.k==='me'?' me':'')}>{m.k!=='me'&&<div className="av">{m.n[0]}</div>}<div><div className="nm">{m.n}</div>
-   <div className={'bub'+(hold===i?' hold':'')} onPointerDown={m.notice?e=>ds(i,e):undefined} onPointerUp={de} onPointerLeave={de} onPointerCancel={de} onContextMenu={e=>e.preventDefault()}>{m.t}{m.notice&&<span className="ring"/>}</div></div></div>)}</div>
-  <div className="tip">공지를 길게 눌러 공유해 보세요</div>
-  {menu&&<><div className="scrim" style={{zIndex:25,background:'rgba(0,0,0,.25)'}} onClick={()=>setMenu(null)}/><div className="cm2" style={{left:menu.x,top:menu.y}}>{['답장','복사','전달'].map(x=><button key={x} onClick={()=>setMenu(null)}>{x}</button>)}<button className="hl" onClick={()=>{setShare(msgs[menu.i].t);setMenu(null)}}>공유</button></div></>}
-  {share&&<Sheet title="공유" onClose={()=>setShare(null)}>{close=><div className="apps">{[['카카오톡','#FEE500','K','#3A1D1D'],['메시지','#34C759','M'],['메일','#3B82F6','@'],['캠린더',null,null]].map(([n,bg,l,fg])=><button key={n} onClick={()=>{if(n==='캠린더'){const tx=share;close();setTimeout(()=>nav.push({t:'import',text:tx}),230)}else close()}}>{bg?<span className="ap" style={{background:bg,color:fg||'#fff'}}>{l}</span>:<span className="cam"><Logo s={54}/></span>}{n}</button>)}</div>}</Sheet>}
+  {ph==='none'&&<div className="fade" style={{padding:'10px 24px'}}><Empty title="공지가 아닌 메시지 같아요" desc="일정이나 안내 내용을 찾지 못했어요."><div style={{display:'grid',gap:8}}><button className="btn block" onClick={()=>setPh('review')}>그래도 공지로 저장</button><button className="btn ghost block" onClick={nav.pop}>돌아가기</button></div></Empty></div>}
+  {ph==='review'&&res&&(dup?<div className="form fade"><span className="aib">{I.spark('#0E4A84',13)}{res.ai?'AI가 정리했어요':'자동 분석으로 정리했어요'}</span>
+    <div className="mbox"><h3>이미 받은 공지예요</h3><p>‘{dup.title}’의 {changes.length?'변경 공지로 보여요. 바뀐 내용만 반영할까요?':'재공지예요. 내용이 같아서 하나로 합칠게요.'}</p>
+     {changes.length>0&&<div className="diff">{changes.map((c,i)=><div key={i} className="r"><span className="l">{c.l}</span><span className="v"><s>{c.a}</s><em>{c.b}</em></span></div>)}</div>}
+     <div style={{display:'grid',gap:8}}><button className="btn block" onClick={merge}>{changes.length?'기존 공지 업데이트':'하나로 합치기'}</button><button className="btn ghost block" onClick={()=>setSkipDup(true)}>다른 공지예요 · 따로 추가</button></div></div></div>
+   :<div style={{flex:1,minHeight:0,display:'flex',flexDirection:'column'}}>
+   <NoticeEditor init={res} top={<>
+    <span className="aib">{I.spark('#0E4A84',13)}{res.ai?'AI가 정리했어요 · 내용을 확인해 주세요':'자동 분석으로 정리했어요'}</span>
+    {!res.ai&&<div className="warn b">AI에 연결하지 못해 기본 분석을 사용했어요. 내용을 꼭 확인해 주세요.{res.why&&<div style={{fontSize:11.5,fontWeight:500,marginTop:6,opacity:.75,wordBreak:'break-all'}}>원인: {res.why}</div>}</div>}
+    {res.warns.map((w,i)=><div key={i} className="warn y">{I.warn(14)} {w}. 날짜를 확인해 주세요.</div>)}
+    {past&&<div className="warn y">이미 끝난 공지예요. 저장하면 ‘지난 공지’로 들어가요.</div>}
+    {res.hasImage&&<div className="warn b">{I.img(14)} 카드뉴스(사진)에 내용이 더 있어요.</div>}</>}
+    actions={[{label:'공지함에 저장',sec:true,fn:o=>save(o,false)},...(res.dates.length&&!past?[{label:'캘린더에 담기',fn:o=>save(o,o.dates.length>0)}]:[])]}/></div>)}
  </Ovl>;
 }
 /* ===== 알림 ===== */
-function alertsOf(events,today,st){
+function alertsOf(events,notices,today,st){
  const out=[];
- if(st.notify)events.filter(e=>inApply(e,today)).forEach(e=>{const n=diff(deadline(e),today);const hit=st.lead.filter(l=>n<=l);if(hit.length)out.push({kind:'deadline',e,n,date:deadline(e),key:'d:'+e.id+':'+Math.min(...hit)})});
- /* 알림을 켠 내 일정: 오늘·내일 회차 */
- calItems(events.filter(e=>isManual(e)&&e.alert!=null),today,add(today,1)).filter(o=>o.date>=today).forEach(o=>out.push({kind:'event',e:o.e,n:diff(o.date,today),date:o.date,key:'a:'+o.e.id+':'+o.date}));
- return out.sort((a,b)=>a.n-b.n||(a.kind==='deadline'?-1:1));
+ if(st.notify)notices.forEach(n=>n.dates.forEach((d,i)=>{if(d.type!=='deadline'||isDone(n,i))return;const due=dueOf(d),k=diff(due,today);if(k<0)return;const hit=st.lead.filter(l=>k<=l);if(hit.length)out.push({kind:'deadline',n,d,k,date:due,key:'d:'+dKey(n,i)+':'+Math.min(...hit)})}));
+ expand&&events.filter(e=>isManual(e)&&e.alert!=null).forEach(e=>expand(e,today,add(today,1)).filter(o=>o.date>=today).forEach(o=>out.push({kind:'event',e,k:diff(o.date,today),date:o.date,key:'a:'+e.id+':'+o.date})));
+ return out.sort((a,b)=>a.k-b.k||(a.kind==='deadline'?-1:1));
 }
 function Notifs({s,nav}){
- const {events,today,st,setSt}=useApp();const al=alertsOf(events,today,st);
+ const {events,notices,today,st,setSt}=useApp();const al=alertsOf(events,notices,today,st);
  const [was]=useState(st.readKeys||[]);
  useEffect(()=>{setSt(o=>({...o,readKeys:[...new Set([...(o.readKeys||[]),...al.map(a=>a.key)])].slice(-300)}))},[]);
- return <Ovl s={s}><Head title="알림" onBack={nav.pop}/><div className="body">{al.length===0?<Empty title="새 알림이 없어요" desc="마감이 다가오는 공지나 알림을 켠 일정이 생기면 여기에서 알려 드려요."/>:al.map((a,i)=>{const hot=a.n<=1;
-  return <button key={a.key} className="aln" style={{animation:'fade .4s both',animationDelay:i*40+'ms'}} onClick={()=>nav.push({t:'detail',id:a.e.id,date:a.date})}><span className="ic2" style={{background:hot?'var(--redt)':'var(--tint)',color:hot?'var(--red)':'var(--m)'}}>{a.kind==='deadline'?I.clip('currentColor',20):I.bell(20)}</span>
-   <div style={{flex:1,minWidth:0}}><b>{a.e.title}</b><small>{a.kind==='deadline'?`신청 마감 ${a.n===0?'오늘':a.n+'일 전'} · ${md(a.date)}`:`${a.n===0?'오늘':'내일'} ${a.e.allDay?'종일':a.e.time} · ${alertText(a.e.alert)} 알림`}</small></div>
-   {!was.includes(a.key)&&<i className="unread"/>}<span className={'dd'+(hot?' hot':'')}>{a.kind==='deadline'?dl(a.n):a.n===0?'오늘':'내일'}</span></button>})}</div></Ovl>;
+ return <Ovl s={s}><Head title="알림" onBack={nav.pop}/><div className="body">{al.length===0?<Empty title="새 알림이 없어요" desc="마감이 다가오는 공지나 알림을 켠 일정이 생기면 여기에서 알려 드려요."/>:al.map((a,i)=>{const hot=a.k<=1;
+  return <button key={a.key} className="aln" style={{animation:'fade .4s both',animationDelay:i*40+'ms'}} onClick={()=>a.n?nav.push({t:'notice',id:a.n.id}):nav.push({t:'detail',id:a.e.id,date:a.date})}><span className="ic2" style={{background:hot?'var(--redt)':'var(--tint)',color:hot?'var(--red)':'var(--m)'}}>{a.kind==='deadline'?I.clip('currentColor',20):I.bell(20)}</span>
+   <div style={{flex:1,minWidth:0}}><b>{a.n?a.n.title:a.e.title}</b><small>{a.kind==='deadline'?`${a.d.label} ${a.k===0?'오늘':a.k+'일 전'} · ${md(a.date)}${a.n.saved?'':' · 아직 안 담음'}`:`${a.k===0?'오늘':'내일'} ${a.e.allDay?'종일':a.e.time} · ${alertText(a.e.alert)} 알림`}</small></div>
+   {!was.includes(a.key)&&<i className="unread"/>}<span className={'dd'+(hot?' hot':'')}>{a.kind==='deadline'?dl(a.k):a.k===0?'오늘':'내일'}</span></button>})}</div></Ovl>;
 }
 /* ===== 검색 ===== */
 function Search({s,nav}){
- const {events,today,st}=useApp();const [q,setQ]=useState('');const ref=useRef(null);
+ const {events,notices,today,st}=useApp();const [q,setQ]=useState('');const ref=useRef(null);
  useEffect(()=>{setTimeout(()=>ref.current&&ref.current.focus(),350)},[]);
  const k=norm(q);
- const hits=k?events.filter(e=>norm([e.title,e.place,e.memo,e.summary,e.type].join(' ')).includes(k)).map(e=>({e,date:isManual(e)?(nextOcc(e,today)||e.start):(e.done?e.eventDate:deadline(e))})).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')):[];
- return <Ovl s={s}><div className="dhead"><button className="ib" onClick={nav.pop}>{I.back()}</button><div className="srch" style={{margin:0,flex:1}}>{I.srch()}<input ref={ref} placeholder="일정, 공지, 장소 검색" value={q} onChange={e=>setQ(e.target.value)}/>{q&&<button onClick={()=>setQ('')} style={{display:'grid'}}>{I.x(16)}</button>}</div></div>
-  <div className="body">{!k?<div className="hint3">제목, 장소, 메모로 찾을 수 있어요</div>:hits.length===0?<Empty title={`‘${q}’ 검색 결과가 없어요`} desc="다른 검색어로 찾아보세요."/>:hits.map(({e,date},i)=>{const c=colorOf(e,st);
-   return <button key={e.id} className="card" style={{'--i':i}} onClick={()=>nav.push({t:'detail',id:e.id,date})}><span className="cb" style={{background:c}}/><div className="cm"><span className="tag" style={{background:c+'1F',color:c}}>{isManual(e)?'내 일정':e.done?'신청 완료':'신청 예정'}</span><div className="t">{e.title}</div><div className="s">{date?mdw(date):'날짜 없음'}{isManual(e)&&e.repeat?' · '+repText(e):''}{e.place?' · '+e.place:''}</div></div></button>})}</div></Ovl>;
+ const hits=k?[...notices.filter(n=>norm([n.title,n.summary,n.place,n.how,(n.bullets||[]).join(' ')].join(' ')).includes(k)).map(n=>({n})),
+  ...events.filter(e=>norm([e.title,e.place,e.memo].join(' ')).includes(k)).map(e=>({e,date:nextOcc(e,today)||e.start}))]:[];
+ return <Ovl s={s}><div className="dhead"><button className="ib" onClick={nav.pop}>{I.back()}</button><div className="srch" style={{margin:0,flex:1}}>{I.srch()}<input ref={ref} placeholder="공지, 일정, 장소 검색" value={q} onChange={e=>setQ(e.target.value)}/>{q&&<button onClick={()=>setQ('')} style={{display:'grid'}}>{I.x(16)}</button>}</div></div>
+  <div className="body">{!k?<div className="hint3">제목, 장소, 요약 내용으로 찾을 수 있어요</div>:hits.length===0?<Empty title={`‘${q}’ 검색 결과가 없어요`} desc="다른 검색어로 찾아보세요."/>:hits.map((h,i)=>h.n?
+   <button key={h.n.id} className="card" style={{'--i':i}} onClick={()=>nav.push({t:'notice',id:h.n.id})}><span className="cb" style={{background:'#0E4A84'}}/><div className="cm"><span className="tag" style={{background:'var(--tint)',color:'var(--m)'}}>공지 · {KIND[h.n.kind]}</span><div className="t">{h.n.title}</div><div className="s">{h.n.summary||h.n.how||''}</div></div></button>
+   :<button key={h.e.id} className="card" style={{'--i':i}} onClick={()=>nav.push({t:'detail',id:h.e.id,date:h.date})}><span className="cb" style={{background:colorOf(h.e,st)}}/><div className="cm"><span className="tag" style={{background:'#E5F4EE',color:'#12906B'}}>내 일정</span><div className="t">{h.e.title}</div><div className="s">{mdw(h.date)}{h.e.repeat?' · '+repText(h.e):''}{h.e.place?' · '+h.e.place:''}</div></div></button>)}</div></Ovl>;
 }
 /* ===== 색 설정 ===== */
 function Colors({s,nav}){
  const {st,setSt}=useApp();
- return <Ovl s={s}><Head title="유형별 색" onBack={nav.pop}/><div className="body">{[...TYPES,MINE].map(t=><div key={t} className="grp" style={{margin:'0 2px 14px'}}><h4 style={{display:'flex',alignItems:'center',gap:8}}><i style={{width:10,height:10,borderRadius:5,background:st.typeColors[t]}}/>{t}{t===MINE&&<span style={{fontWeight:400}}> (색을 따로 고르지 않은 내 일정)</span>}</h4><div className="sw">{PALETTE.map(p=><button key={p} className={st.typeColors[t]===p?'on':''} style={{background:p,color:p}} onClick={()=>setSt(o=>({...o,typeColors:{...o.typeColors,[t]:p}}))}>{st.typeColors[t]===p&&I.ok()}</button>)}</div></div>)}</div></Ovl>;
+ return <Ovl s={s}><Head title="캘린더 색" onBack={nav.pop}/><div className="body">{[MINE,...Object.values(DTYPE)].map(t=><div key={t} className="grp" style={{margin:'0 2px 14px'}}><h4 style={{display:'flex',alignItems:'center',gap:8}}><i style={{width:10,height:10,borderRadius:5,background:st.typeColors[t]}}/>{t}{t===MINE&&<span style={{fontWeight:400}}> (색을 따로 고르지 않은 내 일정)</span>}</h4><div className="sw">{PALETTE.map(p=><button key={p} className={st.typeColors[t]===p?'on':''} style={{background:p,color:p}} onClick={()=>setSt(o=>({...o,typeColors:{...o.typeColors,[t]:p}}))}>{st.typeColors[t]===p&&I.ok()}</button>)}</div></div>)}</div></Ovl>;
+}
+/* 캘린더 날짜 목록 카드 */
+function ItemCard({o,i=0,onOpen}){
+ const {st,toggleDone}=useApp();
+ if(o.n&&o.d.type==='deadline'){const done=isDone(o.n,o.i);
+  return <div className="it" style={{'--i':i}} onClick={()=>onOpen(o)}><button className={'ck'+(done?' on':'')} onClick={ev=>{ev.stopPropagation();toggleDone(o.n,o.i)}} aria-label="완료 체크">{done&&I.ok('#fff',13)}</button><div className="cm"><div className={'t'+(done?' strike':'')}>{o.n.title}</div><div className="s">{o.d.label}{o.d.time?' '+o.d.time:''}{o.n.how?' · '+o.n.how:''}</div></div>{!done&&<span className="pp hot">마감</span>}</div>}
+ const c=o.n?dColor(o.d,st):colorOf(o.e,st);const title=o.n?(o.d.label&&!/^(행사|일정)$/.test(o.d.label)?`${o.n.title} · ${o.d.label}`:o.n.title):o.e.title;
+ const place=o.n?o.n.place:o.e.place;
+ return <button className="card occ" style={{'--i':i,opacity:o.n&&o.d.conditional?.6:1}} onClick={()=>onOpen(o)}><span className="cb" style={{background:c}}/><div className="cm"><div className="t">{title}</div><div className="s">{occTime(o)}{place?' · '+place:''}</div></div>
+  {o.e&&o.e.repeat&&<span className="rpi" title="반복">{I.rep(15)}</span>}{o.n&&<span className="tag" style={{background:c+'1F',color:c,alignSelf:'center'}}>{o.d.conditional?'조건부':DTYPE[o.d.type]}</span>}</button>;
 }
 /* ===== 캘린더 ===== */
 function CalScreen({nav,v,setV}){
- const {events,today,st}=useApp();
+ const {events,notices,today,st}=useApp();
  const {sel,mon,dir}=v;
  const areaRef=useRef(null);const [H,setH]=useState(560);
  useLayoutEffect(()=>{const m=()=>areaRef.current&&setH(areaRef.current.clientHeight);m();const ro=new ResizeObserver(m);areaRef.current&&ro.observe(areaRef.current);return()=>ro.disconnect()},[]);
@@ -823,124 +944,93 @@ function CalScreen({nav,v,setV}){
  useEffect(()=>{setTop(null)},[peek]);
  const first=useMemo(()=>{const d=P(mon+'-01');d.setDate(1-d.getDay());return ymd(d)},[mon]);
  const last=add(first,41);
- const items=useMemo(()=>calItems(events,first,last),[events,first]);
- const dls=useMemo(()=>events.filter(e=>inApply(e,today)),[events,today]);
- /* 주 단위 막대 배치 (여러 날 일정은 이어진 막대로) */
+ const items=useMemo(()=>calItems(events,notices,first,last),[events,notices,first]);
  const maxL=Math.max(1,Math.min(3,Math.floor((rowH-30)/15)));
  const weeks=useMemo(()=>Array.from({length:6},(_,w)=>{const ws=add(first,w*7),we=add(ws,6);
   const arr=[];
   if(st.showHoli)for(let i=0;i<7;i++){const d=add(ws,i);if(HOLI[d])arr.push({holi:HOLI[d],date:d,end:d})}
   items.forEach(o=>{if(o.end>=ws&&o.date<=we)arr.push(o)});
-  if(st.showDeadlines)dls.forEach(e=>{const d=deadline(e);if(d>=ws&&d<=we)arr.push({e,date:d,end:d,dl:true})});
-  arr.sort((a,b)=>(a.holi?0:1)-(b.holi?0:1)||a.date.localeCompare(b.date)||diff(b.end,b.date)-diff(a.end,a.date)||((a.e&&a.e.allDay)?0:1)-((b.e&&b.e.allDay)?0:1)||((a.e&&a.e.time)||'').localeCompare((b.e&&b.e.time)||''));
+  const rank=o=>o.holi?0:o.n&&o.d.type==='deadline'?1:o.end!==o.date?2:3;
+  arr.sort((a,b)=>rank(a)-rank(b)||a.date.localeCompare(b.date)||diff(b.end,b.date)-diff(a.end,a.date)||(((a.e&&a.e.time)||(a.d&&a.d.time)||'')).localeCompare(((b.e&&b.e.time)||(b.d&&b.d.time)||'')));
   const lanes=[],bars=[],hidden=Array(7).fill(0);
   arr.forEach(o=>{const c0=Math.max(0,diff(o.date,ws)),c1=Math.min(6,diff(o.end,ws));let l=0;while(lanes[l]!=null&&lanes[l]>=c0)l++;
    if(l<maxL){lanes[l]=c1;bars.push({...o,c0,c1,l,cont:o.date<ws,more:o.end>we})}else for(let c=c0;c<=c1;c++)hidden[c]++});
-  return {ws,bars,hidden}}),[first,items,dls,maxL,st.showHoli,st.showDeadlines]);
+  return {ws,bars,hidden}}),[first,items,maxL,st.showHoli]);
  const selRow=Math.max(0,Math.floor(diff(sel,first)/7));
  const p=(peek-curTop)/(peek-full||1);
- const dayOcc=items.filter(o=>o.date<=sel&&sel<=o.end).sort((a,b)=>((a.e.allDay||!a.e.time&&!a.e.eventTime)?0:1)-((b.e.allDay||!b.e.time&&!b.e.eventTime)?0:1)||(a.e.time||a.e.eventTime||'').localeCompare(b.e.time||b.e.eventTime||''));
- const dayDl=dls.filter(e=>deadline(e)===sel);
+ const tkey=o=>o.n?(o.d.type==='deadline'?'0':o.d.time||'00'):(o.e.allDay?'00':o.e.time||'00');
+ const dayItems=items.filter(o=>o.date<=sel&&sel<=o.end).sort((a,b)=>tkey(a).localeCompare(tkey(b)));
  const snap=(y,vy)=>{const pts=[full,mid,peek];let t=y+vy*120;let best=pts[0];pts.forEach(q=>{if(Math.abs(q-t)<Math.abs(best-t))best=q});setTop(best)};
  const gd=ev=>{dr.current={y:ev.clientY,t:curTop,ly:ev.clientY,lt:Date.now(),vy:0};setDrag(true);ev.currentTarget.setPointerCapture(ev.pointerId)};
  const gm=ev=>{const d=dr.current;if(d.y==null)return;const now=Date.now();d.vy=(ev.clientY-d.ly)/Math.max(1,now-d.lt);d.ly=ev.clientY;d.lt=now;setTop(Math.min(peek,Math.max(full,d.t+ev.clientY-d.y)))};
  const gu=()=>{const d=dr.current;if(d.y==null)return;setDrag(false);snap(curTop,d.vy);dr.current={}};
  const go=n=>{const d=P(mon+'-01');d.setMonth(d.getMonth()+n);const m=ymd(d).slice(0,7);const ns=m===ymk(today)?today:m+'-01';setV(o=>({...o,mon:m,sel:ns,dir:n>0?'l':'r'}))};
- /* 좌우 스와이프로 달 이동, 날짜 길게 누르면 그 날짜에 새 일정 */
  const sw=useRef({});const lp=useRef(null);const lpFired=useRef(false);
  const tdown=ev=>{sw.current={x:ev.clientX,y:ev.clientY};lpFired.current=false;const cell=ev.target.closest('[data-d]');clearTimeout(lp.current);
-  if(cell)lp.current=setTimeout(()=>{lpFired.current=true;const d=cell.dataset.d;setV(o=>({...o,sel:d}));if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}nav.push({t:'mform',date:d})},550)};
+  if(cell)lp.current=setTimeout(()=>{lpFired.current=true;const d=cell.dataset.d;setV(o=>({...o,sel:d}));nav.push({t:'mform',date:d})},550)};
  const tmove=ev=>{const s=sw.current;if(s.x==null)return;if(Math.abs(ev.clientX-s.x)>8||Math.abs(ev.clientY-s.y)>8)clearTimeout(lp.current)};
  const tup=ev=>{clearTimeout(lp.current);const s=sw.current;sw.current={};if(s.x==null)return;const dx=ev.clientX-s.x,dy=ev.clientY-s.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){lpFired.current=true;go(dx<0?1:-1)}};
  const pick=d=>{if(lpFired.current){lpFired.current=false;return}const out=ymk(d)!==mon;setV(o=>({...o,sel:d,mon:out?ymk(d):o.mon,dir:out?(d>mon+'-15'?'l':'r'):''}))};
- const soon=dls.filter(e=>diff(deadline(e),today)<=7);const todayN=soon.filter(e=>deadline(e)===today).length;
+ const unsaved=notices.filter(n=>!n.saved&&groupOf(n,today).g==='urgent');
  const showToday=sel!==today||mon!==ymk(today);
  const y=+mon.slice(0,4),mm=+mon.slice(5,7);
- const alerts=alertsOf(events,today,st).filter(a=>!(st.readKeys||[]).includes(a.key)).length;
+ const open=o=>o.n?nav.push({t:'notice',id:o.n.id}):nav.push({t:'detail',id:o.e.id,date:o.date});
  return <>
-  <div className="hd cal"><button className="ib xs" onClick={()=>go(-1)} aria-label="이전 달">{I.chev('l',18)}</button><h1 className="mt">{y}년 {mm}월</h1><button className="ib xs" onClick={()=>go(1)} aria-label="다음 달">{I.chev('r',18)}</button><span style={{flex:1}}/>{showToday&&<button className="pill" onClick={()=>setV(o=>({...o,mon:ymk(today),sel:today,dir:today>sel?'l':'r'}))}>오늘</button>}
+  <div className="hd cal"><button className="ib xs" onClick={()=>go(-1)} aria-label="이전 달">{I.chev('l',18)}</button><h1 className="mt">{y}년 {mm}월</h1><button className="ib xs" onClick={()=>go(1)} aria-label="다음 달">{I.chev('r',18)}</button><span style={{flex:1}}/>
+   {showToday&&<button className="pill" onClick={()=>setV(o=>({...o,mon:ymk(today),sel:today,dir:today>sel?'l':'r'}))}>오늘</button>}
    <button className="ib" onClick={()=>nav.push({t:'search'})} aria-label="검색">{I.srch(21)}</button>
-   <button className="ib" onClick={()=>nav.push({t:'notif'})} aria-label="알림">{I.bell()}{alerts>0&&<span className="badge" key={alerts}>{alerts}</span>}</button>
    <button className="ib pl" onClick={()=>nav.menu(sel)} aria-label="추가">{I.plus('#fff',18)}</button></div>
-  {soon.length>0&&<button className="dlbar" onClick={()=>nav.tab('apply')}>{I.clip('currentColor',17)}<span>신청 마감 임박</span><b>{todayN?`오늘 ${todayN}건 · `:''}7일 안에 {soon.length}건</b>{I.chev('r',15)}</button>}
+  {unsaved.length>0&&<button className="dlbar" onClick={()=>nav.tab('inbox')}>{I.inbox('currentColor',17)}<span>아직 안 담은 마감 공지</span><b>{unsaved.length}건</b>{I.chev('r',15)}</button>}
   <div className="wk">{WK.map((w,i)=><span key={w} className={i===0?'sun':i===6?'sat':''}>{w}</span>)}</div>
   <div className="area" ref={areaRef}>
    <div className="calbox" style={{height:curTop,transition:drag?'none':'height .32s cubic-bezier(.3,.85,.3,1)'}} onPointerDown={tdown} onPointerMove={tmove} onPointerUp={tup} onPointerCancel={()=>{clearTimeout(lp.current);sw.current={}}} onContextMenu={e=>e.preventDefault()}>
     <div key={mon} className={'grid2 '+(dir||'')} style={{transform:`translateY(${-selRow*rowH*p}px)`,transition:drag?'none':'transform .32s cubic-bezier(.3,.85,.3,1)'}}>
-     {weeks.map(({ws,bars,hidden},w)=><div key={ws} className="wrow" style={{height:rowH}}>
+     {weeks.map(({ws,bars,hidden})=><div key={ws} className="wrow" style={{height:rowH}}>
       {Array.from({length:7},(_,i)=>{const d=add(ws,i),dt=P(d),out=ymk(d)!==mon,ho=st.showHoli&&HOLI[d];
        return <button key={d} data-d={d} className={'cell'+(out?' out':'')+(i===0||ho?' sun':i===6?' sat':'')+(d===today?' today':'')+(d===sel?' sel':'')} onClick={()=>pick(d)} aria-label={mdw(d)}><span className="n">{dt.getDate()}</span>{hidden[i]>0&&<span className="mo">+{hidden[i]}</span>}</button>})}
-      {bars.map((b,k)=>{const c=b.holi?'#D9534F':colorOf(b.e,st);const multi=b.c1>b.c0||b.cont||b.more;const out=(ymk(b.date)!==mon&&ymk(b.end)!==mon);
-       return <span key={k} className={'bar2'+(b.holi?' holi':'')+(b.dl?' dlb':'')+(multi?' multi':'')+(b.cont?' cont':'')+(b.more?' more':'')} style={{left:`calc(${b.c0}/7*100% + 2px)`,width:`calc(${b.c1-b.c0+1}/7*100% - 4px)`,top:29+b.l*15,'--c':c,opacity:out?.45:1}}>{b.holi?b.holi:b.dl?'마감 '+b.e.title:(b.cont&&!b.c0?'':'')+b.e.title}</span>})}
+      {bars.map((b,k)=>{const c=b.holi?'#D9534F':b.n?dColor(b.d,st):colorOf(b.e,st);const multi=b.c1>b.c0||b.cont||b.more;const out=(ymk(b.date)!==mon&&ymk(b.end)!==mon);
+       const cls=b.holi?' holi':b.n?(b.d.type==='deadline'?' dlb':b.d.type==='period'?' band':'')+(b.d.conditional?' cond':'')+(b.d.type==='deadline'&&isDone(b.n,b.i)?' dn':''):'';
+       return <span key={k} className={'bar2'+cls+(multi?' multi':'')+(b.cont?' cont':'')+(b.more?' more':'')} style={{left:`calc(${b.c0}/7*100% + 2px)`,width:`calc(${b.c1-b.c0+1}/7*100% - 4px)`,top:29+b.l*15,'--c':c,opacity:out?.45:undefined}}>{b.holi?b.holi:b.n?(b.d.type!=='deadline'&&b.n.dates.length>1?b.d.label:b.n.title):b.e.title}</span>})}
      </div>)}
     </div></div>
    <div className={'sheet'+(drag?'':' anim')} style={{top:curTop}}>
     <div className="grab" onPointerDown={gd} onPointerMove={gm} onPointerUp={gu} onPointerCancel={gu}><i/><div className="r"><b>{mdw(sel)}</b><span>{st.showHoli&&HOLI[sel]?<em className="hn">{HOLI[sel]}</em>:null}{sel===today?'오늘':''}</span><button className="ib sm" onPointerDown={e=>e.stopPropagation()} onClick={()=>nav.push({t:'mform',date:sel})} aria-label="이 날짜에 일정 추가">{I.plus('#0E4A84',18)}</button></div></div>
     <div className={'slist'+(curTop>full+2?' lock':'')}>
-     {dayOcc.length===0&&dayDl.length===0?<Empty title="이 날은 일정이 없어요" desc="+ 버튼이나 날짜를 길게 눌러 일정을 추가할 수 있어요."><button className="btn sec" onClick={()=>nav.push({t:'mform',date:sel})}>{I.plus('#0E4A84',16)} 일정 추가</button></Empty>
-     :<>{dayOcc.map((o,i)=><OccCard key={o.e.id+o.date} o={o} i={i} onOpen={o=>nav.push({t:'detail',id:o.e.id,date:o.date})}/>)}
-      {dayDl.length>0&&<><div className="gh hot">이 날 신청 마감</div>{dayDl.map((e,i)=><NoticeCard key={e.id} e={e} i={i} onOpen={e=>nav.push({t:'detail',id:e.id})}/>)}</>}</>}
+     {dayItems.length===0?<Empty title="이 날은 일정이 없어요" desc={events.length||notices.some(n=>n.saved)?'+ 버튼이나 날짜를 길게 눌러 일정을 추가할 수 있어요.':'받은 공지에서 담기를 누르거나, + 버튼으로 내 일정을 추가해 보세요.'}><button className="btn sec" onClick={()=>nav.push({t:'mform',date:sel})}>{I.plus('#0E4A84',16)} 일정 추가</button></Empty>
+     :dayItems.map((o,i)=><ItemCard key={(o.n?dKey(o.n,o.i):o.e.id)+o.date} o={o} i={i} onOpen={open}/>)}
     </div></div>
-  </div></>;
-}
-/* ===== 신청 탭 ===== */
-const grpOf=n=>n===0?'오늘 마감':n<=3?'마감 임박':n<=7?'이번 주 마감':'여유 있어요';
-function ApplyScreen({nav}){
- const {events,today,st,del,upd,toast,markSeen}=useApp();
- const [seg,setSeg]=useState('apply');const [q,setQ]=useState('');const [ty,setTy]=useState('전체');
- useEffect(()=>{markSeen()},[]);
- const A=events.filter(e=>inApply(e,today)),D=events.filter(e=>!isManual(e)&&e.done);
- const base=seg==='apply'?A:D;
- const dk=e=>e.eventDate||'0000';
- const shown=base.filter(e=>(ty==='전체'||e.type===ty)&&(!q.trim()||norm(e.title+(e.place||'')+e.type+(e.summary||'')).includes(norm(q))))
-  .sort(seg==='apply'?(a,b)=>deadline(a).localeCompare(deadline(b)):(a,b)=>{const fa=dk(a)>=today,fb=dk(b)>=today;return fa!==fb?(fa?-1:1):fa?dk(a).localeCompare(dk(b)):dk(b).localeCompare(dk(a))});
- const alerts=alertsOf(events,today,st).filter(a=>!(st.readKeys||[]).includes(a.key)).length;
- const done=e=>{upd(e.id,{done:true});toast(e.eventDate?`신청 완료 · 캘린더 ${md(e.eventDate)}에 추가했어요`:'신청 완료로 옮겼어요','실행 취소',()=>upd(e.id,{done:false}))};
- const undo=e=>{upd(e.id,{done:false});toast('신청 예정으로 되돌렸어요','실행 취소',()=>upd(e.id,{done:true}))};
- let last=null;
- return <>
-  <div className="hd"><h1>신청할 공지</h1><button className="ib" onClick={()=>nav.push({t:'notif'})} aria-label="알림">{I.bell()}{alerts>0&&<span className="badge" key={alerts}>{alerts}</span>}</button><button className="ib pl" onClick={()=>nav.menu()} aria-label="추가">{I.plus('#fff',18)}</button></div>
-  <div className="seg"><span className="th" style={{transform:seg==='apply'?'none':'translateX(100%)'}}/><button className={seg==='apply'?'on':''} onClick={()=>setSeg('apply')}>신청 예정 {A.length}</button><button className={seg==='done'?'on':''} onClick={()=>setSeg('done')}>신청 완료 {D.length}</button></div>
-  <div className="srch">{I.srch()}<input placeholder="제목, 장소로 검색" value={q} onChange={e=>setQ(e.target.value)}/>{q&&<button onClick={()=>setQ('')} style={{display:'grid'}}>{I.x(16)}</button>}</div>
-  <div className="chips">{['전체',...TYPES].map(t=><button key={t} className={'chip'+(ty===t?' on':'')} onClick={()=>setTy(t)}>{t}</button>)}</div>
-  <div className="body" key={seg+ty}>
-   {shown.length===0?(base.length===0?<Empty title={seg==='apply'?'신청할 공지가 없어요':'신청 완료한 공지가 없어요'} desc={seg==='apply'?'카카오톡 공지를 공유하면 AI가 마감일순으로 정리해요.':'오른쪽으로 밀거나 상세에서 신청을 마치면 여기로 옮겨져요.'}>{seg==='apply'&&<button className="btn" onClick={()=>nav.menu()}>공지 가져오기</button>}</Empty>
-    :<Empty title={q?`‘${q}’ 검색 결과가 없어요`:'조건에 맞는 공지가 없어요'} desc="검색어나 필터를 바꿔 보세요."><button className="btn sec" onClick={()=>{setQ('');setTy('전체')}}>필터 초기화</button></Empty>)
-   :shown.map((e,i)=>{let h=null;if(seg==='apply'){const g=grpOf(diff(deadline(e),today));if(g!==last){h=<div className={'gh'+(g==='오늘 마감'||g==='마감 임박'?' hot':'')}>{g}</div>;last=g}}
-     return <React.Fragment key={e.id}>{h}<Swipe actions={[{label:'삭제',color:'var(--red)',fn:()=>del(e.id)}]} lead={seg==='apply'?{label:'신청 완료',color:'#12906B',fn:()=>done(e)}:{label:'되돌리기',color:'#6B7280',fn:()=>undo(e)}}><NoticeCard e={e} i={i} onOpen={e=>nav.push({t:'detail',id:e.id})}/></Swipe></React.Fragment>})}
-   {shown.length>0&&<div className="hint3">{seg==='apply'?'→ 밀어서 신청 완료 · ← 밀어서 삭제':'→ 밀어서 되돌리기 · ← 밀어서 삭제'}</div>}
   </div></>;
 }
 /* ===== 설정 ===== */
 function SettingsScreen({nav}){
- const {st,setSt,toast,reset,today,events,push}=useApp();
+ const {st,setSt,toast,resetAll,today,events,notices,push}=useApp();
  const [dlg,setDlg]=useState(null);
  const T=k=>()=>setSt(o=>({...o,[k]:!o[k]}));
  return <><div className="hd"><h1>설정</h1></div><div className="body" style={{paddingTop:4}}>
+  <div className="grp"><h4>알림</h4><div className="lst">
+   <div className="li"><span className="g">마감 알림<small>담지 않은 공지도 마감이 다가오면 알려 드려요</small></span><Tg on={st.notify} f={T('notify')}/></div>
+   {st.notify&&<div className="li" style={{display:'block'}}><div style={{marginBottom:8}}>알림 시점</div><div className="tsel">{[[3,'3일 전'],[1,'1일 전'],[0,'당일']].map(([n,l])=><button key={n} className={'chip'+(st.lead.includes(n)?' on':'')} onClick={()=>setSt(o=>{const has=o.lead.includes(n);if(has&&o.lead.length===1){toast('알림 시점은 하나 이상 선택해야 해요');return o}return {...o,lead:has?o.lead.filter(x=>x!==n):[...o.lead,n]}})}>{l}</button>)}</div></div>}
+   <button className="li" onClick={()=>{const a=alertsOf(events,notices,today,st)[0];push(a?{title:a.n?`${a.n.title} · ${a.d.label} ${a.k===0?'오늘':'D-'+a.k}`:`${a.e.title} · ${a.e.allDay?'종일':a.e.time}`,id:a.n?a.n.id:a.e.id,isNotice:!!a.n}:{title:'알림 미리보기',body:'다가오는 알림이 없어요.'})}}><span className="g">알림 미리보기<small>휴대폰 알림이 어떻게 보이는지 확인해요</small></span>{I.chev('r',18)}</button></div></div>
   <div className="grp"><h4>캘린더</h4><div className="lst">
    <div className="li"><span className="g">공휴일 표시<small>설날·추석·대체공휴일을 빨간 날로 보여 줘요</small></span><Tg on={st.showHoli} f={T('showHoli')}/></div>
-   <div className="li"><span className="g">캘린더에 신청 마감일 표시<small>끄면 마감일은 신청 탭과 날짜 목록에만 보여요</small></span><Tg on={st.showDeadlines} f={T('showDeadlines')}/></div>
-   <button className="li" onClick={()=>nav.push({t:'colors'})}><span className="g">유형별 색<small>강연·공모전·행사·기타·내 일정</small></span><span style={{display:'flex',gap:4}}>{[...TYPES,MINE].map(t=><i key={t} style={{width:12,height:12,borderRadius:6,background:st.typeColors[t]}}/>)}</span>{I.chev('r',18)}</button></div></div>
-  <div className="grp"><h4>알림</h4><div className="lst">
-   <div className="li"><span className="g">신청 마감 알림<small>신청 마감이 다가오면 알려 드려요</small></span><Tg on={st.notify} f={T('notify')}/></div>
-   {st.notify&&<div className="li" style={{display:'block'}}><div style={{marginBottom:8}}>알림 시점</div><div className="tsel">{[[3,'3일 전'],[1,'1일 전'],[0,'당일']].map(([n,l])=><button key={n} className={'chip'+(st.lead.includes(n)?' on':'')} onClick={()=>setSt(o=>{const has=o.lead.includes(n);if(has&&o.lead.length===1){toast('알림 시점은 하나 이상 선택해야 해요');return o}return {...o,lead:has?o.lead.filter(x=>x!==n):[...o.lead,n]}})}>{l}</button>)}</div></div>}
-   <button className="li" onClick={()=>{const a=alertsOf(events,today,st)[0];push(a?{title:a.kind==='deadline'?`${a.e.title} 신청 마감 ${dl(a.n)}`:`${a.e.title} · ${a.e.allDay?'종일':a.e.time}`,id:a.e.id}:{title:'알림 미리보기',body:'다가오는 알림이 없어요.'})}}><span className="g">알림 미리보기<small>휴대폰 알림이 어떻게 보이는지 확인해요</small></span>{I.chev('r',18)}</button></div></div>
-  <div className="grp"><h4>시연</h4><div className="lst">
-   <div className="li"><span className="g">기준 날짜 고정<small>{st.demo?`시연용으로 ${mdw(DEMO)}에 맞춰요`:`오늘(${mdw(today)}) 날짜를 써요`}</small></span><Tg on={st.demo} f={()=>setDlg('demo')}/></div>
-   <button className="li" onClick={()=>setDlg('reset')}><span className="g" style={{color:'var(--red)'}}>예시 데이터로 초기화<small>추가·수정한 일정이 모두 사라져요</small></span></button>
-   <button className="li" onClick={()=>nav.onboard()}><span className="g">시작 안내 다시 보기</span>{I.chev('r',18)}</button></div></div>
-  <div className="grp"><h4>정보</h4><div className="lst"><div className="li"><span className="g">캠린더 CamLendar<small>버전 1.1 · 결초보은조 이초은·김세진</small></span></div></div></div>
-  {dlg==='demo'&&<Dialog title="기준 날짜를 바꿀까요?" desc="예시 일정이 새 기준 날짜에 맞춰 다시 만들어져요." yes="바꾸기" onNo={()=>setDlg(null)} onYes={()=>{setDlg(null);reset(!st.demo)}}/>}
-  {dlg==='reset'&&<Dialog title="초기화할까요?" desc="추가하거나 수정한 일정이 모두 사라지고 예시 일정이 다시 채워져요." yes="초기화" danger onNo={()=>setDlg(null)} onYes={()=>{setDlg(null);reset(st.demo)}}/>}
+   <button className="li" onClick={()=>nav.push({t:'colors'})}><span className="g">캘린더 색<small>마감·행사·이용 기간·발표·내 일정</small></span><span style={{display:'flex',gap:4}}>{[MINE,...Object.values(DTYPE)].map(t=><i key={t} style={{width:12,height:12,borderRadius:6,background:st.typeColors[t]}}/>)}</span>{I.chev('r',18)}</button></div></div>
+  <div className="grp"><h4>공지 받기</h4><div className="lst">
+   <button className="li" onClick={()=>nav.push({t:'import'})}><span className="g">공지 붙여넣기<small>복사한 공지를 AI가 정리해요</small></span>{I.chev('r',18)}</button>
+   <div className="li"><span className="g">카카오톡에서 공유하기<small>공지를 길게 누르고 공유 → ‘캠린더에 등록’ 단축어를 누르면 바로 정리돼요</small></span></div></div></div>
+  <div className="grp"><h4>앱</h4><div className="lst">
+   <button className="li" onClick={()=>nav.onboard()}><span className="g">시작 안내 다시 보기</span>{I.chev('r',18)}</button>
+   <button className="li" onClick={()=>setDlg('reset')}><span className="g" style={{color:'var(--red)'}}>처음 상태로 초기화<small>받은 공지와 일정이 모두 지워져요</small></span></button></div></div>
+  <div className="grp"><h4>정보</h4><div className="lst"><div className="li"><span className="g">캠린더 CamLendar<small>버전 2.0 · 결초보은조 이초은·김세진</small></span></div></div></div>
+  {dlg==='reset'&&<Dialog title="처음 상태로 돌릴까요?" desc="받은 공지와 내 일정이 모두 지워지고, 처음 설치한 상태가 돼요." yes="초기화" danger onNo={()=>setDlg(null)} onYes={()=>{setDlg(null);resetAll()}}/>}
  </div></>;
 }
 /* ===== 온보딩 ===== */
 function Onboard({onDone}){
  const [i,setI]=useState(0);const sx=useRef(null);
  const S=[
-  {h:'흩어진 공지,\n하나의 캘린더로',p:'카카오톡 단톡방에 묻힌 학교 공지를\n한곳에서 날짜별로 확인해요.',v:<div style={{position:'relative',width:240,height:200}}>{[0,1,2].map(k=><div key={k} className="fly" style={{position:'absolute',left:10+k*30,top:10+k*14,animationDelay:k*.7+'s',background:'#FEE500',borderRadius:14,padding:'8px 12px',fontSize:12,fontWeight:700}}>공지 {k+1}</div>)}<div style={{position:'absolute',right:0,bottom:0}}><Logo s={110}/></div></div>},
-  {h:'공유만 하면\nAI가 정리해요',p:'공지를 길게 눌러 캠린더로 공유하면\n제목·신청 기간·장소를 찾아 줘요.',v:<div className="float" style={{width:250,background:'#fff',border:'1px solid var(--bd)',borderRadius:22,padding:'16px 18px',boxShadow:'0 14px 34px rgba(14,74,132,.12)'}}><div className="aib">{I.spark('#0E4A84',13)}AI가 정리했어요</div>{[['제목','AI 활용 커리어 특강'],['신청','10/12 ~ 10/18'],['행사','10/21 14:00']].map(([a,b])=><div key={a} style={{display:'flex',gap:12,padding:'7px 0',borderBottom:'1px solid var(--lg)',fontSize:13.5}}><span style={{color:'var(--gray)',width:34}}>{a}</span><b>{b}</b></div>)}</div>},
-  {h:'마감은 신청 탭에서,\n일정은 캘린더에서',p:'신청 마감을 D-Day로 챙기고\n신청을 마친 행사는 캘린더에 모여요.',v:<div style={{display:'grid',gap:10,width:260}}>{[['강연','AI 활용 커리어 특강','D-4','#8A4FD6'],['공모전','교내 아이디어 공모전','D-6','#D6457A'],['행사','학과 MT','D-8','#12906B']].map(([t,n,d,c],k)=><div key={k} className="card sl" style={{margin:0,animationDelay:k*.15+'s',padding:'10px 12px'}}><span className="cb" style={{background:c}}/><div className="cm"><span className="tag" style={{background:c+'1F',color:c}}>{t}</span><div className="t" style={{fontSize:14}}>{n}</div></div><span className={'dd'+(k===0?' hot':'')}>{d}</span></div>)}</div>}];
+  {h:'공지방은\nAI가 대신 읽어요',p:'카카오톡 공지를 캠린더로 보내면\n핵심만 한 줄로 정리해 드려요.',v:<div style={{position:'relative',width:240,height:200}}>{[0,1,2].map(k=><div key={k} className="fly" style={{position:'absolute',left:10+k*30,top:10+k*14,animationDelay:k*.7+'s',background:'#FEE500',borderRadius:14,padding:'8px 12px',fontSize:12,fontWeight:700}}>공지 {k+1}</div>)}<div style={{position:'absolute',right:0,bottom:0}}><Logo s={110}/></div></div>},
+  {h:'놓치면 안 되는 것만\n위로 올려요',p:'마감이 있는 공지는 맨 위에,\n선거·광고·재공지는 접어 둬요.',v:<div className="float" style={{width:262,display:'grid',gap:8}}>{[['시험 패트롤 모집','내일 마감',1],['홍보한대 모집','D-5',0]].map(([t,d,h],k)=><div key={k} className="ncard" style={{margin:0,padding:'10px 12px'}}><div className="cm"><div className="t" style={{fontSize:14}}>{t}</div><div className="meta"><span className={'pp'+(h?' hot':'')}>{d}</span></div></div><span className="add">담기</span></div>)}<div className="fold" style={{margin:0}}>참고 공지 22건<span>선거 · 제휴 · 광고</span></div></div>},
+  {h:'담으면 캘린더에,\n끝나면 체크',p:'담기 한 번이면 마감·발표·행사 날짜가\n캘린더에 들어가요.',v:<div style={{display:'grid',gap:8,width:262}}>{[['홍보한대 지원서 제출',1],['간담회 수요조사',0]].map(([t,c],k)=><div key={k} className="it sl" style={{animationDelay:k*.15+'s'}}><span className={'ck'+(c?'':' on')}>{!c&&I.ok('#fff',13)}</span><div className="cm"><div className={'t'+(c?'':' strike')}>{t}</div></div>{c?<span className="pp hot">마감</span>:null}</div>)}</div>}];
  const s=S[i];
  return <div className="ob" onPointerDown={e=>sx.current=e.clientX} onPointerUp={e=>{if(sx.current==null)return;const dx=e.clientX-sx.current;if(dx<-50&&i<2)setI(i+1);if(dx>50&&i>0)setI(i-1);sx.current=null}}>
   <div style={{display:'flex',justifyContent:'flex-end',padding:'8px 20px'}}><button style={{color:'var(--gray)',fontWeight:600,fontSize:14,padding:8}} onClick={onDone}>건너뛰기</button></div>
@@ -953,17 +1043,19 @@ function Onboard({onDone}){
 function App(){
  const saved=useMemo(loadS,[]);
  const [st,setSt]=useState(()=>({...defSettings(),...(saved&&saved.st),typeColors:{...DEFCOL,...(saved&&saved.st&&saved.st.typeColors)}}));
- const today=st.demo?DEMO:ymd(new Date());
- const [events,setEvents]=useState(()=>saved&&Array.isArray(saved.events)&&saved.base===(st.demo?DEMO:ymd(new Date()))?saved.events:seed(st.demo?DEMO:ymd(new Date())));
+ const [today,setToday]=useState(()=>ymd(new Date()));
+ useEffect(()=>{const t=setInterval(()=>setToday(ymd(new Date())),60000);return()=>clearInterval(t)},[]);
+ const [events,setEvents]=useState(()=>saved&&Array.isArray(saved.events)?saved.events:[]);
+ const [notices,setNotices]=useState(()=>saved&&Array.isArray(saved.notices)?saved.notices:[]);
  const [phase,setPhase]=useState('splash');
- const [tab,setTab]=useState('cal');
+ const [tab,setTab]=useState('inbox');
  const [stack,setStack]=useState([]);
- const [v,setV]=useState({sel:today,mon:ymk(today),dir:''});
+ const [v,setV]=useState(()=>({sel:ymd(new Date()),mon:ymk(ymd(new Date())),dir:''}));
  const [tst,setTst]=useState(null);const [menu,setMenu]=useState(null);const [pushN,setPushN]=useState(null);
  const [desk,setDesk]=useState(innerWidth>=520);
- const evRef=useRef(events);evRef.current=events;
+ const evRef=useRef(events);evRef.current=events;const ntRef=useRef(notices);ntRef.current=notices;
  useEffect(()=>{const f=()=>setDesk(innerWidth>=520);addEventListener('resize',f);return()=>removeEventListener('resize',f)},[]);
- useEffect(()=>{saveS({st,events,base:today})},[st,events,today]);
+ useEffect(()=>{saveS({st,events,notices})},[st,events,notices]);
  useEffect(()=>{
   let shared=null;try{shared=new URLSearchParams(location.search).get('text')}catch(e){}
   if(shared&&shared.trim()){
@@ -975,50 +1067,49 @@ function App(){
  const toast=useCallback((msg,action,fn)=>{clearTimeout(tt.current);setTst({msg,action,fn,id:Date.now()});tt.current=setTimeout(()=>{setTst(o=>o&&{...o,out:true});setTimeout(()=>setTst(null),260)},4200)},[]);
  const push=useCallback(o=>{setPushN({...o});setTimeout(()=>setPushN(p=>p&&{...p,out:true}),3800);setTimeout(()=>setPushN(null),4200)},[]);
  const uid=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- /* 되돌릴 수 있게 바꾸기: 바꾸기 전 전체를 기억해 두고 토스트로 실행 취소 */
  const commit=(fn,msg)=>{const before=evRef.current;setEvents(fn);if(msg)toast(msg,'실행 취소',()=>{setEvents(before);setTst(null)})};
+ const commitN=(fn,msg)=>{const before=ntRef.current;setNotices(fn);if(msg)toast(msg,'실행 취소',()=>{setNotices(before);setTst(null)})};
  const addEv=o=>{const id=uid();setEvents(l=>[...l,{...o,id}]);return id};
- const upd=(id,p)=>setEvents(l=>l.map(e=>e.id===id?{...e,...p}:e));
- const del=id=>commit(l=>l.filter(x=>x.id!==id),'삭제했어요');
- /* 반복 일정 삭제: 이 일정만 / 이후 / 전체 */
  const removeOcc=(e,occ,scope)=>{
   if(!e.repeat||scope==='all'||(scope==='following'&&occ===e.start))return commit(l=>l.filter(x=>x.id!==e.id),e.repeat?'반복 일정을 모두 삭제했어요':'일정을 삭제했어요');
   if(scope==='this')return commit(l=>l.map(x=>x.id===e.id?{...x,exdates:[...(x.exdates||[]),occ]}:x),`${md(occ)} 일정만 삭제했어요`);
   commit(l=>l.map(x=>x.id===e.id?{...x,repeat:{...x.repeat,until:add(occ,-1)}}:x),`${md(occ)}부터 이후 일정을 삭제했어요`)};
- /* 반복 일정 수정: 이 일정만 / 이후 / 전체 */
  const editOcc=(e,occ,o,scope)=>{
   if(!e.repeat||scope==='all'||(scope==='following'&&occ===e.start)){
    const delta=diff(o.start,occ),ns=add(e.start,delta),dur=diff(o.end,o.start);
    return commit(l=>l.map(x=>x.id===e.id?{...x,...o,start:e.repeat?ns:o.start,end:e.repeat?add(ns,dur):o.end,exdates:e.repeat&&delta?(x.exdates||[]).map(d=>add(d,delta)):(x.exdates||[])}:x))}
   if(scope==='this')return commit(l=>[...l.map(x=>x.id===e.id?{...x,exdates:[...(x.exdates||[]),occ]}:x),{...o,repeat:null,exdates:[],id:uid(),from:e.id}]);
   commit(l=>[...l.map(x=>x.id===e.id?{...x,repeat:{...x.repeat,until:add(occ,-1)}}:x),{...o,exdates:[],id:uid(),from:e.id}])};
- const reset=demo=>{const b=demo?DEMO:ymd(new Date());setSt(o=>({...o,demo,readKeys:[]}));setEvents(seed(b));setV({sel:b,mon:ymk(b),dir:''});setStack([]);setTab('cal');toast('예시 일정으로 새로 채웠어요')};
+ const addNotice=o=>{const id=uid();setNotices(l=>[{...o,id,createdAt:Date.now(),done:{},merged:0},...l]);return id};
+ const updNotice=(id,p)=>setNotices(l=>l.map(n=>n.id===id?{...n,...p}:n));
+ const delNotice=id=>commitN(l=>l.filter(n=>n.id!==id),'공지를 삭제했어요');
+ const toggleSave=n=>{if(n.saved)commitN(l=>l.map(x=>x.id===n.id?{...x,saved:false}:x),'캘린더에서 뺐어요');else commitN(l=>l.map(x=>x.id===n.id?{...x,saved:true}:x),`날짜 ${n.dates.length}개를 캘린더에 담았어요`)};
+ const toggleDone=(n,i)=>setNotices(l=>l.map(x=>x.id===n.id?{...x,done:{...(x.done||{}),[dKey(x,i)]:!(x.done&&x.done[dKey(x,i)])}}:x));
+ const resetAll=()=>{setEvents([]);setNotices([]);setSt({...defSettings(),seen:false});setStack([]);setTab('inbox');const t=ymd(new Date());setV({sel:t,mon:ymk(t),dir:''});setPhase('onboard')};
  const pop=()=>{setStack(s=>{const t=s.filter(x=>!x.leaving).slice(-1)[0];return t?s.map(x=>x===t?{...x,leaving:true}:x):s});setTimeout(()=>setStack(s=>s.filter(x=>!x.leaving)),270)};
  const pushS=o=>setStack(s=>[...s,{...o,key:Math.random(),z:s.length}]);
  const nav={pop,push:pushS,closeAll:()=>setStack([]),tab:t=>{setStack([]);setTab(t)},menu:d=>setMenu({date:d}),onboard:()=>setPhase('onboard'),
   calendarAt:d=>{setStack([]);setTab('cal');if(d)setV({sel:d,mon:ymk(d),dir:''})}};
- const markSeen=()=>setEvents(l=>l.some(e=>e.createdAt&&!e.seen)?l.map(e=>e.createdAt&&!e.seen?{...e,seen:true}:e):l);
- const ctx={st,setSt,today,events,addEv,upd,del,removeOcc,editOcc,toast,reset,push,markSeen};
+ const ctx={st,setSt,today,events,notices,addEv,removeOcc,editOcc,addNotice,updNotice,delNotice,toggleSave,toggleDone,toast,resetAll,push};
  const openMenu=menu&&<Sheet title="추가하기" onClose={()=>setMenu(null)}>{close=><>
   <button className="opt" onClick={()=>{const d=menu.date;close();setTimeout(()=>nav.push({t:'mform',date:d}),230)}}><span className="ic">{I.pen()}</span><span>새로운 일정<small>{menu.date?mdw(menu.date)+'에 내 일정을 만들어요':'내 일정을 만들어요'}</small></span></button>
-  <button className="opt" onClick={()=>{close();setTimeout(()=>nav.push({t:'import'}),230)}}><span className="ic">{I.spark('#0E4A84',20)}</span><span>공지 붙여넣기<small>복사한 공지를 AI가 정리해요</small></span></button>
-  <button className="opt" onClick={()=>{close();setTimeout(()=>nav.push({t:'kakao'}),230)}}><span className="ic">{I.chat()}</span><span>카카오톡 공유 체험<small>앱 안에서 공유 흐름을 시연해요</small></span></button></>}</Sheet>;
- const urgent=events.filter(e=>inApply(e,today)&&diff(deadline(e),today)<=3).length;
- const SCR={detail:Detail,mform:MineFormScr,nform:NoticeFormScr,import:Import,kakao:Kakao,notif:Notifs,colors:Colors,search:Search};
+  <button className="opt" onClick={()=>{close();setTimeout(()=>nav.push({t:'import'}),230)}}><span className="ic">{I.spark('#0E4A84',20)}</span><span>공지 붙여넣기<small>복사한 공지를 AI가 정리해요</small></span></button></>}</Sheet>;
+ const urgent=notices.filter(n=>!n.saved&&groupOf(n,today).g==='urgent').length;
+ const SCR={detail:Detail,notice:NoticeDetail,mform:MineFormScr,nform:NoticeFormScr,import:Import,notif:Notifs,colors:Colors,search:Search};
  return <Ctx.Provider value={ctx}><div className={desk?'stage':''}><div className={'phone'+(desk?'':' full')}>
   {desk&&<div className="sbar" style={{position:'absolute',left:0,right:0,top:0,zIndex:100,pointerEvents:'none'}}><span>9:41</span><span><i/><i/><i/></span></div>}
   <div className="scr"><div className="main">
+   {tab==='inbox'&&<div key="i" className="fade tabv"><InboxScreen nav={nav}/></div>}
    {tab==='cal'&&<div key="c" className="fade tabv"><CalScreen nav={nav} v={v} setV={setV}/></div>}
-   {tab==='apply'&&<div key="l" className="fade tabv"><ApplyScreen nav={nav}/></div>}
    {tab==='set'&&<div key="s" className="fade tabv"><SettingsScreen nav={nav}/></div>}
   </div>
-  <div className="tabs">{[['cal','캘린더',I.cal],['apply','신청',I.clip],['set','설정',I.tog]].map(([k,l,ic])=><button key={k} style={{position:'relative'}} className={tab===k?'on':''} onClick={()=>{setStack([]);setTab(k)}}>{ic('currentColor',24)}{l}{k==='apply'&&urgent>0&&<span className="tb" key={urgent}>{urgent}</span>}</button>)}</div></div>
+  <div className="tabs">{[['inbox','받은 공지',I.inbox],['cal','캘린더',I.cal],['set','설정',I.tog]].map(([k,l,ic])=><button key={k} style={{position:'relative'}} className={tab===k?'on':''} onClick={()=>{setStack([]);setTab(k)}}>{ic('currentColor',24)}{l}{k==='inbox'&&urgent>0&&<span className="tb" key={urgent}>{urgent}</span>}</button>)}</div></div>
   {stack.map((s,i)=>{const C=SCR[s.t];return C?<C key={s.key} s={{...s,z:i}} nav={nav}/>:null})}
   {openMenu}
-  {pushN&&<button className={'push'+(pushN.out?' out':'')} onClick={()=>{setPushN(null);if(typeof pushN.id==='string')nav.push({t:'detail',id:pushN.id})}}><span className="ap"><Logo s={38}/></span><div><b>캠린더</b><small>{pushN.title}{pushN.body?'\n'+pushN.body:''}</small></div></button>}
+  {pushN&&<button className={'push'+(pushN.out?' out':'')} onClick={()=>{setPushN(null);if(typeof pushN.id==='string')nav.push({t:pushN.isNotice?'notice':'detail',id:pushN.id})}}><span className="ap"><Logo s={38}/></span><div><b>캠린더</b><small>{pushN.title}{pushN.body?'\n'+pushN.body:''}</small></div></button>}
   {tst&&<div key={tst.id} className={'toast'+(tst.out?' out':'')}><span>{tst.msg}</span>{tst.action&&<button onClick={tst.fn}>{tst.action}</button>}</div>}
   {phase==='onboard'&&<Onboard onDone={()=>{setSt(o=>({...o,seen:true}));setPhase('app')}}/>}
-  {phase==='splash'&&<div className="splash"><div className="lg"><Logo s={96}/></div><h1>캠린더</h1><p>흩어진 공지를 하나로, 캠린더</p><div className="ldb"><i/></div></div>}
+  {phase==='splash'&&<div className="splash"><div className="lg"><Logo s={96}/></div><h1>캠린더</h1><p>공지방은 AI가 읽고, 나는 담기만</p><div className="ldb"><i/></div></div>}
  </div></div></Ctx.Provider>;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
