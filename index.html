@@ -244,6 +244,7 @@ input,textarea,select{font:inherit;color:inherit}
 .drow input.dl{font-weight:800}.dx{width:30px;height:30px;border-radius:15px;display:grid;place-items:center;color:var(--gray);flex:none}
 .dt2{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}.dt2 span{color:var(--gray)}
 .chip.xs{height:28px;padding:0 10px;font-size:12px}
+.calsw{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#374151}.calsw input{width:18px;height:18px;accent-color:#0E4A84}
 /* list */
 .srch{margin:0 20px 8px;height:42px;border-radius:13px;background:var(--lg);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--gray);flex:none}
 .srch input{flex:1;border:0;background:none;outline:none;font-size:14.5px;min-width:0}
@@ -416,6 +417,9 @@ const dColor=(d,st)=>st.typeColors[DTYPE[d.type]]||'#4B5563';
 const KIND={deadline:'마감 있음',event:'행사·이용',info:'참고'};
 const dueOf=d=>d.end||d.start;
 const dKey=(n,i)=>n.id+':'+i;
+/* 캘린더에 넣을 날짜인지: AI 판단 + 코드 규칙(마감이 아닌 3주 넘는 긴 기간은 기본으로 빼기) */
+const onCalD=d=>d.type==='deadline'||(d.calendar!==false&&!(d.end&&diff(d.end,d.start)>21&&d.calendar!==true));
+const calCount=n=>n.dates.filter(onCalD).length;
 const isDone=(n,i)=>!!(n.done&&n.done[dKey(n,i)]);
 /* 받은 공지 분류: 놓치면 안 돼요 / 가볼 만한 행사·이용 / 참고 / 지난 공지 */
 function groupOf(n,today){
@@ -433,7 +437,7 @@ const dRange=d=>`${mdw(d.start)}${d.end?' ~ '+mdw(d.end):''}${d.time?' '+d.time+
 /* 공지 날짜 → 캘린더 항목 (마감은 마감일 하루에만) */
 function noticeItems(notices,from,to){
  const out=[];
- notices.forEach(n=>{if(!n.saved)return;n.dates.forEach((d,i)=>{const s=d.type==='deadline'?dueOf(d):d.start,e=d.type==='deadline'?dueOf(d):(d.end||d.start);if(e>=from&&s<=to)out.push({n,d,i,date:s,end:e})})});
+ notices.forEach(n=>{if(!n.saved)return;n.dates.forEach((d,i)=>{if(!onCalD(d))return;const s=d.type==='deadline'?dueOf(d):d.start,e=d.type==='deadline'?dueOf(d):(d.end||d.start);if(e>=from&&s<=to)out.push({n,d,i,date:s,end:e})})});
  return out;
 }
 function calItems(events,notices,from,to){
@@ -746,7 +750,7 @@ function NoticeDetail({s,nav}){
    <div className="hero"><div className="from">{KIND[n.kind]} · {n.createdAt?`${md(ymd(new Date(n.createdAt)))} 받음`:''}{n.merged?` · 재공지 ${n.merged}건 합침`:''}</div><h2>{n.title}</h2>{n.summary&&<p className="sum">{n.summary}</p>}</div>
    {(n.bullets||[]).length>0&&<div className="ai"><div className="h">{I.spark('#0E4A84',14)}AI 요약</div><ul>{n.bullets.map((b,i)=><li key={i}>{b}</li>)}</ul></div>}
    {n.dates.length>0&&<div className="dates">{n.dates.map((d,i)=>{const due=dueOf(d),k=diff(d.type==='deadline'?due:d.start,today),past=due<today;
-    return <div key={i} className={'dr'+(past?' past':'')}><i style={{background:d.conditional?'#fff':dColor(d,st),boxShadow:d.conditional?`inset 0 0 0 2px ${dColor(d,st)}`:'none'}}/><b>{d.label}{d.conditional&&<small> (조건부)</small>}</b><span>{d.type==='deadline'?mdw(due)+(d.time?' '+d.time:''):dRange(d)}</span>
+    return <div key={i} className={'dr'+(past?' past':'')}><i style={{background:d.conditional?'#fff':dColor(d,st),boxShadow:d.conditional?`inset 0 0 0 2px ${dColor(d,st)}`:'none'}}/><b>{d.label}{d.conditional&&<small> (조건부)</small>}{!onCalD(d)&&<small> · 캘린더에 안 넣음</small>}</b><span>{d.type==='deadline'?mdw(due)+(d.time?' '+d.time:''):dRange(d)}</span>
      {d.type==='deadline'&&!past&&(n.saved?<button className={'ck sm'+(isDone(n,i)?' on':'')} onClick={()=>toggleDone(n,i)} aria-label="완료 체크">{isDone(n,i)&&I.ok('#fff',12)}</button>:<em className={k<=1?'hot':''}>{k===0?'오늘':'D-'+k}</em>)}</div>})}</div>}
    <div className="info">
     {n.how&&<div className="r"><span className="l">신청 방법</span><span className="v">{n.how}</span></div>}
@@ -770,7 +774,7 @@ function NoticeDetail({s,nav}){
  </Ovl>;
 }
 /* ===== 공지 편집기 (AI 결과 확인 · 고치기) ===== */
-const blankDate=()=>({label:'',type:'deadline',start:'',end:'',time:'',endTime:'',conditional:false});
+const blankDate=()=>({label:'',type:'deadline',start:'',end:'',time:'',endTime:'',conditional:false,calendar:true});
 function NoticeEditor({init,actions,onCancel,top}){
  const [f,setF]=useState(()=>({title:'',kind:'deadline',summary:'',place:'',target:'',how:'',link:'',contact:'',...init,
   dates:(init.dates||[]).map(d=>({...blankDate(),...d,end:d.end||'',time:d.time||'',endTime:d.endTime||''})),bulletsT:(init.bullets||[]).join('\n'),notesT:(init.notes||[]).join('\n')}));
@@ -787,7 +791,7 @@ function NoticeEditor({init,actions,onCancel,top}){
   const t=v=>String(v||'').trim()||null;
   return {title:f.title.trim(),kind:f.kind,summary:t(f.summary),place:t(f.place),target:t(f.target),how:t(f.how),link:t(f.link),contact:t(f.contact),
    bullets:f.bulletsT.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3),notes:f.notesT.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3),
-   dates:f.dates.map(d=>({label:t(d.label)||DTYPE[d.type],type:d.end&&d.type==='event'?'period':d.type,start:d.start,end:d.end&&d.end!==d.start?d.end:null,time:t(d.time),endTime:t(d.endTime),conditional:!!d.conditional})).sort((a,b)=>dueOf(a).localeCompare(dueOf(b)))}};
+   dates:f.dates.map(d=>({label:t(d.label)||DTYPE[d.type],type:d.end&&d.type==='event'?'period':d.type,start:d.start,end:d.end&&d.end!==d.start?d.end:null,time:t(d.time),endTime:t(d.endTime),conditional:!!d.conditional,calendar:d.type==='deadline'?true:onCalD(d)})).sort((a,b)=>dueOf(a).localeCompare(dueOf(b)))}};
  const inp=(k,ph,type='text')=><input type={type} value={f[k]||''} placeholder={ph} onChange={e=>set({[k]:e.target.value})}/>;
  return <><div className="form">
   {top}
@@ -799,6 +803,7 @@ function NoticeEditor({init,actions,onCancel,top}){
    {f.dates.map((d,i)=><div key={i} className={'drow'+(err['d'+i]?' bad':'')}>
     <div className="drh"><input className="dl" value={d.label} placeholder={DTYPE[d.type]} onChange={e=>setD(i,{label:e.target.value})}/><button type="button" className="dx" onClick={()=>set({dates:f.dates.filter((_,k)=>k!==i)})} aria-label="날짜 삭제">{I.x(16)}</button></div>
     <div className="tsel">{Object.entries(DTYPE).map(([k,l])=><button key={k} type="button" className={'chip xs'+(d.type===k?' on':'')} onClick={()=>setD(i,{type:k})}>{l}</button>)}<button type="button" className={'chip xs'+(d.conditional?' on':'')} onClick={()=>setD(i,{conditional:!d.conditional})}>조건부</button></div>
+    <label className="calsw"><input type="checkbox" checked={onCalD(d)} disabled={d.type==='deadline'} onChange={e=>setD(i,{calendar:e.target.checked})}/> 캘린더에 표시{d.type==='deadline'&&' (마감은 항상 표시)'}</label>
     <div className="dt2"><input type="date" value={d.start} onChange={e=>setD(i,{start:e.target.value})}/><span>~</span><input type="date" value={d.end} min={d.start} onChange={e=>setD(i,{end:e.target.value})}/></div>
     <div className="dt2"><input type="time" value={d.time} onChange={e=>setD(i,{time:e.target.value})}/><span>~</span><input type="time" value={d.endTime} onChange={e=>setD(i,{endTime:e.target.value})}/></div>
     {err['d'+i]&&<div className="em">{err['d'+i]}</div>}</div>)}
@@ -862,7 +867,7 @@ function Import({s,nav}){
  const src=text||s.text||'';
  const dup=res&&!skipDup?findDup(notices,res):null;
  const changes=dup?diffOf(dup,res):[];
- const save=(o,saveIt)=>{const id=addNotice({...o,source:src,warns:res.warns,hasImage:res.hasImage,isAd:res.isAd,saved:!!saveIt});toast(saveIt?`받은 공지에 추가하고 날짜 ${o.dates.length}개를 캘린더에 담았어요`:'받은 공지에 추가했어요');nav.closeAll();nav.tab('inbox');setTimeout(()=>nav.push({t:'notice',id}),350)};
+ const save=(o,saveIt)=>{const id=addNotice({...o,source:src,warns:res.warns,hasImage:res.hasImage,isAd:res.isAd,saved:!!saveIt});toast(saveIt?`받은 공지에 추가하고 날짜 ${calCount(o)}개를 캘린더에 담았어요`:'받은 공지에 추가했어요');nav.closeAll();nav.tab('inbox');setTimeout(()=>nav.push({t:'notice',id}),350)};
  const merge=()=>{const p={};['place','how','link','contact','target','summary'].forEach(k=>{if(res[k])p[k]=res[k]});if(res.dates.length)p.dates=mergeDates(dup.dates,res.dates);if(res.notes&&res.notes.length)p.notes=res.notes;p.merged=(dup.merged||0)+1;p.source=(dup.source||'')+'\n\n──── 재공지 ────\n'+src;updNotice(dup.id,p);
   toast(changes.length?'기존 공지를 새 내용으로 고쳤어요':'같은 공지라서 하나로 합쳤어요');nav.closeAll();nav.tab('inbox');setTimeout(()=>nav.push({t:'notice',id:dup.id}),350)};
  const steps=['공지 내용을 읽는 중','날짜와 할 일을 찾는 중','한 줄로 정리하는 중'];
@@ -1083,7 +1088,7 @@ function App(){
  const addNotice=o=>{const id=uid();setNotices(l=>[{...o,id,createdAt:Date.now(),done:{},merged:0},...l]);return id};
  const updNotice=(id,p)=>setNotices(l=>l.map(n=>n.id===id?{...n,...p}:n));
  const delNotice=id=>commitN(l=>l.filter(n=>n.id!==id),'공지를 삭제했어요');
- const toggleSave=n=>{if(n.saved)commitN(l=>l.map(x=>x.id===n.id?{...x,saved:false}:x),'캘린더에서 뺐어요');else commitN(l=>l.map(x=>x.id===n.id?{...x,saved:true}:x),`날짜 ${n.dates.length}개를 캘린더에 담았어요`)};
+ const toggleSave=n=>{if(n.saved)commitN(l=>l.map(x=>x.id===n.id?{...x,saved:false}:x),'캘린더에서 뺐어요');else commitN(l=>l.map(x=>x.id===n.id?{...x,saved:true}:x),`날짜 ${calCount(n)}개를 캘린더에 담았어요`)};
  const toggleDone=(n,i)=>setNotices(l=>l.map(x=>x.id===n.id?{...x,done:{...(x.done||{}),[dKey(x,i)]:!(x.done&&x.done[dKey(x,i)])}}:x));
  const resetAll=()=>{setEvents([]);setNotices([]);setSt({...defSettings(),seen:false});setStack([]);setTab('inbox');const t=ymd(new Date());setV({sel:t,mon:ymk(t),dir:''});setPhase('onboard')};
  const pop=()=>{setStack(s=>{const t=s.filter(x=>!x.leaving).slice(-1)[0];return t?s.map(x=>x===t?{...x,leaving:true}:x):s});setTimeout(()=>setStack(s=>s.filter(x=>!x.leaving)),270)};

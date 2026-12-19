@@ -26,12 +26,13 @@ function buildPrompt(text, today) {
 - title: 대괄호 태그·단체명·이모지를 뺀 20자 안팎의 짧은 제목
 - summary: 핵심 한 줄 (35자 이내, 명사형으로 끝냄)
 - bullets: 꼭 알아야 할 내용 최대 3개 (각 30자 이내)
-- dates: 공지에 나온 날짜 목록. 각 항목 {label, type, start, end, time, endTime, conditional}
+- dates: 공지에 나온 날짜 목록. 각 항목 {label, type, start, end, time, endTime, conditional, calendar}
   label: "지원 마감", "신청 마감", "행사", "서류 발표", "면접", "이용 기간", "회수 마감" 같은 짧은 이름
   type: "deadline"(무언가를 해야 하는 마감일) | "event"(행사·참석일) | "period"(여러 날 이용 가능한 기간) | "step"(발표·결과 등 확인할 날)
   start/end: 기간이면 시작과 끝, 하루면 end는 null. "~ 11월 21일까지"처럼 끝만 있으면 start에 그 날짜
   time/endTime: 시간이 있으면 HH:MM. "18:00~09:00"처럼 다음 날로 넘어가도 적힌 그대로
   conditional: "합격 시 면접"처럼 조건부 일정이면 true
+  calendar: 학생 캘린더에 표시할 가치가 있으면 true. 마감·행사·발표·면접·짧은 이용 기간은 true. 활동 기간, 제휴·할인 기간, 수업·사업 운영 기간처럼 몇 주~몇 달씩 이어져서 캘린더를 가리기만 하는 참고용 기간은 false
 - place: 장소 (여러 곳이면 쉼표로)
 - target: 참여 대상
 - how: 신청·참여 방법 한 줄 (예: "구글폼 제출", "이메일 제출", "카드뉴스 QR", "현장 방문", "신청 필요 없음")
@@ -97,7 +98,7 @@ function normalize(raw, today) {
     if (end === start) end = null;
     let type = TYPES.includes(d.type) ? d.type : 'event';
     if (type === 'period' && !end) type = 'event';
-    return { label: str(d.label, 16) || (type === 'deadline' ? '마감' : '일정'), type, start, end, time: normTime(d.time), endTime: normTime(d.endTime), conditional: !!d.conditional };
+    return { label: str(d.label, 16) || (type === 'deadline' ? '마감' : '일정'), type, start, end, time: normTime(d.time), endTime: normTime(d.endTime), conditional: !!d.conditional, calendar: d.calendar !== false && !(type !== 'deadline' && end && (new Date(end) - new Date(start)) / 864e5 > 21) };
   }).filter(Boolean).slice(0, 8);
   let kind = ['deadline', 'event', 'info'].includes(r.kind) ? r.kind : 'info';
   if (kind === 'deadline' && !dates.some(d => d.type === 'deadline')) kind = dates.length ? 'event' : 'info';
