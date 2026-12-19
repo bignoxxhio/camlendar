@@ -526,7 +526,7 @@ function Swipe({children,actions=[],lead}){
 }
 /* ===== 분석 (AI + 대체) ===== */
 async function aiAnalyze(text,today){
- const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
+ const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),28000);
  try{
   const res=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,today}),signal:ctl.signal});
   const r=await res.json().catch(()=>null);
@@ -549,10 +549,11 @@ function localAnalyze(text,today){
   const lk=l.match(/https:\/\/\S+/);if(lk&&!link)link=lk[0];}
  const clean=l=>l.replace(/\[[^\]]*\]|[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B50\u2705]/gu,'').replace(/^[\s\-•·▶▷■□◆◇※*#>]+/,'').trim();
  const isMeta=l=>/^(일시|장소|대상|신청|접수|마감|문의|기간|참가비|준비물|https?:)/.test(l)||/\d{1,2}\s*[\/월]\s*\d{1,2}/.test(l);
- const cand=lines.map(clean).filter(l=>l.length>=4&&/[가-힣]{2,}/.test(l)&&!isMeta(l));
+ const greet=l=>/^(안녕하세요|안녕하십니까|여러분|공지|알림|다들|\[?공지\]?)[.!~,\s]*$/.test(l)||/^안녕하세요/.test(l)&&l.length<25;
+ const cand=lines.map(clean).filter(l=>l.length>=4&&/[가-힣]{2,}/.test(l)&&!isMeta(l)&&!greet(l));
  const bracket=(text.match(/\[([^\]]{4,30})\]/)||[])[1];
  const strip=l=>l.replace(/\d{1,2}\s*[\/월]\s*\d{1,2}\s*일?(\s*\([^)]*\))?|\d{1,2}:\d{2}|[~\-]/g,'').replace(/(진행합니다|진행됩니다|합니다|입니다)[!.~]*$/,'').trim();
- const alt=lines.map(clean).map(strip).find(l=>l.length>=4&&/[가-힣]{2,}/.test(l)&&!/^(장소|대상|신청|문의)/.test(l));
+ const alt=lines.map(clean).map(strip).find(l=>l.length>=4&&/[가-힣]{2,}/.test(l)&&!greet(l)&&!/^(장소|대상|신청|문의)/.test(l));
  let title=(cand[0]||alt||bracket||'');for(let k=0;k<3;k++)title=title.replace(/\s*(안내|공지|모집|참가자|참가 신청|접수)\s*$/,'');title=title.trim().slice(0,30);
  if(!title)title='새 일정';
  const sumLine=cand.find(l=>l!==cand[0]&&l.length>=8);

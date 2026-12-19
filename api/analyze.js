@@ -89,7 +89,9 @@ function normalize(raw, today) {
   return o;
 }
 
-async function callGemini(model, key, prompt, schema = true) {
+async function callGemini(model, key, prompt, schema = false, ms = 12000) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms);
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const res = await fetch(url, {
     method: 'POST',
@@ -98,7 +100,8 @@ async function callGemini(model, key, prompt, schema = true) {
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { responseMimeType: 'application/json', temperature: 0.1, ...(schema ? { responseSchema: SCHEMA } : {}) },
     }),
-  });
+    signal: ctl.signal,
+  }).catch(e => { throw new Error(`${model}: ${e.name === 'AbortError' ? '시간 초과' : e.message}`); }).finally(() => clearTimeout(timer));
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const msg = (data.error && data.error.message) || res.statusText;
@@ -118,7 +121,7 @@ module.exports = async function handler(req, res) {
     const sample = '[특강] 포트폴리오 작성법 특강\n일시: 12/23 14:00\n장소: 제1공학관 201호\n신청: 12/19 ~ 12/22 (구글폼)\nhttps://forms.gle/test';
     const errors = [];
     for (const model of MODELS) {
-      try { const raw = await callGemini(model, key, buildPrompt(sample, today)); return res.status(200).json({ model, raw, result: normalize(raw, today), tried: errors }); }
+      try { const t0 = Date.now(); const raw = await callGemini(model, key, buildPrompt(sample, today)); return res.status(200).json({ model, ms: Date.now() - t0, raw, result: normalize(raw, today), tried: errors }); }
       catch (e) { errors.push(String(e.message || e).slice(0, 200)); }
     }
     return res.status(200).json({ ok: false, errors });
@@ -145,13 +148,16 @@ module.exports = async function handler(req, res) {
 
   const prompt = buildPrompt(text, today);
   const errors = [];
-  for (const model of MODELS) {          // 모델 하나가 실패하면 다음 모델로 다시 시도
-    try {
-      const result = normalize(await callGemini(model, key, prompt), today);
-      return res.status(200).json({ ...result, model });
-    } catch (e) {
-      errors.push(String(e.message || e));
-    }
+  const t0 = Date.now();
+  const tryModel = async model => {
+    try { return { ...normalize(await callGemini(model, key, prompt), today), model, ms: Date.now() - t0 }; }
+    catch (e) { errors.push(String(e.message || e)); throw e; }
+  };
+  // 가장 빠른 답을 쓰려고 앞의 두 모델에 동시에 물어본다
+  try { return res.status(200).json(await Promise.any(MODELS.slice(0, 2).map(tryModel))); } catch (e) { /* 다음 모델로 */ }
+  for (const model of MODELS.slice(2)) {
+    if (Date.now() - t0 > 20000) break;
+    try { return res.status(200).json(await tryModel(model)); } catch (e) { /* 다음 모델 */ }
   }
   console.error('Gemini 실패:', errors);
   return res.status(502).json({ error: 'AI 요약에 실패했어요', detail: errors.map(s => s.slice(0, 200)) });
