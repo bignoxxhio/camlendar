@@ -412,8 +412,8 @@ async function aiAnalyze(text,today){
  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
  try{
   const res=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,today}),signal:ctl.signal});
-  if(!res.ok)throw new Error('http '+res.status);
-  const r=await res.json();
+  const r=await res.json().catch(()=>null);
+  if(!res.ok){const e=new Error((r&&(r.error+(r.detail?' · '+[].concat(r.detail)[0]:'')))||('서버 오류 '+res.status));throw e}
   if(!r||typeof r!=='object'||r.error)throw new Error('bad');
   return r;
  }finally{clearTimeout(tm)}
@@ -430,12 +430,20 @@ function localAnalyze(text,today){
   const pm=l.match(/(?:장소)\s*[:：]\s*(.+)/);if(pm&&!place)place=pm[1].trim();
   const tg=l.match(/대상\s*[:：]\s*(.+)/);if(tg&&!target)target=tg[1].replace(/\(.*?\)/g,'').trim();
   const lk=l.match(/https:\/\/\S+/);if(lk&&!link)link=lk[0];}
- let title=(lines.find(l=>l.trim())||'').replace(/\[[^\]]*\]|[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').replace(/(안내|공지|모집|접수)$/,'').trim().slice(0,30);
+ const clean=l=>l.replace(/\[[^\]]*\]|[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B50\u2705]/gu,'').replace(/^[\s\-•·▶▷■□◆◇※*#>]+/,'').trim();
+ const isMeta=l=>/^(일시|장소|대상|신청|접수|마감|문의|기간|참가비|준비물|https?:)/.test(l)||/\d{1,2}\s*[\/월]\s*\d{1,2}/.test(l);
+ const cand=lines.map(clean).filter(l=>l.length>=4&&/[가-힣]{2,}/.test(l)&&!isMeta(l));
+ const bracket=(text.match(/\[([^\]]{4,30})\]/)||[])[1];
+ const strip=l=>l.replace(/\d{1,2}\s*[\/월]\s*\d{1,2}\s*일?(\s*\([^)]*\))?|\d{1,2}:\d{2}|[~\-]/g,'').replace(/(진행합니다|진행됩니다|합니다|입니다)[!.~]*$/,'').trim();
+ const alt=lines.map(clean).map(strip).find(l=>l.length>=4&&/[가-힣]{2,}/.test(l)&&!/^(장소|대상|신청|문의)/.test(l));
+ let title=(cand[0]||alt||bracket||'');for(let k=0;k<3;k++)title=title.replace(/\s*(안내|공지|모집|참가자|참가 신청|접수)\s*$/,'');title=title.trim().slice(0,30);
  if(!title)title='새 일정';
+ const sumLine=cand.find(l=>l!==cand[0]&&l.length>=8);
+ const summary=sumLine?sumLine.replace(/[.!~]+$/,'').slice(0,45):null;
  const full=(lines.find(l=>l.trim())||'')+text.slice(0,80);
  const type=/특강|강연|세미나|토크|대화/.test(full)?'강연':/공모전|경진|챌린지|대회/.test(full)&&!/체육/.test(full)?'공모전':/MT|행사|박람회|축제|체육|오리엔테이션|환영/.test(full)?'행사':'기타';
  const ok=!!(applyEnd||eventDate);
- return {ok,reason:'공지에서 날짜를 찾지 못했어요.',title,type,applyStart,applyEnd,eventDate,eventTime,place,target,link,summary:null,local:true};
+ return {ok,reason:'공지에서 날짜를 찾지 못했어요.',title,type,applyStart,applyEnd,eventDate,eventTime,place,target,link,summary,local:true};
 }
 const norm=s=>(s||'').replace(/\s+/g,'').toLowerCase();
 /* ===== 일정 폼 ===== */
@@ -538,7 +546,7 @@ function Import({s,nav}){
    const dv=v=>v&&DATE_RE.test(v)&&!isNaN(P(v))?v:null;
    r={ok:!!r.ok,reason:r.reason,title:(r.title||'').toString().slice(0,40),type:TYPES.includes(r.type)?r.type:'기타',applyStart:dv(r.applyStart),applyEnd:dv(r.applyEnd),eventDate:dv(r.eventDate),eventTime:r.eventTime&&TIME_RE.test(r.eventTime)?r.eventTime:null,place:r.place||null,target:r.target||null,link:r.link&&/^https:\/\//.test(r.link)?r.link:null,summary:r.summary||null};
    if(r.ok&&!r.applyEnd&&!r.eventDate)r.ok=false}
-  catch(x){ai=false;r=localAnalyze(t,today)}
+  catch(x){ai=false;r=localAnalyze(t,today);r.why=x&&x.name==='AbortError'?'응답 시간 초과':String((x&&x.message)||x).slice(0,160)}
   if(r.ok){const late=[r.applyEnd,r.eventDate].filter(Boolean).sort().pop();if(late<today){r.ok=false;r.reason='신청 마감이나 행사일이 이미 지난 공지예요.'}}
   const wait=Math.max(0,2300-(Date.now()-t0));await new Promise(k=>setTimeout(k,wait));timers.forEach(clearTimeout);
   setStep(3);setTimeout(()=>{setRes({...r,ai});setPh(r.ok?'review':'none')},450)};
@@ -553,8 +561,8 @@ function Import({s,nav}){
    <div className="steps">{steps.map((t,i)=><div key={i} className={'st'+(step>i?' ok':step===i?' on':'')}><span className="dot">{step>i&&I.ok('#fff',14)}</span>{t}</div>)}</div>
    <div style={{padding:'0 26px'}}><div className="sk" style={{width:'70%'}}/><div className="sk"/><div className="sk" style={{width:'85%'}}/></div></div>}
   {ph==='none'&&<div className="fade" style={{padding:'10px 24px'}}><Empty title="일정으로 등록할 수 없어요" desc={(res&&res.reason)||'공지에서 날짜를 찾지 못했어요.'}><div style={{display:'grid',gap:8}}><button className="btn block" onClick={()=>{nav.pop();setTimeout(()=>nav.push({t:'form',mode:'manual'}),300)}}>직접 입력해서 추가</button><button className="btn ghost block" onClick={nav.pop}>돌아가기</button></div></Empty></div>}
-  {ph==='review'&&res&&<div style={{flex:1,minHeight:0,display:'flex',flexDirection:'column'}}><div style={{padding:'0 20px'}}><span className="aib">{I.spark('#0E4A84',13)}{res.ai?'AI가 정리했어요':'자동 분석으로 정리했어요'}</span>{!res.ai&&<div className="warn b">AI에 연결하지 못해 기본 분석을 사용했어요. 내용을 꼭 확인해 주세요.</div>}</div>
-   <EventForm init={res} mode="import" saveLabel="캘린더에 등록" dup={!!dup} onDup={()=>{nav.closeAll();nav.push({t:'detail',id:dup.id})}} onCancel={nav.pop} onSave={o=>{const id=addEv({...o,notice:text||s.text,source:'kakao',done:false,createdAt:Date.now()});toast('캘린더에 등록했어요');nav.closeAll();nav.focus(o.applyEnd?o.applyEnd:o.eventDate,o.applyEnd?'apply':'mine',id,true)}}/></div>}
+  {ph==='review'&&res&&<div style={{flex:1,minHeight:0,display:'flex',flexDirection:'column'}}><div style={{padding:'0 20px'}}><span className="aib">{I.spark('#0E4A84',13)}{res.ai?'AI가 정리했어요':'자동 분석으로 정리했어요'}</span>{!res.ai&&<div className="warn b">AI에 연결하지 못해 기본 분석을 사용했어요. 내용을 꼭 확인해 주세요.{res.why&&<div style={{fontSize:11.5,fontWeight:500,marginTop:6,opacity:.75,wordBreak:'break-all'}}>원인: {res.why}</div>}</div>}</div>
+   <EventForm init={res} mode="import" saveLabel="캘린더에 등록" dup={!!dup} onDup={()=>{nav.closeAll();nav.push({t:'detail',id:dup.id})}} onCancel={nav.pop} onSave={o=>{if(!o.applyEnd&&o.eventDate)o={...o,applyEnd:o.eventDate};const id=addEv({...o,notice:text||s.text,source:'kakao',done:false,createdAt:Date.now()});toast('캘린더에 등록했어요');nav.closeAll();nav.focus(o.applyEnd?o.applyEnd:o.eventDate,o.applyEnd?'apply':'mine',id,true)}}/></div>}
  </Ovl>;
 }
 /* ===== 카카오톡 시연 ===== */
@@ -705,7 +713,7 @@ function App(){
  const saved=useMemo(loadS,[]);
  const [st,setSt]=useState(()=>({...defSettings(),...(saved&&saved.st)}));
  const today=st.demo?DEMO:ymd(new Date());
- const [events,setEvents]=useState(()=>saved&&saved.events&&saved.base===(saved.st&&saved.st.demo?DEMO:ymd(new Date()))?saved.events:seed(st.demo?DEMO:ymd(new Date())));
+ const [events,setEvents]=useState(()=>saved&&saved.events&&saved.base===(saved.st&&saved.st.demo?DEMO:ymd(new Date()))?saved.events.map(e=>e.type!==MINE&&!e.done&&!e.applyEnd&&e.eventDate?{...e,applyEnd:e.eventDate}:e):seed(st.demo?DEMO:ymd(new Date())));
  const [phase,setPhase]=useState('splash');
  const [tab,setTab]=useState('cal');
  const [stack,setStack]=useState([]);
