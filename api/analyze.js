@@ -6,10 +6,10 @@
 
 const MODELS = [
   process.env.GEMINI_MODEL,   // 필요하면 Vercel 설정에서 모델 이름을 직접 지정
-  'gemini-flash-latest',      // 최신 Flash 모델을 가리키는 별칭
+  'gemini-flash-lite-latest', // 가볍고 빠른 모델 — 공지 정리에는 충분하고 덜 붐빔
+  'gemini-3.5-flash-lite',    // 구글이 안내한 대체 모델
+  'gemini-flash-latest',      // 붐비지 않을 때 쓰는 일반 Flash
   'gemini-3.7-flash',
-  'gemini-2.5-flash',
-  'gemini-flash-lite-latest',
 ].filter(Boolean);
 
 function buildPrompt(text, today) {
