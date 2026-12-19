@@ -739,6 +739,8 @@ function NoticeFormScr({s,nav}){
   <NoticeForm init={ed} saveLabel="저장" onCancel={nav.pop} onSave={o=>{upd(ed.id,o);toast('공지 정보를 수정했어요');nav.pop()}}/></Ovl>;
 }
 /* ===== 공지 가져오기 ===== */
+/* 'bit.ly/abc'처럼 https 없이 적힌 주소도 링크로 쓴다 */
+const fixLink=u=>{u=(u||'').trim();if(/^https?:\/\//.test(u))return u;if(/^[\w-]+(\.[\w-]+)+\/\S*$/.test(u))return 'https://'+u;return null};
 const linkKey=u=>(u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'').replace(/\/+$/,'').toLowerCase();
 const CMP=[['title','제목'],['applyStart','신청 시작'],['applyEnd','신청 마감'],['eventDate','행사일'],['eventTime','시간'],['place','장소'],['link','신청 링크']];
 const fmtF=(k,v)=>!v?'없음':/Date|apply/.test(k)?mdw(v):k==='link'?shortLink(v):v;
@@ -754,7 +756,7 @@ function Import({s,nav}){
   const timers=[setTimeout(()=>setStep(1),700),setTimeout(()=>setStep(2),1500)];
   try{r=await aiAnalyze(t,today);
    const dv=v=>v&&DATE_RE.test(v)&&!isNaN(P(v))?v:null;
-   r={ok:!!r.ok,reason:r.reason,title:(r.title||'').toString().slice(0,40),applyStart:dv(r.applyStart),applyEnd:dv(r.applyEnd),eventDate:dv(r.eventDate),eventEnd:dv(r.eventEnd),eventTime:r.eventTime&&TIME_RE.test(r.eventTime)?r.eventTime:null,place:r.place||null,target:r.target||null,link:r.link&&/^https?:\/\//.test(r.link)?r.link:null,summary:r.summary||null};
+   r={ok:!!r.ok,reason:r.reason,title:(r.title||'').toString().slice(0,40),applyStart:dv(r.applyStart),applyEnd:dv(r.applyEnd),eventDate:dv(r.eventDate),eventEnd:dv(r.eventEnd),eventTime:r.eventTime&&TIME_RE.test(r.eventTime)?r.eventTime:null,place:r.place||null,target:r.target||null,link:fixLink(r.link),summary:r.summary||null};
    /* AI가 놓친 값은 기본 분석에서 찾은 값으로 채운다 */
    const L=localAnalyze(t,today);['applyStart','applyEnd','eventDate','eventEnd','eventTime','place','link'].forEach(k=>{if(!r[k]&&L[k])r[k]=L[k]});if(!r.title)r.title=L.title;
    r.ok=!!(r.applyEnd||r.eventDate)}
