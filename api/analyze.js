@@ -15,7 +15,7 @@ const MODELS = [
 function buildPrompt(text, today) {
   return `너는 대학 공지를 일정으로 정리하는 도우미야. 아래 카카오톡 공지에서 일정 정보를 뽑아 JSON 객체 하나만 출력해.
 오늘 날짜: ${today}. 연도가 없으면 오늘 이후 가장 가까운 날짜로 해석해. 날짜는 YYYY-MM-DD, 시간은 24시간 HH:MM. 없는 값은 null.
-필드: ok(신청 기간이나 행사 날짜가 하나라도 있으면 true, 날짜가 전혀 없으면 false), reason(ok가 false일 때 이유 한 줄), title(대괄호 태그·이모지 뺀 30자 이내 제목), type("강연"|"공모전"|"행사"|"기타" 중 하나), applyStart, applyEnd, eventDate, eventTime, place, target(참여 대상), link(공지에 적힌 https 주소), summary(핵심을 담은 45자 이내 한 줄 요약, 명사형으로 끝냄).
+필드: ok(신청 기간이나 행사 날짜가 하나라도 있으면 true, 날짜가 전혀 없으면 false), reason(ok가 false일 때 이유 한 줄), title(대괄호 태그·이모지 뺀 30자 이내 제목), type("강연"|"공모전"|"행사"|"기타" 중 하나), applyStart, applyEnd, eventDate(행사 첫날), eventEnd(여러 날 행사의 마지막 날, 하루짜리면 null), eventTime, place, target(참여 대상), link(공지에 적힌 https 주소), summary(핵심을 담은 45자 이내 한 줄 요약, 명사형으로 끝냄).
 공지:
 ---
 ${text}
