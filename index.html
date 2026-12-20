@@ -387,6 +387,17 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 .dt input[type=date]{width:124px}.dt input[type=time]{width:98px}.dt input{padding:0 8px}
 .dt input{font-size:15px!important}
 .sumc textarea{font-size:15.5px!important;min-height:0;height:auto}
+
+/* ===== v1.2.2 팀원 요청 ===== */
+/* 캘린더를 옆으로 밀면 달 이동: 가로 손가락 움직임을 브라우저가 가져가지 않게 */
+.calbox{touch-action:pan-y}
+/* 위로 몰린 느낌 줄이기: 제목 위·아래 여백 */
+.hd{padding:18px 20px 10px!important;min-height:60px}
+.hd.cal{padding:16px 10px 8px 18px!important}
+.cbar{margin-bottom:10px!important}
+.seg{margin-top:4px}
+.body{padding-top:8px!important}
+.grp h4{margin-top:6px}
 </style>
 <div id="root"><div style="height:100%;display:grid;place-items:center;font:600 14px sans-serif;color:#6B7280">캠린더를 불러오는 중…</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -943,7 +954,7 @@ function SettingsScreen({nav}){
  return <><div className="hd"><h1>설정</h1></div><div className="body" style={{paddingTop:4}}>
   <div className="grp"><h4>캘린더</h4><div className="lst">
    <div className="li"><span className="g">공휴일 표시<small>설날·추석·대체공휴일을 빨간 날로 보여 줘요</small></span><Tg on={st.showHoli} f={T('showHoli')}/></div>
-   <div className="li"><span className="g">신청 마감일 표시<small>캘린더 위 ‘마감일’ 버튼과 같은 설정이에요</small></span><Tg on={st.showDeadlines} f={T('showDeadlines')}/></div>
+   <div className="li"><span className="g">신청 마감일 표시<small>신청 마감일을 캘린더에 표시해요</small></span><Tg on={st.showDeadlines} f={T('showDeadlines')}/></div>
    <button className="li" onClick={()=>setPal(true)}><span className="g">신청한 행사 색<small>신청을 마친 행사가 캘린더에 이 색으로 보여요</small></span><i style={{width:20,height:20,borderRadius:10,background:st.eventColor||EVCOL}}/>{I.chev('r',18)}</button></div></div>
   <div className="grp"><h4>데이터</h4><div className="lst">
    <button className="li" onClick={()=>nav.onboard()}><span className="g">시작 안내 다시 보기</span>{I.chev('r',18)}</button>
