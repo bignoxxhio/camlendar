@@ -370,6 +370,20 @@ body{font-family:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Got
 .fgrp .frow>span{width:48px}.dt{gap:6px}.dt input{max-width:none;flex:0 1 auto;min-width:0;padding:0 8px}.dt input[type=date]{width:128px}.dt input[type=time]{width:110px;max-width:none}
 .empty p{white-space:pre-line}
 .tb{top:8px}
+
+/* ===== v1.2.1 아이폰 보정 ===== */
+.hd h1.mt2{flex:none;white-space:nowrap}
+.mt2 b,.mt2 span{white-space:nowrap}
+/* iOS는 16px보다 작은 입력칸을 누르면 화면을 확대한다 */
+input,textarea,select{font-size:16px!important}
+/* iOS 날짜·시간 칸이 칸 밖으로 넘치지 않게 */
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:flex;align-items:center;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+.two>*{min-width:0}.two .fld input{width:100%}
+.fld .dtrow{display:flex;gap:8px;align-items:center}.fld .dtrow input{flex:1}
+.dt input[type=date]{width:124px}.dt input[type=time]{width:98px}.dt input{padding:0 8px}
+.dt input{font-size:15px!important}
+.sumc textarea{font-size:15.5px!important;min-height:0;height:auto}
 </style>
 <div id="root"><div style="height:100%;display:grid;place-items:center;font:600 14px sans-serif;color:#6B7280">캠린더를 불러오는 중…</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -592,7 +606,7 @@ const Tg=({on,f,label})=><button type="button" className={'tg'+(on?' on':'')} on
 function NoticeForm({init,onSave,onCancel,saveLabel='저장',ai,orig}){
  const [f,setF]=useState({title:'',applyStart:'',applyEnd:'',eventDate:'',eventEnd:'',eventTime:'',place:'',summary:'',link:'',...init});
  const filled=useMemo(()=>{const o={};Object.keys(init||{}).forEach(k=>{if(init[k])o[k]=true});return o},[]);
- const [multi,setMulti]=useState(!!(init&&init.eventEnd));
+ const [multi,setMulti]=useState(!!(init&&init.eventEnd&&init.eventEnd!==init.eventDate));
  const [err,setErr]=useState({});
  const set=(k,v)=>{setF(o=>({...o,[k]:v}));setErr(o=>({...o,[k]:null}))};
  const go=()=>{const e={};
@@ -608,11 +622,11 @@ function NoticeForm({init,onSave,onCancel,saveLabel='저장',ai,orig}){
   onSave(o)};
  const inp=(k,type='text',ph)=><input type={type} className={ai&&filled[k]?'aif':''} value={f[k]||''} placeholder={ai&&!filled[k]?'공지에 없어요':ph} onChange={e=>set(k,e.target.value)}/>;
  return <><div className="form">
-  <div className="sumc"><label>{ai&&I.spark('#0E4A84',12)} 한 줄 요약</label><textarea rows={2} value={f.summary||''} placeholder="공지를 한 줄로 요약해요" onChange={e=>set('summary',e.target.value)}/></div>
+  <div className="sumc"><label>{ai&&I.spark('#0E4A84',12)} 한 줄 요약</label><textarea rows={(f.summary||'').length>24?2:1} value={f.summary||''} placeholder="공지를 한 줄로 요약해요" onChange={e=>set('summary',e.target.value)}/></div>
   <Fld label="제목" err={err.title}>{inp('title','text','예) AI 활용 커리어 특강')}</Fld>
   <div className="two"><Fld label="신청 시작" err={err.applyStart}>{inp('applyStart','date')}</Fld><Fld label="신청 마감" err={err.applyEnd}>{inp('applyEnd','date')}</Fld></div>
   <div className="two"><Fld label="행사일">{inp('eventDate','date')}</Fld><Fld label="시간">{inp('eventTime','time')}</Fld></div>
-  {multi?<Fld label="행사 마지막 날" err={err.eventEnd}><div style={{display:'flex',gap:8,alignItems:'center'}}>{inp('eventEnd','date')}<button type="button" className="clr" onClick={()=>{setMulti(false);set('eventEnd','')}}>하루 행사</button></div></Fld>
+  {multi?<Fld label="행사 마지막 날" err={err.eventEnd}><div className="dtrow">{inp('eventEnd','date')}<button type="button" className="clr" onClick={()=>{setMulti(false);set('eventEnd','')}}>하루 행사</button></div></Fld>
    :<button type="button" className="lnk" onClick={()=>setMulti(true)}>+ 여러 날 하는 행사예요</button>}
   <Fld label="장소">{inp('place','text','예) 제1공학관 201호')}</Fld>
   <Fld label="신청 링크" err={err.link}>{inp('link','url','https://')}</Fld>
@@ -756,7 +770,7 @@ function Import({s,nav}){
   const timers=[setTimeout(()=>setStep(1),700),setTimeout(()=>setStep(2),1500)];
   try{r=await aiAnalyze(t,today);
    const dv=v=>v&&DATE_RE.test(v)&&!isNaN(P(v))?v:null;
-   r={ok:!!r.ok,reason:r.reason,title:(r.title||'').toString().slice(0,40),applyStart:dv(r.applyStart),applyEnd:dv(r.applyEnd),eventDate:dv(r.eventDate),eventEnd:dv(r.eventEnd),eventTime:r.eventTime&&TIME_RE.test(r.eventTime)?r.eventTime:null,place:r.place||null,target:r.target||null,link:fixLink(r.link),summary:r.summary||null};
+   r={ok:!!r.ok,reason:r.reason,title:(r.title||'').toString().slice(0,40),applyStart:dv(r.applyStart),applyEnd:dv(r.applyEnd),eventDate:dv(r.eventDate),eventEnd:dv(r.eventEnd),eventTime:r.eventTime&&TIME_RE.test(r.eventTime)?r.eventTime:null,place:r.place||null,target:r.target||null,link:fixLink(r.link),summary:r.summary?String(r.summary).trim().replace(/[.。]+$/,''):null};if(r.eventEnd&&r.eventEnd===r.eventDate)r.eventEnd=null;
    /* AI가 놓친 값은 기본 분석에서 찾은 값으로 채운다 */
    const L=localAnalyze(t,today);['applyStart','applyEnd','eventDate','eventEnd','eventTime','place','link'].forEach(k=>{if(!r[k]&&L[k])r[k]=L[k]});if(!r.title)r.title=L.title;
    r.ok=!!(r.applyEnd||r.eventDate)}
