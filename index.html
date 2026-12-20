@@ -5,6 +5,9 @@
 <meta name="apple-mobile-web-app-title" content="캠린더">
 <meta name="theme-color" content="#ffffff">
 <html lang="ko">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--m:#0E4A84;--m2:#1B63AD;--tint:#E8EFF7;--dark:#0A3560;--ink:#1B1B1F;--gray:#6B7280;--lg:#F3F4F6;--bd:#E5E7EB;--red:#D92D3A;--redt:#FDECEE;--org:#F26B21;--bg:#fff;--page:#E4E8EF;color-scheme:light}
@@ -984,7 +987,9 @@ function App(){
  useEffect(()=>{setEvents(l=>{const p=purge(l,today);return p.length===l.length?l:p})},[today]);
  useEffect(()=>{saveS({st,events})},[st,events]);
  useEffect(()=>{
-  let shared=null;try{shared=new URLSearchParams(location.search).get('text')}catch(e){}
+  /* 아이폰 단축어는 ?text=, 안드로이드 공유는 title·text·url로 나눠 보낼 수 있어서 합친다 */
+  let shared=null;try{const q=new URLSearchParams(location.search);const parts=[q.get('title'),q.get('text'),q.get('url')].map(v=>(v||'').trim()).filter(Boolean);shared=parts.filter((v,i)=>!parts.slice(0,i).some(o=>o.includes(v))).join('\n')}catch(e){}
+  try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')}catch(e){}
   if(shared&&shared.trim()){
    try{history.replaceState(null,'',location.pathname)}catch(e){}
    const t=setTimeout(()=>{setSt(o=>({...o,seen:true}));setPhase('app');pushS({t:'import',text:shared.trim()})},700);
