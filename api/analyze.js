@@ -92,7 +92,7 @@ function normalize(raw, today) {
   return o;
 }
 
-async function callGemini(model, key, prompt, schema = false, ms = 12000) {
+async function callGemini(model, key, prompt, schema = false, ms = 9000) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), ms);
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
@@ -156,11 +156,14 @@ module.exports = async function handler(req, res) {
     try { return { ...normalize(await callGemini(model, key, prompt), today), model, ms: Date.now() - t0 }; }
     catch (e) { errors.push(String(e.message || e)); throw e; }
   };
-  // 가장 빠른 답을 쓰려고 앞의 두 모델에 동시에 물어본다
-  try { return res.status(200).json(await Promise.any(MODELS.slice(0, 2).map(tryModel))); } catch (e) { /* 다음 모델로 */ }
-  for (const model of MODELS.slice(2)) {
-    if (Date.now() - t0 > 20000) break;
-    try { return res.status(200).json(await tryModel(model)); } catch (e) { /* 다음 모델 */ }
+  // 구글 서버가 붐비면(503·429) 실패할 수 있어서 여러 번에 나눠 물어본다
+  //  1차: 앞의 두 모델에 동시에 → 2차: 나머지 모델에 동시에 → 3차: 잠깐 쉬고 앞의 두 모델에 다시
+  const wave = list => Promise.any(list.map(tryModel));
+  const waves = [MODELS.slice(0, 2), MODELS.slice(2), MODELS.slice(0, 2)];
+  for (let w = 0; w < waves.length; w++) {
+    if (!waves[w].length || Date.now() - t0 > 19000) continue;
+    if (w === 2) await new Promise(r => setTimeout(r, 1500));
+    try { return res.status(200).json(await wave(waves[w])); } catch (e) { /* 다음 차례로 */ }
   }
   console.error('Gemini 실패:', errors);
   return res.status(502).json({ error: 'AI 요약에 실패했어요', detail: errors.map(s => s.slice(0, 200)) });
