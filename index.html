@@ -1006,12 +1006,35 @@ function Onboard({onDone}){
   <div className="dots">{S.map((_,k)=><i key={k} className={k===i?'on':''}/>)}</div>
   <div className="obf">{i>0&&<button className="btn ghost" style={{width:84}} onClick={()=>setI(i-1)}>이전</button>}<button className="btn" style={{flex:1}} onClick={()=>i<2?setI(i+1):onDone()}>{i<2?'다음':'시작하기'}</button></div></div>;
 }
+/* ===== 발표용 예시 데이터: 주소 끝에 ?demo=1 을 붙여 열면 넣는다 (예시 공지 문서 1·4·5·6·15·16·17번) ===== */
+const DEMO_EVENTS=[
+ {id:'d1',type:'공지',title:'AI 활용 커리어 특강',applyStart:'2026-12-18',applyEnd:'2026-12-22',eventDate:'2026-12-29',eventTime:'14:00',place:'제1공학관 201호',target:'ICT융합학부 재학생 (선착순 80명)',link:'https://forms.gle/AiCareer2026',summary:'현직 개발자가 알려 주는 AI 시대 커리어와 포트폴리오 준비법',done:false,
+  notice:'[ICT융합학부 학생회] #41\n\n안녕하십니까, ICT융합학부 제5대 학생회 <잇다>입니다.\n\n📢 AI 활용 커리어 특강 안내\n\n현직 개발자가 말하는 AI 시대의 커리어와 포트폴리오 준비법을 소개합니다.\n\n📌 일시: 12/29(화) 14:00~16:00\n📌 장소: 제1공학관 201호\n📌 대상: ICT융합학부 재학생 (선착순 80명)\n📌 신청 기간: 12/18(금) ~ 12/22(화)\n📌 신청 링크: https://forms.gle/AiCareer2026\n\n문의사항: ICT융합학부 학생회 카카오톡 채널\n\n#ICT_학술국'},
+ {id:'d4',type:'공지',title:'기말고사 응원 간식 나눔 사전 신청',applyStart:'2026-12-21',applyEnd:'2026-12-23',eventDate:'2026-12-28',eventTime:'11:00',place:'학생회관 1층 로비',target:'선착순 500명',link:'https://vo.la/Daon_snack',summary:'기말고사로 지친 학우를 위한 간식 꾸러미 사전 신청과 수령',done:false,
+  notice:'총학생회 <다온> #212\n\n‘함께 만드는 겨울’\n\n안녕하십니까, 한양대학교 ERICA 제45대 총학생회 <다온> 복지국입니다.\n\n❄️ 기말고사 응원 간식 나눔 사전 신청 ❄️\n\n기말고사로 지친 학우분들을 위해 간식 꾸러미를 준비했습니다!\n\n🎁 신청 기간\n2026년 12월 21일 (월) ~ 12월 23일 (수) 23:59\n\n🎁 수령 일시\n2026년 12월 28일 (월) 11:00 - 15:00\n\n🎁 수령 장소\n학생회관 1층 로비\n\n🚨 사전 신청 바로가기 ▶ https://vo.la/Daon_snack\n\n※ 선착순 500명, 수령 시 학생증을 지참해 주세요.\n\n문의사항 : 다온 복지국 카카오톡 채널\n\n#다온_복지국'},
+ {id:'d5',type:'공지',title:'겨울방학 SW 집중 캠프',applyStart:'2026-12-17',applyEnd:'2026-12-28',eventDate:'2027-01-06',eventEnd:'2027-01-08',eventTime:'10:00',place:'융합교육관 3층 실습실',target:'1~2학년 우선 40명',link:'https://naver.me/SWcamp27',summary:'파이썬과 웹 개발을 배우는 2박 3일 겨울방학 캠프',done:true,
+  notice:'[소프트웨어융합대학] 2027 겨울방학 SW 집중 캠프 참가자 모집\n\n안녕하세요. 소프트웨어융합대학 교학팀입니다.\n\n겨울방학 동안 파이썬과 웹 개발을 집중적으로 배우는 2박 3일 캠프를 운영합니다.\n\n■ 캠프 기간: 2027. 1. 6.(수) ~ 1. 8.(금), 매일 10:00~17:00\n■ 장소: 융합교육관 3층 실습실\n■ 모집 인원: 40명 (1~2학년 우선)\n■ 신청 기간: 2026. 12. 17.(목) ~ 12. 28.(월)\n■ 신청 방법: 네이버폼 작성 → https://naver.me/SWcamp27\n\n※ 최종 선발 결과는 12/30(수) 개별 문자로 안내드립니다.'},
+ {id:'d6',type:'공지',title:'2027 캠퍼스 아이디어 공모전',applyStart:'2026-12-21',applyEnd:'2027-01-15',eventDate:'2027-01-29',eventTime:'14:00',place:'창업보육센터 2층 세미나실',target:'개인 또는 3인 이하 팀',link:'https://forms.gle/IdeaContest27',summary:'캠퍼스 생활을 바꿀 아이디어 공모, 본선 발표와 시상식은 1월 29일',done:false,
+  notice:'<창업지원단> 2027 캠퍼스 아이디어 공모전\n\n"학교 생활, 이렇게 바꾸면 어떨까?"\n\n캠퍼스 생활을 더 편하게 만드는 아이디어를 모집합니다. 개인 또는 3인 이하 팀으로 참여할 수 있습니다.\n\n- 접수 기간: 2026.12.21(월) ~ 2027.01.15(금) 18:00\n- 1차 서류 결과 발표: 2027.01.22(금)\n- 본선 발표 및 시상식: 2027.01.29(금) 14:00 / 창업보육센터 2층 세미나실\n- 접수 방법: 구글폼 제출 https://forms.gle/IdeaContest27\n- 시상 내역: 대상 100만 원 외\n\n자세한 내용은 카드뉴스를 참고해 주시기 바랍니다.\n문의사항: 창업지원단 카카오톡 채널'},
+ {id:'d15',type:'공지',title:'2027 동아리 박람회 부스 운영 신청',applyStart:'2026-12-14',applyEnd:'2026-12-18',eventDate:'2027-01-12',eventTime:'12:00',place:'학생회관 앞 광장',link:'https://forms.gle/ClubFair2027',summary:'신입 부원 모집을 위한 동아리 박람회 부스 운영 신청',done:false,
+  notice:'[동아리연합회] 2027 동아리 박람회 부스 운영 신청\n\n새 학기 신입 부원 모집을 위한 동아리 박람회 부스 운영 신청을 받습니다.\n\n신청 기간: 12/14(월) ~ 12/18(금)\n박람회: 2027.01.12(화) 12:00~17:00 / 학생회관 앞 광장\n신청서 https://forms.gle/ClubFair2027\n\n부스 배치도는 1월 초 공지 예정입니다.'},
+ {id:'d16',type:'공지',title:'2027-1학기 교환학생 설명회',applyStart:'2027-01-04',applyEnd:'2027-01-15',eventDate:'2027-01-20',eventTime:'16:00',place:'국제관 대강당',link:'https://forms.gle/Exchange2027',summary:'교환학생 파견 희망자를 위한 설명회, 사전 등록자에게 자료집 제공',done:false,
+  notice:'[국제처] 2027-1학기 교환학생 설명회 사전 등록 안내\n\n교환학생 파견을 희망하는 학생을 위한 설명회를 개최합니다.\n\n사전 등록: 2027년 1월 4일(월) ~ 1월 15일(금)\n설명회: 2027년 1월 20일(수) 16:00, 국제관 대강당\n등록 링크 → https://forms.gle/Exchange2027\n\n사전 등록자에게는 설명회 자료집을 드립니다.'},
+ {id:'d17',type:'공지',title:'영상 동아리 <프레임> 연말 상영회',applyEnd:'2026-12-24',eventDate:'2026-12-29',eventTime:'19:00',place:'제2공학관 105호',link:'https://forms.gle/FrameScreening',summary:'영상 동아리의 연말 상영회, 간식 준비를 위해 참석 신청 필요',done:true,
+  notice:'안녕하세요! 미디어학과 영상 동아리 <프레임>입니다 🎬\n\n12월 29일 화요일 저녁 7시에 연말 상영회를 엽니다.\n장소는 제2공학관 105호이고, 간식 준비 때문에 12월 24일 목요일까지 참석 신청 부탁드려요!\n\n참석 신청 : https://forms.gle/FrameScreening'},
+ {id:'dm1',type:'내 일정',title:'카페 알바',start:'2026-12-01',end:'2026-12-01',allDay:false,time:'18:00',endTime:'22:00',place:'학교 앞 카페',repeat:{freq:'weekly',days:[2,4],until:null},exdates:[],color:'#E8590C',memo:''},
+ {id:'dm2',type:'내 일정',title:'팀 회의',start:'2026-12-21',end:'2026-12-21',allDay:false,time:'19:00',endTime:'20:00',place:'학술정보관 스터디룸',repeat:null,exdates:[],color:'#7C3AED',memo:''},
+ {id:'dm3',type:'내 일정',title:'모바일앱개발 기말 발표',start:'2026-12-21',end:'2026-12-21',allDay:false,time:'10:00',endTime:'11:00',place:'정보관 301호',repeat:null,exdates:[],color:'#2563EB',memo:'캠린더 시연'}
+];
 /* ===== 앱 ===== */
 function App(){
  const saved=useMemo(loadS,[]);
  const [st,setSt]=useState(()=>({...defSettings(),...(saved&&saved.st)}));
  const [today,setToday]=useState(()=>ymd(new Date()));
- const [events,setEvents]=useState(()=>purge(saved&&Array.isArray(saved.events)?saved.events:[],ymd(new Date())));
+ const [events,setEvents]=useState(()=>{
+  let demo=false;try{demo=new URLSearchParams(location.search).get('demo')==='1'}catch(e){}
+  if(demo){try{history.replaceState(null,'',location.pathname)}catch(e){}return purge(DEMO_EVENTS.map(e=>({...e})),ymd(new Date()))}
+  return purge(saved&&Array.isArray(saved.events)?saved.events:[],ymd(new Date()))});
  const [phase,setPhase]=useState('splash');
  const [tab,setTab]=useState('cal');
  const [stack,setStack]=useState([]);
