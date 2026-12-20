@@ -414,6 +414,17 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 @keyframes obC1{0%,56%{opacity:0;transform:scale(.4)}59%{opacity:1;transform:scale(1.15)}62%,71%{opacity:1;transform:scale(1)}72%,100%{opacity:0}}
 @keyframes obC2{0%,71%{opacity:0;transform:scale(.4)}74%{opacity:1;transform:scale(1.15)}77%,86%{opacity:1;transform:scale(1)}87%,100%{opacity:0}}
 @keyframes obC3{0%,86%{opacity:0;transform:scale(.4)}89%{opacity:1;transform:scale(1.15)}92%,97%{opacity:1;transform:scale(1)}100%{opacity:0}}
+
+/* ===== 시작 안내 2·3장: 글자 대신 회색 줄 ===== */
+.ob2{width:250px;background:#fff;border:1px solid var(--bd);border-radius:22px;padding:16px 18px;box-shadow:0 14px 34px rgba(14,74,132,.12)}
+.ob2 .r{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--lg);font-size:13.5px;color:var(--gray)}.ob2 .r:last-child{border:0}
+.ob2 .r span{width:30px;flex:none}
+.ob2 .r i{flex:1;height:9px;border-radius:5px;background:linear-gradient(90deg,#B9D0E8 50%,#E5E7EB 50%);background-size:200% 100%;background-position:100% 0;animation:ob2f 4s infinite both}
+@keyframes ob2f{0%,15%{background-position:100% 0}35%,90%{background-position:0 0}100%{background-position:100% 0}}
+.ob3{display:grid;gap:10px;width:260px}
+.ob3 .card{padding:12px 14px}
+.ob3t{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--lg);color:#4B5563;margin-bottom:6px}
+.ob3l{display:block;height:9px;border-radius:5px;background:#E5E7EB}
 </style>
 <div id="root"><div style="height:100%;display:grid;place-items:center;font:600 14px sans-serif;color:#6B7280">캠린더를 불러오는 중…</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -985,8 +996,8 @@ function Onboard({onDone}){
  const [i,setI]=useState(0);const sx=useRef(null);
  const S=[
   {h:'흩어진 공지,\n하나의 캘린더로',p:'카카오톡 단톡방에 묻힌 학교 공지를\n한곳에서 날짜별로 확인해요.',v:<div className="obA">{[['공지',[90,60],'','0 6 136 152 128'],['모집',[80],' w','26 66 124 132 74'],['행사',[70],'','8 118 140 142 22']].map(([t,ls,w,pos],k)=>{const [l,tp,wd,dx,dy]=pos.split(' ');return <div key={k} className={'obB'+w} style={{left:+l,top:+tp,width:+wd,'--dx':dx+'px','--dy':dy+'px',animationDelay:k*.9+'s'}}><b>{t}</b>{ls.map((x,n)=><i key={n} style={{width:x+'%'}}/>)}</div>})}<div className="obL"><Logo s={80}/></div>{[1,2,3].map(n=><span key={n} className={'obN n'+n}>{n}</span>)}</div>},
-  {h:'공유만 하면\nAI가 정리해요',p:'카톡 공지를 캠린더로 공유하면\n신청 기간·링크·행사 날짜를 찾아 줘요.',v:<div className="float" style={{width:250,background:'#fff',border:'1px solid var(--bd)',borderRadius:22,padding:'16px 18px',boxShadow:'0 14px 34px rgba(14,74,132,.12)'}}><div className="aib">{I.spark('#0E4A84',13)}AI가 정리했어요</div>{[['제목','AI 활용 커리어 특강'],['신청','~ 12/22 마감'],['행사','12/29 14:00']].map(([a,b])=><div key={a} style={{display:'flex',gap:12,padding:'7px 0',borderBottom:'1px solid var(--lg)',fontSize:13.5}}><span style={{color:'var(--gray)',width:34}}>{a}</span><b>{b}</b></div>)}</div>},
-  {h:'마감은 신청 탭에서,\n행사는 캘린더에서',p:'마감은 D-Day로 챙기고\n신청을 마친 행사는 캘린더에 들어가요.',v:<div style={{display:'grid',gap:10,width:260}}>{[['AI 활용 커리어 특강','신청 ~12/22','D-2',1],['교수님–학생 간담회','신청 ~12/23','D-3',1],['겨울방학 SW 캠프','신청 ~12/28','D-8',0]].map(([n,sub,d,h],k)=><div key={k} className="card sl" style={{margin:0,animationDelay:k*.15+'s',padding:'11px 13px'}}><div className="cm"><div className="t" style={{fontSize:14.5}}>{n}</div><div className="s">{sub}</div></div><span className={'dd'+(h?' hot':'')}>{d}</span></div>)}</div>}];
+  {h:'공유만 하면\nAI가 정리해요',p:'카톡 공지를 캠린더로 공유하면\n신청 기간·링크·행사 날짜를 찾아 줘요.',v:<div className="ob2"><div className="aib">{I.spark('#0E4A84',13)}AI가 정리했어요</div>{[['제목',100],['신청',60],['행사',70],['링크',80]].map(([a,w],k)=><div key={a} className="r"><span>{a}</span><i style={{maxWidth:w+'%',animationDelay:k*.3+'s'}}/></div>)}</div>},
+  {h:'마감은 신청 탭에서,\n행사는 캘린더에서',p:'마감은 D-Day로 챙기고\n신청을 마친 행사는 캘린더에 들어가요.',v:<div className="ob3">{[['공지',75,'D-2',' hot'],['모집',60,'D-3',' hot'],['행사',68,'신청 완료',' ok']].map(([t,w,d,c],k)=><div key={k} className="card sl" style={{margin:0,animationDelay:k*.15+'s'}}><div className="cm"><span className="ob3t">{t}</span><i className="ob3l" style={{width:w+'%'}}/></div><span className={'dd'+c}>{d}</span></div>)}</div>}];
  const s=S[i];
  return <div className="ob" onPointerDown={e=>sx.current=e.clientX} onPointerUp={e=>{if(sx.current==null)return;const dx=e.clientX-sx.current;if(dx<-50&&i<2)setI(i+1);if(dx>50&&i>0)setI(i-1);sx.current=null}}>
   <div style={{display:'flex',justifyContent:'flex-end',padding:'8px 20px'}}><button style={{color:'var(--gray)',fontWeight:600,fontSize:14,padding:8}} onClick={onDone}>건너뛰기</button></div>
