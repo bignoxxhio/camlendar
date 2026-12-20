@@ -1029,7 +1029,7 @@ const DEMO_EVENTS=[
 /* ===== 앱 ===== */
 function App(){
  const saved=useMemo(loadS,[]);
- const [st,setSt]=useState(()=>({...defSettings(),...(saved&&saved.st)}));
+ const [st,setSt]=useState(()=>{let demo=false;try{demo=new URLSearchParams(location.search).get('demo')==='1'}catch(e){}const o={...defSettings(),...(saved&&saved.st)};if(demo)o.seen=false;return o});
  const [today,setToday]=useState(()=>ymd(new Date()));
  const [events,setEvents]=useState(()=>{
   let demo=false;try{demo=new URLSearchParams(location.search).get('demo')==='1'}catch(e){}
